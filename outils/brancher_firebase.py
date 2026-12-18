@@ -19,13 +19,31 @@ s = s[:i+6] + head + s[i+6:]
 # Inscription : les nouveaux numéros envoient le message WhatsApp puis tapent le code de Nasser (même pendant la promo)
 o = "var nv=!inscrit(tel.value);if(!nv)e.preventDefault();ecrire(KEY,'1');gate.hidden=true;document.body.style.overflow='';setTimeout(function(){try{location.reload()}catch(e4){}},nv?900:0);return;"
 assert s.count(o) == 1, 'inscription directe introuvable'
-s = s.replace(o, "var nv=!inscrit(tel.value);if(nv){setTimeout(etape2,700);return}e.preventDefault();ecrire(KEY,'1');gate.hidden=true;document.body.style.overflow='';setTimeout(function(){try{location.reload()}catch(e4){}},0);return;")
+s = s.replace(o, "setTimeout(etape2,700);return;")
+# Tout le monde (anciens inscrits compris) envoie le message WhatsApp et tape le code de Nasser
+o = "if(i0&&i0.t&&inscrit(i0.t)){try{localStorage.setItem(KEY,'1')}catch(e){}}"
+assert s.count(o) == 1, 'entrée automatique des inscrits introuvable'
+s = s.replace(o, "if(false){try{localStorage.setItem(KEY,'1')}catch(e){}}")
+o = "var dejaI=inscrit(tel2.value);"
+assert s.count(o) == 1, 'dejaI introuvable'
+s = s.replace(o, "var dejaI=false;")
 for o in ["function etape2(){if(!tel2.value)tel2.value=tel.value;f1.hidden=true;f2.hidden=false;if(window.__GRATUIT){",
           "if(!dejaI&&!window.__GRATUIT&&cin.value.length!==4)", "if(!dejaI&&!window.__GRATUIT&&cin.value!==codeDe(tel2.value))"]:
     assert s.count(o) == 1, 'étape 2 introuvable'
     s = s.replace(o, o.replace('window.__GRATUIT', 'false'))
 # Lien de remise à zéro pour les tests : ?reinit
 s = s.replace(head, head + '<script>if(/[?&]reinit/.test(location.search)){try{localStorage.clear();sessionStorage.clear()}catch(e){}location.replace(location.pathname)}</script>', 1)
+
+# Textes de l'inscription : message WhatsApp + code pour tout le monde
+for a, b in [
+    ('<li>Appuie sur « Accéder » : l’application s’ouvre tout de suite, <b>aucun code n’est nécessaire</b>.</li>',
+     '<li>Appuie sur « Accéder » : WhatsApp s’ouvre avec ton message pour Nasser. <b>Envoie-le</b>.</li>'),
+    ('<li>Déjà inscrit ? Mets le même numéro WhatsApp que ton inscription et tu retrouves ton compte.</li>',
+     '<li>Nasser te répond avec ton <b>code à 4 chiffres</b>. Reviens ici et tape-le pour entrer.</li>'),
+    ('Écris ton numéro WhatsApp. Si tu es déjà inscrit, appuie directement sur Valider (le code n’est plus nécessaire).',
+     'Écris ton numéro WhatsApp et le code à 4 chiffres envoyé par Nasser sur WhatsApp.')]:
+    assert s.count(a) == 1, 'texte introuvable : ' + a[:40]
+    s = s.replace(a, b)
 # accès
 i = s.find('var OUV={'); assert i >= 0, 'OUV introuvable'
 j = s.find('}', i) + 1; assert s[j] == ';'

@@ -1238,15 +1238,15 @@ html body nav.menu.cartes.ios:not([data-v=home])>*>.tx{font-size:13px!important;
     <button type="button" id="g-deja" class="gdeja">🔑 J’ai déjà mon code</button>
     <ol class="gsteps">
       <li>Écris ton nom, ton prénom et ton numéro WhatsApp.</li>
-      <li>Appuie sur « Accéder » : l’application s’ouvre tout de suite, <b>aucun code n’est nécessaire</b>.</li>
-      <li>Déjà inscrit ? Mets le même numéro WhatsApp que ton inscription et tu retrouves ton compte.</li>
+      <li>Appuie sur « Accéder » : WhatsApp s’ouvre avec ton message pour Nasser. <b>Envoie-le</b>.</li>
+      <li>Nasser te répond avec ton <b>code à 4 chiffres</b>. Reviens ici et tape-le pour entrer.</li>
     </ol>
     <p class="gpriv">Tes informations servent uniquement à t’envoyer les Shema et les offres VIP de Nasser.</p>
   </form>
   <form class="gcard" id="gcode" hidden novalidate>
     <svg class="gcr" viewBox="0 0 100 62" aria-hidden="true"><path d="M6 56 L4 22 L26 38 L50 10 L74 38 L96 22 L94 56 Z" fill="#f4c542" stroke="#8a5a08" stroke-width="2.5" stroke-linejoin="round"/><g fill="#fff3b0" stroke="#8a5a08" stroke-width="1.5"><circle cx="4" cy="21" r="4"/><circle cx="50" cy="8" r="5"/><circle cx="96" cy="21" r="4"/></g></svg>
     <h1>CODE</h1>
-    <p class="gsub">Écris ton numéro WhatsApp. Si tu es déjà inscrit, appuie directement sur Valider (le code n’est plus nécessaire).</p>
+    <p class="gsub">Écris ton numéro WhatsApp et le code à 4 chiffres envoyé par Nasser sur WhatsApp.</p>
     <label for="g-tel2">Numéro WhatsApp</label>
     <div class="fld wa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#25d366"/><path d="M8.6 6.9c.3 0 .6 0 .8.5l1 2.3c.1.3 0 .6-.2.8l-.7.8c-.2.2-.2.4 0 .7a8.4 8.4 0 0 0 3.8 3.3c.3.1.5.1.7-.1l.9-1.1c.2-.3.5-.3.8-.2l2.2 1.1c.3.1.5.3.4.7-.2 1.3-1.4 2.2-2.6 2.1-3.9-.4-7.6-4-8-7.8-.1-1.3.6-2.6 1.9-3.1z" fill="#fff"/></svg><input id="g-tel2" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex : 90 12 34 56"></div>
     <label for="g-code">Code reçu</label>
@@ -4269,7 +4269,7 @@ if(g&&g.iso&&g.pages&&g.pages.length&&lab(g.iso)===PMU.date)PMU.niger={jour:PMU.
     function t8(s){var d=String(s||'').replace(/\D/g,'');if(d.slice(0,2)==='00')d=d.slice(2);return d.slice(-8)}
     function inscrit(t){var d=t8(t);return d.length===8&&INSCRITS.indexOf(hashStr('INSCRIT|'+d)())>=0}
     (function(){var i0=null;try{i0=JSON.parse(localStorage.getItem(KEY1)||'null')}catch(e){}
-      if(i0&&i0.t&&inscrit(i0.t)){try{localStorage.setItem(KEY,'1')}catch(e){}}})();
+      if(false){try{localStorage.setItem(KEY,'1')}catch(e){}}})();
     function lire(k){try{return localStorage.getItem(k)}catch(e){return null}}
     function ecrire(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
     // Nasser (propriétaire de la page, connecté à Claude) : accès direct, sans code
@@ -4311,13 +4311,13 @@ if(g&&g.iso&&g.pages&&g.pages.length&&lab(g.iso)===PMU.date)PMU.niger={jour:PMU.
       go.href=lien();renv.href=lien();
       ecrire(KEY1,JSON.stringify({n:propre(nom.value),p:propre(pre.value),t:propre(tel.value)}));
       // Inscription directe (plus de code d’inscription) : le message WhatsApp part chez Nasser pour les nouveaux
-      var nv=!inscrit(tel.value);if(nv){setTimeout(etape2,700);return}e.preventDefault();ecrire(KEY,'1');gate.hidden=true;document.body.style.overflow='';setTimeout(function(){try{location.reload()}catch(e4){}},0);return;
+      setTimeout(etape2,700);return;
     });
     cin.addEventListener('input',function(){cin.value=cin.value.replace(/\D/g,'').slice(0,4);cerr.textContent=''});
     f2.addEventListener('submit',function(e){
       e.preventDefault();
       if(String(tel2.value).replace(/\D/g,'').length<8){cerr.textContent='Écris ton numéro WhatsApp.';tel2.focus();return}
-      var dejaI=inscrit(tel2.value);
+      var dejaI=false;
       if(!dejaI&&!false&&cin.value.length!==4){cerr.textContent='Le code a 4 chiffres.';return}
       if(!dejaI&&!false&&cin.value!==codeDe(tel2.value)){cerr.textContent='Code incorrect. Vérifie ton numéro et le code envoyé par Nasser.';return}
       ecrire(KEY1,JSON.stringify({n:propre(nom.value),p:propre(pre.value),t:propre(tel2.value)}));
