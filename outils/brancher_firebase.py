@@ -8,7 +8,8 @@ if 'cml_acces' in s:
     raise SystemExit('page déjà branchée ?')
 head = ('<script>try{window.__ACC=JSON.parse(localStorage.getItem("cml_acces")||"null")}catch(e){window.__ACC=null}'
         'try{window.__RES=JSON.parse(localStorage.getItem("cml_res")||"null")}catch(e){window.__RES=null}'
-        'try{window.__PMU=JSON.parse(localStorage.getItem("cml_pmu")||"null")}catch(e){window.__PMU=null}</script>')
+        'try{window.__PMU=JSON.parse(localStorage.getItem("cml_pmu")||"null")}catch(e){window.__PMU=null}'
+        'try{window.__PROG=JSON.parse(localStorage.getItem("cml_prog")||"null")}catch(e){window.__PROG=null}</script>')
 i = s.find('<head>'); assert i >= 0, '<head> introuvable'
 s = s[:i+6] + head + s[i+6:]
 # accès

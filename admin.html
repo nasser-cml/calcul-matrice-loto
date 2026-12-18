@@ -98,6 +98,17 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
  </div>
 
  <div class="c">
+  <b>PMU Niger · Programme officiel LONANI 📄</b>
+  <p class="t">Les photos du programme que tu reçois de la LONANI (1 à 3 pages). Il s’affiche dans « Pronostic PMU Niger » le jour de la course publiée ci-dessus.</p>
+  <input id="gd" type="date">
+  <input id="gt" placeholder="Titre (ex. Programme officiel LONANI · Journée 352/26)">
+  <input id="gj" placeholder="Jackpot (ex. Environ 15.000.000 FCFA à gagner au Quinté ordre)">
+  <input id="gf" type="file" accept="image/*" multiple>
+  <button class="g" id="bg">Publier le programme</button>
+  <div id="gl" class="t" style="margin-top:8px"></div>
+ </div>
+
+ <div class="c">
   <b>PMU · Arrivée 🏁</b>
   <input id="rd" type="date">
   <input id="rc" placeholder="Hippodrome – Prix (laisse vide si c’est la course publiée ci-dessus)">
@@ -154,7 +165,7 @@ $('bl').onclick=function(){msg('Connexion…');auth.signInWithEmailAndPassword($
  .then(function(){msg('');$('pw').value=''}).catch(function(e){msg('Connexion refusée : vérifie l’e-mail et le mot de passe.')})};
 $('bo').onclick=function(){auth.signOut()};
 auth.onAuthStateChanged(function(u){$('login').classList.toggle('hide',!!u);$('app').classList.toggle('hide',!u);
- if(u){$('who').textContent='Connecté : '+u.email;$('nd').value=$('cd').value=$('rd').value=$('pd').value=jour(0);majSrc();charger();chargerRes();chargerPmu()}});
+ if(u){$('who').textContent='Connecté : '+u.email;$('nd').value=$('cd').value=$('rd').value=$('pd').value=$('gd').value=jour(0);majSrc();charger();chargerRes();chargerPmu();chargerProg()}});
 
 function charger(){msg('Chargement…');
  Promise.all([ACC.get(),MB.get()]).then(function(r){
@@ -242,6 +253,23 @@ function ftUrl(iso,presse){if(!iso)iso=jour(0);var d=new Date(iso+'T12:00:00Z'),
  return 'https://frequence-turf.fr/'+(presse?'pronostics-de-la-presse-pour-le-quinte':'pronostic-pour-le-quinte')+'-du-'+J[d.getUTCDay()]+'-'+(n===1?'1er':n)+'-'+M[d.getUTCMonth()]+'-'+d.getUTCFullYear()+'/'}
 function majSrc(){var iso=$('pd').value;$('s-presse').href=ftUrl(iso,1);$('s-prono').href=ftUrl(iso,0)}
 $('pd').addEventListener('change',majSrc);majSrc();
+
+var PROG=db.collection('public').doc('programme');
+function compresser(f){return new Promise(function(ok,ko){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){
+ var w=Math.min(1100,im.naturalWidth),h=Math.round(im.naturalHeight*w/im.naturalWidth),c=document.createElement('canvas');c.width=w;c.height=h;
+ c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(u);var q=0.62,d=c.toDataURL('image/jpeg',q);
+ while(d.length>850000&&q>0.25){q-=0.08;d=c.toDataURL('image/jpeg',q)}
+ if(d.length>950000){c.width=Math.round(w*0.75);c.height=Math.round(h*0.75);c.getContext('2d').drawImage(im,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',0.5)}
+ ok(d)};im.onerror=function(){ko('image illisible')};im.src=u})}
+function chargerProg(){PROG.get().then(function(d){if(!d.exists){$('gl').textContent='Aucun programme publié.';return}var g=d.data();
+ $('gl').textContent='Publié : programme du '+fr(g.iso)+' ('+g.n+' page'+(g.n>1?'s':'')+').';if(g.titre)$('gt').value=g.titre;if(g.jackpot)$('gj').value=g.jackpot}).catch(function(){})}
+$('bg').onclick=function(){var iso=$('gd').value,fs=Array.prototype.slice.call($('gf').files||[],0,3);
+ if(!iso){msg('Choisis la date de la course.');return}if(!fs.length){msg('Choisis les photos du programme (1 à 3).');return}
+ msg('Préparation des photos…');Promise.all(fs.map(compresser)).then(function(L){msg('Envoi des photos…');var b=db.batch();
+  L.forEach(function(img,k){b.set(db.collection('public').doc('prog_'+(k+1)),{img:img})});
+  b.set(PROG,{iso:iso,titre:$('gt').value.trim()||'Programme officiel LONANI',jackpot:$('gj').value.trim(),n:L.length,v:String(Date.now()),maj:FV.serverTimestamp()});
+  return b.commit().then(function(){msg('Programme du '+fr(iso)+' publié ('+L.length+' page'+(L.length>1?'s':'')+').');$('gf').value='';chargerProg()})})
+ .catch(function(e){msg('Échec : '+(e&&e.code?e.code:e))})};
 
 function trouver(t){for(var i=0;i<TOUS.length;i++)if(TOUS[i].tel===t)return TOUS[i]}
 function maj(t,chg,acc){msg('Enregistrement…');var b=db.batch();b.set(MB.doc(t),chg,{merge:true});acc.maj=FV.serverTimestamp();b.set(ACC,acc,{merge:true});
