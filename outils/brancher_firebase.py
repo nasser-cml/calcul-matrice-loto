@@ -1,14 +1,16 @@
 """Prend la page lue sur l'appli Claude et écrit index.html branché sur Firebase.
 Usage : python3 outils/brancher_firebase.py page_lue.html index.html
 """
-import sys
+import sys, os
 src, dst = sys.argv[1], sys.argv[2]
 s = open(src, encoding='utf8').read()
 if 'cml_acces' in s:
     raise SystemExit('page déjà branchée ?')
-head = '<script>try{window.__ACC=JSON.parse(localStorage.getItem("cml_acces")||"null")}catch(e){window.__ACC=null}</script>'
+head = ('<script>try{window.__ACC=JSON.parse(localStorage.getItem("cml_acces")||"null")}catch(e){window.__ACC=null}'
+        'try{window.__RES=JSON.parse(localStorage.getItem("cml_res")||"null")}catch(e){window.__RES=null}</script>')
 i = s.find('<head>'); assert i >= 0, '<head> introuvable'
 s = s[:i+6] + head + s[i+6:]
+# accès
 i = s.find('var OUV={'); assert i >= 0, 'OUV introuvable'
 j = s.find('}', i) + 1; assert s[j] == ';'
 s = s[:j+1] + '(function(a){if(a&&a.ouv)for(var k in a.ouv)if(!OUV[k]||a.ouv[k]>OUV[k])OUV[k]=a.ouv[k]})(window.__ACC);' + s[j+1:]
@@ -18,7 +20,20 @@ s = s[:j+1] + 'if(window.__ACC&&window.__ACC.inscrits)INSCRITS=INSCRITS.concat(w
 o = "var BLOQUES=['42995367','89283209'];"
 assert s.count(o) == 1, 'BLOQUES introuvable'
 s = s.replace(o, "var BLOQUES=(window.__ACC&&window.__ACC.bloques)||['42995367','89283209'];")
-sync = open(__file__.replace('brancher_firebase.py', 'sync_acces.html'), encoding='utf8').read().strip()
+# résultats Loto Niger publiés depuis l'admin
+assert s.count('var R=[') == 1, 'R introuvable'
+i = s.find('var R=['); j = s.find('];', i) + 2
+s = s[:j] + ('(function(a){if(!a||!a.niger)return;var k={};R.forEach(function(e){k[e.d]=1});'
+             'a.niger.forEach(function(e){if(!k[e.d]){R.push({d:e.d,n:e.n.map(Number),t:Number(e.t)||0});k[e.d]=1}});'
+             'R.sort(function(x,y){return x.d<y.d?1:x.d>y.d?-1:0})})(window.__RES);') + s[j:]
+# résultats Côte d'Ivoire publiés depuis l'admin
+i = s.find('<script id="ci-maj">'); assert i >= 0, 'ci-maj introuvable'
+j = s.find('</script>', i) + 9
+s = s[:j] + ('<script>(function(a){if(!a||!a.ci||!a.ci.length)return;var s=window.RCI_MAJ||"",k={};'
+             's.split(";").forEach(function(e){var p=e.split("~");k[p[0]+"~"+p[1]]=1});'
+             'a.ci.forEach(function(e){var p=e.split("~");if(p.length>=3&&!k[p[0]+"~"+p[1]]){s+=(s?";":"")+e;k[p[0]+"~"+p[1]]=1}});'
+             'window.RCI_MAJ=s})(window.__RES)</script>') + s[j:]
+sync = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sync_acces.html'), encoding='utf8').read().strip()
 i = s.rfind('</body>'); assert i >= 0
 s = s[:i] + '<script src="firebase-config.js"></script>' + sync + s[i:]
 open(dst, 'w', encoding='utf8').write(s)

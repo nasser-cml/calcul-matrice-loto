@@ -40,6 +40,29 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
  </div>
 
  <div class="c">
+  <b>Publier un résultat · Loto Niger 🇳🇪</b>
+  <input id="nd" type="date">
+  <input id="nt" inputmode="numeric" placeholder="N° du tirage (ex. 5229)">
+  <input id="nn" inputmode="numeric" placeholder="Les 5 boules dans l’ordre (ex. 20 46 58 30 54)">
+  <button class="g" id="bn">Publier Loto Niger</button>
+ </div>
+
+ <div class="c">
+  <b>Publier un résultat · Côte d’Ivoire 🇨🇮</b>
+  <input id="cd" type="date">
+  <input id="cn" list="cnoms" placeholder="Nom du tirage (ex. Akwaba)">
+  <datalist id="cnoms"><option value="Special Weekend 1h"><option value="Special Weekend 3h"><option value="Digital Reveil 7h"><option value="Soleil"><option value="Akwaba"><option value="Etoile"><option value="Reveil"><option value="Emergence"><option value="La Matinale"><option value="Sika"><option value="Baraka"><option value="Fortune"><option value="Premiere Heure"><option value="Kado"><option value="Monni"><option value="Privilege"><option value="Cash"><option value="Awale"><option value="Benediction"><option value="Prestige"><option value="Solution"><option value="Wari"><option value="Diamant"><option value="Soutra"><option value="Moaye"><option value="Afterwork"><option value="Digital 21h"><option value="Digital 22h"><option value="Digital 23h"></datalist>
+  <input id="cg" inputmode="numeric" placeholder="5 numéros Gagnants (ex. 87 27 12 84 08)">
+  <input id="cm" inputmode="numeric" placeholder="5 numéros Machine (facultatif)">
+  <button class="g" id="bc">Publier Côte d’Ivoire</button>
+ </div>
+
+ <div class="c">
+  <b>Résultats publiés ici</b>
+  <div id="pl" class="t"></div>
+ </div>
+
+ <div class="c">
   <b>Ajouter un membre</b>
   <input id="an" placeholder="Nom et prénom">
   <input id="at" inputmode="numeric" placeholder="WhatsApp (8 chiffres)">
@@ -80,7 +103,7 @@ $('bl').onclick=function(){msg('Connexion…');auth.signInWithEmailAndPassword($
  .then(function(){msg('');$('pw').value=''}).catch(function(e){msg('Connexion refusée : vérifie l’e-mail et le mot de passe.')})};
 $('bo').onclick=function(){auth.signOut()};
 auth.onAuthStateChanged(function(u){$('login').classList.toggle('hide',!!u);$('app').classList.toggle('hide',!u);
- if(u){$('who').textContent='Connecté : '+u.email;charger()}});
+ if(u){$('who').textContent='Connecté : '+u.email;$('nd').value=$('cd').value=jour(0);charger();chargerRes()}});
 
 function charger(){msg('Chargement…');
  Promise.all([ACC.get(),MB.get()]).then(function(r){
@@ -108,6 +131,30 @@ $('bj').onclick=function(){var l=jl();if(!l.length){msg('Aucun changement à cop
  var x='Applique sur CML :\n'+l.join('\n');(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(function(){msg('Copié. Colle-le dans ta conversation avec Claude.')}).catch(function(){prompt('Copie ce texte :',x)})};
 $('bv').onclick=function(){jw([]);msg('Liste vidée.')};
 jaff();
+var RES=db.collection('public').doc('resultats'),PUB={niger:[],ci:[]};
+function nums(x){var a=(x.match(/\d+/g)||[]).map(Number);if(a.length!==5)return null;
+ for(var i=0;i<5;i++){if(a[i]<1||a[i]>90||a.indexOf(a[i])!==i)return null}return a}
+function d2(n){return(n<10?'0':'')+n}
+function chargerRes(){RES.get().then(function(d){PUB=d.exists?d.data():{};PUB.niger=PUB.niger||[];PUB.ci=PUB.ci||[];affRes()}).catch(function(e){msg('Lecture des résultats impossible : '+e.code)})}
+function affRes(){var h='';
+ PUB.niger.slice().sort(function(a,b){return a.d<b.d?1:-1}).slice(0,10).forEach(function(e,i){h+='<div class="m"><div>🇳🇪 '+fr(e.d)+' · N° '+esc(e.t)+'<br><b>'+e.n.join(' - ')+'</b></div><button class="s" data-x="n" data-v="'+esc(JSON.stringify(e))+'">Supprimer</button></div>'});
+ PUB.ci.slice().sort().reverse().slice(0,15).forEach(function(e){var p=e.split('~');h+='<div class="m"><div>🇨🇮 '+fr(p[0])+' · '+esc(p[1])+'<br><b>'+esc(p[2])+'</b>'+(p[3]?' · Machine '+esc(p[3]):'')+'</div><button class="s" data-x="c" data-v="'+esc(e)+'">Supprimer</button></div>'});
+ $('pl').innerHTML=h||'Aucun résultat publié depuis l’admin.'}
+$('pl').onclick=function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.x==='n'?JSON.parse(b.dataset.v):b.dataset.v,o={};
+ o[b.dataset.x==='n'?'niger':'ci']=FV.arrayRemove(v);msg('Suppression…');RES.set(o,{merge:true}).then(function(){msg('Supprimé.');chargerRes()}).catch(function(e){msg('Échec : '+e.code)})};
+$('bn').onclick=function(){var d=$('nd').value,t=parseInt($('nt').value,10),n=nums($('nn').value);
+ if(!d){msg('Choisis la date.');return}if(!t){msg('Tape le N° du tirage.');return}if(!n){msg('Il faut 5 boules différentes entre 1 et 90.');return}
+ if(PUB.niger.some(function(e){return e.d===d})){msg('Un résultat Loto Niger existe déjà pour cette date : supprime-le d’abord.');return}
+ msg('Publication…');RES.set({niger:FV.arrayUnion({d:d,n:n,t:t}),maj:FV.serverTimestamp()},{merge:true})
+ .then(function(){msg('Loto Niger du '+fr(d)+' publié : '+n.join(' - '));$('nn').value='';$('nt').value='';chargerRes()}).catch(function(e){msg('Échec : '+e.code)})};
+$('bc').onclick=function(){var d=$('cd').value,nm=$('cn').value.trim(),g=nums($('cg').value),mt=$('cm').value.trim(),m=mt?nums(mt):null;
+ if(!d){msg('Choisis la date.');return}if(!nm){msg('Tape le nom du tirage.');return}if(!g){msg('Il faut 5 numéros Gagnants différents entre 1 et 90.');return}
+ if(mt&&!m){msg('Il faut 5 numéros Machine différents entre 1 et 90, ou laisse vide.');return}
+ if(PUB.ci.some(function(e){var p=e.split('~');return p[0]===d&&p[1].toLowerCase()===nm.toLowerCase()})){msg('Ce tirage est déjà publié : supprime-le d’abord.');return}
+ var s=d+'~'+nm.replace(/[~;"]/g,'')+'~'+g.map(d2).join(' ')+(m?'~'+m.map(d2).join(' '):'');
+ msg('Publication…');RES.set({ci:FV.arrayUnion(s),maj:FV.serverTimestamp()},{merge:true})
+ .then(function(){msg('Côte d’Ivoire publié : '+nm+' du '+fr(d));$('cg').value='';$('cm').value='';$('cn').value='';chargerRes()}).catch(function(e){msg('Échec : '+e.code)})};
+
 function trouver(t){for(var i=0;i<TOUS.length;i++)if(TOUS[i].tel===t)return TOUS[i]}
 function maj(t,chg,acc){msg('Enregistrement…');var b=db.batch();b.set(MB.doc(t),chg,{merge:true});acc.maj=FV.serverTimestamp();b.set(ACC,acc,{merge:true});
  return b.commit().then(function(){var m=trouver(t);if(!m){m={tel:t};TOUS.push(m)}Object.assign(m,chg);afficher();msg('Enregistré.')})
