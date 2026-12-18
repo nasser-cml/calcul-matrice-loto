@@ -1,4 +1,4 @@
-<!doctype html><html><head><script>try{window.__ACC=JSON.parse(localStorage.getItem("cml_acces")||"null")}catch(e){window.__ACC=null}try{window.__RES=JSON.parse(localStorage.getItem("cml_res")||"null")}catch(e){window.__RES=null}</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><script>try{window.__ACC=JSON.parse(localStorage.getItem("cml_acces")||"null")}catch(e){window.__ACC=null}try{window.__RES=JSON.parse(localStorage.getItem("cml_res")||"null")}catch(e){window.__RES=null}try{window.__PMU=JSON.parse(localStorage.getItem("cml_pmu")||"null")}catch(e){window.__PMU=null}</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -3591,6 +3591,24 @@ html body nav.menu.cartes.ios:not([data-v=home])>*>.tx{font-size:13px!important;
     tocard:{n:14,nom:"IL MAGISTERO",dr:"PLOMMEE L.",en:"M. CESANDRI",txt:"Meilleur tocard de Frequence Turf : ce finisseur peut surprendre si la course est bien rythmée, et il a baissé au poids depuis son dernier Quinté.",s:"frequence-turf.fr",u:"https://frequence-turf.fr/pronostic-pour-le-quinte-du-vendredi-18-decembre-2026/"},
     vip:true
   };
+(function(p){if(!p)return;try{
+var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],JOURS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+function lab(iso){var d=new Date(iso+'T12:00:00Z');return JOURS[d.getUTCDay()]+' '+d.getUTCDate()+' '+MOIS[d.getUTCMonth()]+' '+d.getUTCFullYear()}
+var auj=new Date(Date.now()+36e5).toISOString().slice(0,10);
+(p.resultats||[]).slice().sort(function(a,b){return a.iso<b.iso?-1:1}).forEach(function(r){var L=lab(r.iso);
+ if(PMU.resultats.some(function(x){return x.date===L}))return;
+ PMU.resultats.unshift({date:L,course:r.course||'',info:r.info||'',arr:(r.arr||[]).map(function(a){return[Number(a.n),a.nom||'']}),rapL:'Rapports PMU Niger (LONANI)',rap:(r.rap||[]).map(function(x){return[x.l||'',x.m||'','q']}),np:r.np||'Aucun'});
+ if(PMU.resultats.length>7)PMU.resultats.length=7;
+ if(r.inter&&r.inter.length){var noms={};(r.noms||[]).forEach(function(a){noms[a.n]=a.nom||''});(r.arr||[]).forEach(function(a){noms[a.n]=a.nom||''});
+  PMU.hier={date:r.iso.slice(8,10)+'/'+r.iso.slice(5,7)+' – '+(r.course||''),arr:(r.arr||[]).map(function(a){return Number(a.n)}),noms:noms,inter:r.inter.map(function(x){return{s:x.s,l:x.l.map(Number)}}),source:''}}});
+var q=p.prochaine;if(q&&q.iso&&q.iso>=auj&&q.chevaux&&q.chevaux.length){
+ PMU.date=lab(q.iso);PMU.course=q.course||'';PMU.info=q.info||[];PMU.conditions=q.conditions||'';PMU.fermeture=q.fermeture||'';PMU.nonPartant=q.nonPartant||'Aucun';
+ PMU.chevaux=q.chevaux.map(function(c){return{n:Number(c.n),nom:c.nom||'',f:'',perf:c.perf||'',ch:'',sa:'',dr:c.dr||'',en:'',g:'',c:'',av:'Neutre',txt:''}});
+ if(q.inter&&q.inter.length){PMU.inter=q.inter.map(function(x){var l=x.l.map(Number);return{s:x.s,u:'',l:l,fav:l.slice(0,2),out:l.slice(2)}});
+  var sc={};PMU.inter.forEach(function(x){x.l.forEach(function(n,i){sc[n]=(sc[n]||0)+(8-i)})});
+  var o=Object.keys(sc).map(Number).sort(function(a,b){return sc[b]-sc[a]||a-b});PMU.defaut={base:o.slice(0,1),fav:o.slice(1,4),out:o.slice(4,8),autre:o.slice(8,11)}}
+ PMU.tocard=q.tocard&&q.tocard.n?{n:Number(q.tocard.n),nom:q.tocard.nom||'',dr:'',en:'',txt:q.tocard.txt||'',s:'Nasser',u:''}:null}
+}catch(e){}})(window.__PMU);
   // ===== Cliqué du jour (PMU Niger) : à mettre à jour chaque jour par Nasser =====
   var CLIQUE={
     date:'Mardi 8 décembre 2026',
@@ -4863,8 +4881,9 @@ function v(x){if(!x)return null;if('stringValue'in x)return x.stringValue;if('in
 function lire(doc){return fetch('https://firestore.googleapis.com/v1/projects/'+C.projectId+'/databases/(default)/documents/public/'+doc+'?key='+C.apiKey)
  .then(function(r){return r.ok?r.json():null}).then(function(d){return d&&d.fields?d.fields:null}).catch(function(){return null})}
 function garder(cle,val){var n=JSON.stringify(val),o=null;try{o=localStorage.getItem(cle);localStorage.setItem(cle,n)}catch(e){}return o!==n}
-Promise.all([lire('acces'),lire('resultats')]).then(function(r){var ch=false,f;
+Promise.all([lire('acces'),lire('resultats'),lire('pmu')]).then(function(r){var ch=false,f;
  if(f=r[0])ch=garder('cml_acces',{ouv:v(f.ouv)||{},inscrits:(v(f.inscrits)||[]).map(Number),bloques:(v(f.bloques)||[]).map(String)})||ch;
  if(f=r[1])ch=garder('cml_res',{niger:(v(f.niger)||[]).filter(function(e){return e&&e.d&&e.n&&e.n.length===5}),ci:(v(f.ci)||[]).map(String)})||ch;
+ if(f=r[2])ch=garder('cml_pmu',{prochaine:v(f.prochaine),resultats:v(f.resultats)||[]})||ch;
  if(ch&&Date.now()-T0<8000){try{if(sessionStorage.getItem('cml_rl'))return;sessionStorage.setItem('cml_rl','1')}catch(e){return}location.reload()}
 })})();</script></body></html>

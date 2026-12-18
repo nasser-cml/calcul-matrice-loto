@@ -7,7 +7,8 @@ s = open(src, encoding='utf8').read()
 if 'cml_acces' in s:
     raise SystemExit('page déjà branchée ?')
 head = ('<script>try{window.__ACC=JSON.parse(localStorage.getItem("cml_acces")||"null")}catch(e){window.__ACC=null}'
-        'try{window.__RES=JSON.parse(localStorage.getItem("cml_res")||"null")}catch(e){window.__RES=null}</script>')
+        'try{window.__RES=JSON.parse(localStorage.getItem("cml_res")||"null")}catch(e){window.__RES=null}'
+        'try{window.__PMU=JSON.parse(localStorage.getItem("cml_pmu")||"null")}catch(e){window.__PMU=null}</script>')
 i = s.find('<head>'); assert i >= 0, '<head> introuvable'
 s = s[:i+6] + head + s[i+6:]
 # accès
@@ -33,6 +34,11 @@ s = s[:j] + ('<script>(function(a){if(!a||!a.ci||!a.ci.length)return;var s=windo
              's.split(";").forEach(function(e){var p=e.split("~");k[p[0]+"~"+p[1]]=1});'
              'a.ci.forEach(function(e){var p=e.split("~");if(p.length>=3&&!k[p[0]+"~"+p[1]]){s+=(s?";":"")+e;k[p[0]+"~"+p[1]]=1}});'
              'window.RCI_MAJ=s})(window.__RES)</script>') + s[j:]
+# PMU publié depuis l'admin
+i = s.find('  var PMU={'); assert i >= 0, 'PMU introuvable'
+j = s.find('    vip:true\n  };', i); assert j >= 0, 'fin du bloc PMU introuvable'
+j += len('    vip:true\n  };')
+s = s[:j] + '\n' + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pmu_merge.js'), encoding='utf8').read().strip() + s[j:]
 sync = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sync_acces.html'), encoding='utf8').read().strip()
 i = s.rfind('</body>'); assert i >= 0
 s = s[:i] + '<script src="firebase-config.js"></script>' + sync + s[i:]

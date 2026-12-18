@@ -6,7 +6,7 @@ body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:#0d1b2a;
 .w{max-width:620px;margin:0 auto;padding:16px}
 h1{font-size:20px;margin:6px 0 14px}h2{font-size:17px;margin:18px 0 8px}
 .c{background:#14263b;border-radius:14px;padding:14px;margin-bottom:12px}
-input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #33506e;background:#0d1b2a;color:#fff;font-size:16px;margin:4px 0 8px}
+textarea,input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #33506e;background:#0d1b2a;color:#fff;font-size:16px;margin:4px 0 8px}
 button{padding:11px 14px;border:0;border-radius:10px;font-size:15px;font-weight:700;background:#2f80ed;color:#fff;cursor:pointer}
 button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9d55}
 .m{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid #23405e;padding:10px 0}
@@ -58,6 +58,31 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
  </div>
 
  <div class="c">
+  <b>PMU · Prochaine course (Quinté) 🏇</b>
+  <input id="pd" type="date">
+  <input id="pc" placeholder="Hippodrome – Prix (ex. VINCENNES – PRIX DE ROANNE)">
+  <textarea id="pi" rows="3" placeholder="Infos, une par ligne (ex. Réunion 1 · Course 3, 16 partants, Attelé · 2 700 m, Départ 13h50)"></textarea>
+  <input id="pf" placeholder="Fermeture (ex. Fermeture des kiosques PMU Niger : samedi 19/12 vers 13h45)">
+  <input id="pnp" placeholder="Non-partants (ex. 5 ou Aucun)">
+  <textarea id="ph" rows="6" placeholder="Partants, un par ligne : numéro nom (ex. 1 WINE PALACE)"></textarea>
+  <textarea id="pp" rows="4" placeholder="Pronostics, un par ligne : source : 8 numéros (ex. Paris-Turf : 3 5 7 1 9 11 2 4)"></textarea>
+  <input id="ptn" inputmode="numeric" placeholder="Tocard : numéro (facultatif)">
+  <input id="ptt" placeholder="Tocard : une phrase (facultatif)">
+  <button class="g" id="bp">Publier la course</button>
+ </div>
+
+ <div class="c">
+  <b>PMU · Arrivée 🏁</b>
+  <input id="rd" type="date">
+  <input id="rc" placeholder="Hippodrome – Prix (laisse vide si c’est la course publiée ci-dessus)">
+  <input id="ra" inputmode="numeric" placeholder="Arrivée : 5 numéros dans l’ordre (ex. 10 1 12 4 7)">
+  <input id="rnp" placeholder="Non-partants (ex. Aucun)">
+  <textarea id="rr" rows="3" placeholder="Rapports, un par ligne : libellé : montant (facultatif, ex. Tiercé ordre : 25.000 F)"></textarea>
+  <button class="g" id="br">Publier l’arrivée</button>
+  <div id="rl" class="t" style="margin-top:8px"></div>
+ </div>
+
+ <div class="c">
   <b>Résultats publiés ici</b>
   <div id="pl" class="t"></div>
  </div>
@@ -103,7 +128,7 @@ $('bl').onclick=function(){msg('Connexion…');auth.signInWithEmailAndPassword($
  .then(function(){msg('');$('pw').value=''}).catch(function(e){msg('Connexion refusée : vérifie l’e-mail et le mot de passe.')})};
 $('bo').onclick=function(){auth.signOut()};
 auth.onAuthStateChanged(function(u){$('login').classList.toggle('hide',!!u);$('app').classList.toggle('hide',!u);
- if(u){$('who').textContent='Connecté : '+u.email;$('nd').value=$('cd').value=jour(0);charger();chargerRes()}});
+ if(u){$('who').textContent='Connecté : '+u.email;$('nd').value=$('cd').value=$('rd').value=$('pd').value=jour(0);charger();chargerRes();chargerPmu()}});
 
 function charger(){msg('Chargement…');
  Promise.all([ACC.get(),MB.get()]).then(function(r){
@@ -154,6 +179,37 @@ $('bc').onclick=function(){var d=$('cd').value,nm=$('cn').value.trim(),g=nums($(
  var s=d+'~'+nm.replace(/[~;"]/g,'')+'~'+g.map(d2).join(' ')+(m?'~'+m.map(d2).join(' '):'');
  msg('Publication…');RES.set({ci:FV.arrayUnion(s),maj:FV.serverTimestamp()},{merge:true})
  .then(function(){msg('Côte d’Ivoire publié : '+nm+' du '+fr(d));$('cg').value='';$('cm').value='';$('cn').value='';chargerRes()}).catch(function(e){msg('Échec : '+e.code)})};
+
+var PMUD=db.collection('public').doc('pmu'),PM={};
+function lignes(id){return $(id).value.split('\n').map(function(x){return x.trim()}).filter(Boolean)}
+function chargerPmu(){PMUD.get().then(function(d){PM=d.exists?d.data():{};var q=PM.prochaine;
+ if(q){$('pd').value=q.iso||'';$('pc').value=q.course||'';$('pi').value=(q.info||[]).join('\n');$('pf').value=q.fermeture||'';$('pnp').value=q.nonPartant||'';
+  $('ph').value=(q.chevaux||[]).map(function(c){return c.n+' '+c.nom}).join('\n');
+  $('pp').value=(q.inter||[]).map(function(x){return x.s+' : '+x.l.join(' ')}).join('\n');
+  $('ptn').value=q.tocard?q.tocard.n:'';$('ptt').value=q.tocard?q.tocard.txt:''}
+ var h='';(PM.resultats||[]).slice().sort(function(a,b){return a.iso<b.iso?1:-1}).forEach(function(r,i){
+  h+='<div class="m"><div>🏇 '+fr(r.iso)+' · '+esc(r.course)+'<br><b>'+r.arr.map(function(a){return a.n}).join(' - ')+'</b></div><button class="s" data-i="'+esc(r.iso)+'">Supprimer</button></div>'});
+ $('rl').innerHTML=h}).catch(function(e){msg('Lecture PMU impossible : '+e.code)})}
+$('rl').onclick=function(e){var b=e.target.closest('button');if(!b)return;var l=(PM.resultats||[]).filter(function(r){return r.iso!==b.dataset.i});
+ PMUD.set({resultats:l},{merge:true}).then(function(){msg('Arrivée supprimée.');chargerPmu()}).catch(function(e){msg('Échec : '+e.code)})};
+$('bp').onclick=function(){var iso=$('pd').value,ch=[],inter=[],err='';
+ lignes('ph').forEach(function(x){var m=x.match(/^(\d{1,2})[\s.\-:)]+(.+)$/);if(m)ch.push({n:+m[1],nom:m[2].trim().toUpperCase()});else err='Ligne de partant mal écrite : '+x});
+ lignes('pp').forEach(function(x){var i=x.lastIndexOf(':'),s=i>0?x.slice(0,i).trim():'Pronostic',l=((i>0?x.slice(i+1):x).match(/\d+/g)||[]).map(Number);
+  if(l.length<5)err='Il faut au moins 5 numéros dans : '+x;else inter.push({s:s,l:l.slice(0,8)})});
+ if(!iso){msg('Choisis la date de la course.');return}if(!$('pc').value.trim()){msg('Tape l’hippodrome et le prix.');return}
+ if(ch.length<5){msg('Tape les partants, un par ligne.');return}if(err){msg(err);return}
+ var tn=parseInt($('ptn').value,10),q={iso:iso,course:$('pc').value.trim(),info:lignes('pi'),fermeture:$('pf').value.trim(),nonPartant:$('pnp').value.trim()||'Aucun',
+  chevaux:ch,inter:inter,tocard:tn?{n:tn,nom:((ch.filter(function(c){return c.n===tn})[0])||{}).nom||'',txt:$('ptt').value.trim()}:null};
+ msg('Publication…');PMUD.set({prochaine:q,maj:FV.serverTimestamp()},{merge:true}).then(function(){msg('Course du '+fr(iso)+' publiée ('+ch.length+' partants, '+inter.length+' pronostics).');chargerPmu()}).catch(function(e){msg('Échec : '+e.code)})};
+$('br').onclick=function(){var iso=$('rd').value,a=nums($('ra').value),q=PM.prochaine&&PM.prochaine.iso===iso?PM.prochaine:null,nm={};
+ if(!iso){msg('Choisis la date de la course.');return}if(!a){msg('Il faut 5 numéros différents pour l’arrivée.');return}
+ var cs=$('rc').value.trim()||(q?q.course:'');if(!cs){msg('Tape l’hippodrome et le prix.');return}
+ if((PM.resultats||[]).some(function(r){return r.iso===iso})){msg('Une arrivée existe déjà pour cette date : supprime-la d’abord.');return}
+ if(q)q.chevaux.forEach(function(c){nm[c.n]=c.nom});
+ var r={iso:iso,course:cs,info:q?(q.info||[]).join(' · '):'',arr:a.map(function(n){return{n:n,nom:nm[n]||''}}),np:$('rnp').value.trim()||'Aucun',
+  rap:lignes('rr').map(function(x){var i=x.lastIndexOf(':');return{l:i>0?x.slice(0,i).trim():x,m:i>0?x.slice(i+1).trim():''}}),
+  inter:q?q.inter:[],noms:q?q.chevaux.map(function(c){return{n:c.n,nom:c.nom}}):[]};
+ msg('Publication…');PMUD.set({resultats:FV.arrayUnion(r),maj:FV.serverTimestamp()},{merge:true}).then(function(){msg('Arrivée du '+fr(iso)+' publiée : '+a.join(' - '));$('ra').value='';$('rr').value='';chargerPmu()}).catch(function(e){msg('Échec : '+e.code)})};
 
 function trouver(t){for(var i=0;i<TOUS.length;i++)if(TOUS[i].tel===t)return TOUS[i]}
 function maj(t,chg,acc){msg('Enregistrement…');var b=db.batch();b.set(MB.doc(t),chg,{merge:true});acc.maj=FV.serverTimestamp();b.set(ACC,acc,{merge:true});
