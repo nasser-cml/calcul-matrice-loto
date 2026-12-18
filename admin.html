@@ -48,6 +48,13 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
   <div id="ar" class="t" style="margin-top:8px"></div>
  </div>
 
+ <div class="c">
+  <b>Pour l’appli Claude actuelle</b>
+  <p class="t">Tes changements faits ici sont notés ci-dessous. Copie-les et colle-les dans ta conversation avec Claude pour les appliquer aussi sur l’appli actuelle.</p>
+  <div id="jr" class="t"></div><br>
+  <button class="g" id="bj">Copier les changements</button> <button class="s" id="bv">Vider</button>
+ </div>
+
  <h2>Membres <span id="cnt" class="t"></span></h2>
  <input id="q" placeholder="Rechercher un nom ou un numéro">
  <div id="list" class="c"></div>
@@ -93,17 +100,25 @@ function afficher(){var q=$('q').value.trim().toLowerCase(),auj=jour(0),h='',n=0
  $('list').innerHTML=h||'<span class="t">Aucun membre.</span>';$('cnt').textContent='('+n+')'}
 $('q').oninput=afficher;
 
+function jl(){try{return JSON.parse(localStorage.getItem('adm_journal')||'[]')}catch(e){return[]}}
+function jw(l){try{localStorage.setItem('adm_journal',JSON.stringify(l))}catch(e){}jaff()}
+function jadd(x){var l=jl();l.push(x);jw(l)}
+function jaff(){var l=jl();$('jr').innerHTML=l.length?l.map(esc).join('<br>'):'Aucun changement en attente.'}
+$('bj').onclick=function(){var l=jl();if(!l.length){msg('Aucun changement à copier.');return}
+ var x='Applique sur CML :\n'+l.join('\n');(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(function(){msg('Copié. Colle-le dans ta conversation avec Claude.')}).catch(function(){prompt('Copie ce texte :',x)})};
+$('bv').onclick=function(){jw([]);msg('Liste vidée.')};
+jaff();
 function trouver(t){for(var i=0;i<TOUS.length;i++)if(TOUS[i].tel===t)return TOUS[i]}
 function maj(t,chg,acc){msg('Enregistrement…');var b=db.batch();b.set(MB.doc(t),chg,{merge:true});acc.maj=FV.serverTimestamp();b.set(ACC,acc,{merge:true});
  return b.commit().then(function(){var m=trouver(t);if(!m){m={tel:t};TOUS.push(m)}Object.assign(m,chg);afficher();msg('Enregistré.')})
   .catch(function(e){msg('Échec : '+e.code)})}
-function ouvrir30(t,extra){var fin=jour(30),c=Object.assign({vip:fin},extra||{}),a={ouv:{}};a.ouv[String(hashStr('OUV|'+t)())]=fin;
+function ouvrir30(t,extra){var fin=jour(30);jadd('Ouvrir '+t+((extra&&extra.nom)?' ('+extra.nom+')':'')+' jusqu’au '+fr(fin));var c=Object.assign({vip:fin},extra||{}),a={ouv:{}};a.ouv[String(hashStr('OUV|'+t)())]=fin;
  if(c.inscrit)a.inscrits=FV.arrayUnion(hashStr('INSCRIT|'+t)());return maj(t,c,a)}
-function inscrire(t,extra){var c=Object.assign({inscrit:true},extra||{});return maj(t,c,{inscrits:FV.arrayUnion(hashStr('INSCRIT|'+t)())})}
+function inscrire(t,extra){jadd('Inscrire '+t+((extra&&extra.nom)?' ('+extra.nom+')':''));var c=Object.assign({inscrit:true},extra||{});return maj(t,c,{inscrits:FV.arrayUnion(hashStr('INSCRIT|'+t)())})}
 $('list').onclick=function(e){var b=e.target.closest('button');if(!b)return;var t=b.dataset.t,m=trouver(t)||{};
  if(b.dataset.a==='vip')ouvrir30(t);
  else if(b.dataset.a==='ins')inscrire(t);
- else if(b.dataset.a==='blq')maj(t,{bloque:!m.bloque},{bloques:m.bloque?FV.arrayRemove(t):FV.arrayUnion(t)})};
+ else if(b.dataset.a==='blq'){jadd((m.bloque?'Débloquer ':'Bloquer ')+t);maj(t,{bloque:!m.bloque},{bloques:m.bloque?FV.arrayRemove(t):FV.arrayUnion(t)})}};
 
 $('ba').onclick=function(){var t=$('at').value.replace(/\D/g,'').slice(-8),nom=$('an').value.trim();
  if(t.length!==8){msg('Le numéro doit avoir 8 chiffres.');return}
