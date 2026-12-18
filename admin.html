@@ -78,7 +78,7 @@ auth.onAuthStateChanged(function(u){$('login').classList.toggle('hide',!!u);$('a
 function charger(){msg('Chargement…');
  Promise.all([ACC.get(),MB.get()]).then(function(r){
   $('imp').classList.toggle('hide',r[0].exists);
-  TOUS=r[1].docs.map(function(d){return d.data()});TOUS.sort(function(a,b){return (a.nom||'~').localeCompare(b.nom||'~')});
+  TOUS=r[1].docs.map(function(d){return d.data()});TOUS.sort(function(a,b){if(!a.nom!==!b.nom)return a.nom?-1:1;return (a.nom||a.tel).localeCompare(b.nom||b.tel,'fr')});
   afficher();msg('');
  }).catch(function(e){msg('Lecture impossible : '+e.code+'. Vérifie que tu es connecté avec le bon e-mail.')})}
 
