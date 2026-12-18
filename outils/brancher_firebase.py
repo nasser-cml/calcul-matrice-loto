@@ -16,6 +16,16 @@ head += ('<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-tou
          '<meta name="apple-mobile-web-app-title" content="CML"><meta name="apple-mobile-web-app-status-bar-style" content="default">')
 i = s.find('<head>'); assert i >= 0, '<head> introuvable'
 s = s[:i+6] + head + s[i+6:]
+# Inscription : les nouveaux numéros envoient le message WhatsApp puis tapent le code de Nasser (même pendant la promo)
+o = "var nv=!inscrit(tel.value);if(!nv)e.preventDefault();ecrire(KEY,'1');gate.hidden=true;document.body.style.overflow='';setTimeout(function(){try{location.reload()}catch(e4){}},nv?900:0);return;"
+assert s.count(o) == 1, 'inscription directe introuvable'
+s = s.replace(o, "var nv=!inscrit(tel.value);if(nv){setTimeout(etape2,700);return}e.preventDefault();ecrire(KEY,'1');gate.hidden=true;document.body.style.overflow='';setTimeout(function(){try{location.reload()}catch(e4){}},0);return;")
+for o in ["function etape2(){if(!tel2.value)tel2.value=tel.value;f1.hidden=true;f2.hidden=false;if(window.__GRATUIT){",
+          "if(!dejaI&&!window.__GRATUIT&&cin.value.length!==4)", "if(!dejaI&&!window.__GRATUIT&&cin.value!==codeDe(tel2.value))"]:
+    assert s.count(o) == 1, 'étape 2 introuvable'
+    s = s.replace(o, o.replace('window.__GRATUIT', 'false'))
+# Lien de remise à zéro pour les tests : ?reinit
+s = s.replace(head, head + '<script>if(/[?&]reinit/.test(location.search)){try{localStorage.clear();sessionStorage.clear()}catch(e){}location.replace(location.pathname)}</script>', 1)
 # accès
 i = s.find('var OUV={'); assert i >= 0, 'OUV introuvable'
 j = s.find('}', i) + 1; assert s[j] == ';'
@@ -46,7 +56,8 @@ j += len('    vip:true\n  };')
 s = s[:j] + '\n' + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pmu_merge.js'), encoding='utf8').read().strip() + s[j:]
 sync = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sync_acces.html'), encoding='utf8').read().strip()
 i = s.rfind('</body>'); assert i >= 0
+vis = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'visites.html'), encoding='utf8').read().strip()
 inst = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'installer.html'), encoding='utf8').read().strip()
-s = s[:i] + '<script src="firebase-config.js"></script>' + sync + inst + s[i:]
+s = s[:i] + '<script src="firebase-config.js"></script>' + sync + vis + inst + s[i:]
 open(dst, 'w', encoding='utf8').write(s)
 print('ok', len(s))

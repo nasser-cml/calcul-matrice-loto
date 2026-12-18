@@ -1,4 +1,4 @@
-<!doctype html><html><head><script>try{window.__ACC=JSON.parse(localStorage.getItem("cml_acces")||"null")}catch(e){window.__ACC=null}try{window.__RES=JSON.parse(localStorage.getItem("cml_res")||"null")}catch(e){window.__RES=null}try{window.__PMU=JSON.parse(localStorage.getItem("cml_pmu")||"null")}catch(e){window.__PMU=null}try{window.__PROG=JSON.parse(localStorage.getItem("cml_prog")||"null")}catch(e){window.__PROG=null}</script><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/icon-192.png"><meta name="theme-color" content="#0d3b66"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CML"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><script>try{window.__ACC=JSON.parse(localStorage.getItem("cml_acces")||"null")}catch(e){window.__ACC=null}try{window.__RES=JSON.parse(localStorage.getItem("cml_res")||"null")}catch(e){window.__RES=null}try{window.__PMU=JSON.parse(localStorage.getItem("cml_pmu")||"null")}catch(e){window.__PMU=null}try{window.__PROG=JSON.parse(localStorage.getItem("cml_prog")||"null")}catch(e){window.__PROG=null}</script><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/icon-192.png"><meta name="theme-color" content="#0d3b66"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CML"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script>if(/[?&]reinit/.test(location.search)){try{localStorage.clear();sessionStorage.clear()}catch(e){}location.replace(location.pathname)}</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -4298,7 +4298,7 @@ if(g&&g.iso&&g.pages&&g.pages.length&&lab(g.iso)===PMU.date)PMU.niger={jour:PMU.
       return 'https://wa.me/22796508580?text='+encodeURIComponent(msg);
     }
     var tel2=document.getElementById('g-tel2');
-    function etape2(){if(!tel2.value)tel2.value=tel.value;f1.hidden=true;f2.hidden=false;if(window.__GRATUIT){cin.style.display='none';if(cin.parentNode&&cin.parentNode.classList.contains('fld'))cin.parentNode.style.display='none';f2.querySelectorAll('*').forEach(function(x){if(x.children.length)return;var t=x.textContent.trim();if(t==='Code reçu')x.style.display='none';else if(t==='CODE')x.textContent='CONNEXION GRATUITE';else if(/^Écris ton numéro WhatsApp\. Si tu es déjà inscrit/.test(t))x.textContent='🎁 Promo week-end : 3 jours d’essai gratuit. Écris ton numéro WhatsApp et appuie sur Valider.'})}try{(tel2.value?cin:tel2).focus()}catch(e){}}
+    function etape2(){if(!tel2.value)tel2.value=tel.value;f1.hidden=true;f2.hidden=false;if(false){cin.style.display='none';if(cin.parentNode&&cin.parentNode.classList.contains('fld'))cin.parentNode.style.display='none';f2.querySelectorAll('*').forEach(function(x){if(x.children.length)return;var t=x.textContent.trim();if(t==='Code reçu')x.style.display='none';else if(t==='CODE')x.textContent='CONNEXION GRATUITE';else if(/^Écris ton numéro WhatsApp\. Si tu es déjà inscrit/.test(t))x.textContent='🎁 Promo week-end : 3 jours d’essai gratuit. Écris ton numéro WhatsApp et appuie sur Valider.'})}try{(tel2.value?cin:tel2).focus()}catch(e){}}
     var info=null;try{info=JSON.parse(lire(KEY1)||'null')}catch(e){}
     if(info&&info.t){nom.value=info.n||'';pre.value=info.p||'';tel.value=info.t;go.href=lien();renv.href=lien();etape2()}
     [nom,pre,tel].forEach(function(i){i.addEventListener('input',function(){go.href=lien();err.textContent=''})});
@@ -4311,15 +4311,15 @@ if(g&&g.iso&&g.pages&&g.pages.length&&lab(g.iso)===PMU.date)PMU.niger={jour:PMU.
       go.href=lien();renv.href=lien();
       ecrire(KEY1,JSON.stringify({n:propre(nom.value),p:propre(pre.value),t:propre(tel.value)}));
       // Inscription directe (plus de code d’inscription) : le message WhatsApp part chez Nasser pour les nouveaux
-      var nv=!inscrit(tel.value);if(!nv)e.preventDefault();ecrire(KEY,'1');gate.hidden=true;document.body.style.overflow='';setTimeout(function(){try{location.reload()}catch(e4){}},nv?900:0);return;
+      var nv=!inscrit(tel.value);if(nv){setTimeout(etape2,700);return}e.preventDefault();ecrire(KEY,'1');gate.hidden=true;document.body.style.overflow='';setTimeout(function(){try{location.reload()}catch(e4){}},0);return;
     });
     cin.addEventListener('input',function(){cin.value=cin.value.replace(/\D/g,'').slice(0,4);cerr.textContent=''});
     f2.addEventListener('submit',function(e){
       e.preventDefault();
       if(String(tel2.value).replace(/\D/g,'').length<8){cerr.textContent='Écris ton numéro WhatsApp.';tel2.focus();return}
       var dejaI=inscrit(tel2.value);
-      if(!dejaI&&!window.__GRATUIT&&cin.value.length!==4){cerr.textContent='Le code a 4 chiffres.';return}
-      if(!dejaI&&!window.__GRATUIT&&cin.value!==codeDe(tel2.value)){cerr.textContent='Code incorrect. Vérifie ton numéro et le code envoyé par Nasser.';return}
+      if(!dejaI&&!false&&cin.value.length!==4){cerr.textContent='Le code a 4 chiffres.';return}
+      if(!dejaI&&!false&&cin.value!==codeDe(tel2.value)){cerr.textContent='Code incorrect. Vérifie ton numéro et le code envoyé par Nasser.';return}
       ecrire(KEY1,JSON.stringify({n:propre(nom.value),p:propre(pre.value),t:propre(tel2.value)}));
       if(!dejaI&&!lire('shema_essai_fin')){var nj=new Date(Date.now()+3600e3);ecrire('shema_essai_fin',String(Date.UTC(nj.getUTCFullYear(),nj.getUTCMonth(),nj.getUTCDate()+1,7,0,0)))}
       ecrire(KEY,'1');gate.hidden=true;document.body.style.overflow='';
@@ -4893,7 +4893,17 @@ Promise.all([lire('acces'),lire('resultats'),lire('pmu'),lire('programme')]).the
   :Promise.resolve(!gm&&pv?(function(){try{localStorage.removeItem('cml_prog')}catch(e){}return true})():false);
  return suite.then(function(c2){ch=ch||c2;
  if(ch&&Date.now()-T0<8000){try{if(sessionStorage.getItem('cml_rl'))return;sessionStorage.setItem('cml_rl','1')}catch(e){return}location.reload()}
-})})})();</script><style>
+})})})();</script><script>(function(){var C=window.FIREBASE_CONFIG;if(!C||!window.fetch)return;
+function info(){try{return JSON.parse(localStorage.getItem('shema_info_v2')||'null')}catch(e){return null}}
+function ok(){try{return localStorage.getItem('shema_ok_v2')==='1'}catch(e){return false}}
+var app=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+function envoyer(){var i=info();if(!i||!i.t||!ok()||document.hidden)return;var t=String(i.t).replace(/\D/g,'');if(t.slice(0,2)==='00')t=t.slice(2);t=t.slice(-8);if(t.length!==8)return;
+ var n=new Date(Date.now()+36e5),iso=n.toISOString().slice(0,10),nom=((i.p||'')+' '+(i.n||'')).trim().slice(0,70),id=iso+'_'+t,
+ body={fields:{tel:{stringValue:t},nom:{stringValue:nom},iso:{stringValue:iso},der:{timestampValue:new Date().toISOString()},app:{booleanValue:!!app}}};
+ fetch('https://firestore.googleapis.com/v1/projects/'+C.projectId+'/databases/(default)/documents/visites/'+id+'?key='+C.apiKey+'&updateMask.fieldPaths=tel&updateMask.fieldPaths=nom&updateMask.fieldPaths=iso&updateMask.fieldPaths=der&updateMask.fieldPaths=app',
+  {method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(function(){})}
+setTimeout(envoyer,3000);setInterval(envoyer,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)envoyer()});
+})();</script><style>
 #cml-gate{position:fixed;inset:0;z-index:2147483000;background:#0d3b66;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 22px calc(24px + env(safe-area-inset-bottom,0px));font:16px/1.45 -apple-system,system-ui,Roboto,sans-serif;overflow:auto}
 #cml-gate img{width:110px;height:110px;border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.35);margin-bottom:18px}
 #cml-gate h1{font-size:24px;line-height:1.2;margin:0 0 8px}#cml-gate p{margin:0 0 18px;color:#d7e6f5;max-width:420px}

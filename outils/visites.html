@@ -1,0 +1,11 @@
+<script>(function(){var C=window.FIREBASE_CONFIG;if(!C||!window.fetch)return;
+function info(){try{return JSON.parse(localStorage.getItem('shema_info_v2')||'null')}catch(e){return null}}
+function ok(){try{return localStorage.getItem('shema_ok_v2')==='1'}catch(e){return false}}
+var app=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+function envoyer(){var i=info();if(!i||!i.t||!ok()||document.hidden)return;var t=String(i.t).replace(/\D/g,'');if(t.slice(0,2)==='00')t=t.slice(2);t=t.slice(-8);if(t.length!==8)return;
+ var n=new Date(Date.now()+36e5),iso=n.toISOString().slice(0,10),nom=((i.p||'')+' '+(i.n||'')).trim().slice(0,70),id=iso+'_'+t,
+ body={fields:{tel:{stringValue:t},nom:{stringValue:nom},iso:{stringValue:iso},der:{timestampValue:new Date().toISOString()},app:{booleanValue:!!app}}};
+ fetch('https://firestore.googleapis.com/v1/projects/'+C.projectId+'/databases/(default)/documents/visites/'+id+'?key='+C.apiKey+'&updateMask.fieldPaths=tel&updateMask.fieldPaths=nom&updateMask.fieldPaths=iso&updateMask.fieldPaths=der&updateMask.fieldPaths=app',
+  {method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(function(){})}
+setTimeout(envoyer,3000);setInterval(envoyer,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)envoyer()});
+})();</script>

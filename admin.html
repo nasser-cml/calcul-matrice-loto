@@ -41,6 +41,15 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
  </div>
 
  <div class="c">
+  <b>📊 Statistiques des connexions</b>
+  <div id="st-live" style="margin:10px 0 4px;font-size:18px;font-weight:800"></div>
+  <div id="st-jours" class="t" style="margin:8px 0"></div>
+  <b style="display:block;margin-top:10px">Connectés aujourd’hui <span id="st-n" class="t"></span></b>
+  <div id="st-liste" class="t"></div>
+  <button class="s" id="st-maj" style="margin-top:10px">Actualiser</button>
+ </div>
+
+ <div class="c">
   <b>📚 Où trouver les informations</b>
   <p class="t">Appuie sur un lien : il s’ouvre dans un nouvel onglet. Reviens ensuite ici pour remplir.</p>
   <div class="src">
@@ -165,7 +174,7 @@ $('bl').onclick=function(){msg('Connexion…');auth.signInWithEmailAndPassword($
  .then(function(){msg('');$('pw').value=''}).catch(function(e){msg('Connexion refusée : vérifie l’e-mail et le mot de passe.')})};
 $('bo').onclick=function(){auth.signOut()};
 auth.onAuthStateChanged(function(u){$('login').classList.toggle('hide',!!u);$('app').classList.toggle('hide',!u);
- if(u){$('who').textContent='Connecté : '+u.email;$('nd').value=$('cd').value=$('rd').value=$('pd').value=$('gd').value=jour(0);majSrc();charger();chargerRes();chargerPmu();chargerProg()}});
+ if(u){$('who').textContent='Connecté : '+u.email;$('nd').value=$('cd').value=$('rd').value=$('pd').value=$('gd').value=jour(0);majSrc();charger();chargerRes();chargerPmu();chargerProg();chargerStats()}});
 
 function charger(){msg('Chargement…');
  Promise.all([ACC.get(),MB.get()]).then(function(r){
@@ -270,6 +279,20 @@ $('bg').onclick=function(){var iso=$('gd').value,fs=Array.prototype.slice.call($
   b.set(PROG,{iso:iso,titre:$('gt').value.trim()||'Programme officiel LONANI',jackpot:$('gj').value.trim(),n:L.length,v:String(Date.now()),maj:FV.serverTimestamp()});
   return b.commit().then(function(){msg('Programme du '+fr(iso)+' publié ('+L.length+' page'+(L.length>1?'s':'')+').');$('gf').value='';chargerProg()})})
  .catch(function(e){msg('Échec : '+(e&&e.code?e.code:e))})};
+
+function chargerStats(){var d7=jour(-6),auj=jour(0);db.collection('visites').where('iso','>=',d7).get().then(function(q){
+ var L=q.docs.map(function(d){return d.data()}),now=Date.now(),par={};
+ L.forEach(function(v){par[v.iso]=(par[v.iso]||0)+1});
+ var td=L.filter(function(v){return v.iso===auj}).sort(function(a,b){return b.der.toMillis()-a.der.toMillis()}),
+  live=td.filter(function(v){return now-v.der.toMillis()<180000});
+ $('st-live').innerHTML='🟢 '+live.length+' en ligne maintenant'+(live.length?'<div class="t" style="font-size:14px;font-weight:400">'+live.map(function(v){return esc(v.nom||v.tel)}).join(', ')+'</div>':'');
+ var mx=1,j=[];for(var i=6;i>=0;i--){var d=jour(-i);j.push([d,par[d]||0]);mx=Math.max(mx,par[d]||0)}
+ $('st-jours').innerHTML=j.map(function(x){return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><span style="width:44px">'+x[0].slice(8,10)+'/'+x[0].slice(5,7)+'</span><span style="flex:1;background:#0d1b2a;border-radius:6px;height:14px"><span style="display:block;height:14px;border-radius:6px;background:#1f9d55;width:'+Math.round(x[1]/mx*100)+'%"></span></span><b style="width:34px;text-align:right">'+x[1]+'</b></div>'}).join('');
+ $('st-n').textContent='('+td.length+')';
+ $('st-liste').innerHTML=td.map(function(v){var h=new Date(v.der.toMillis()+36e5).toISOString().slice(11,16);
+  return '<div class="m"><div><span class="n">'+esc(v.nom||'Sans nom')+'</span><br>'+v.tel.replace(/(\d\d)(?=\d)/g,'$1 ')+' · dernière visite '+h+(v.app?' · 📲 appli installée':'')+'</div></div>'}).join('')||'Personne pour l’instant.';
+}).catch(function(e){$('st-live').textContent='Statistiques indisponibles ('+e.code+'). As-tu publié les nouvelles règles Firebase ?'})}
+$('st-maj').onclick=chargerStats;setInterval(function(){if(auth.currentUser&&!document.hidden)chargerStats()},30000);
 
 function trouver(t){for(var i=0;i<TOUS.length;i++)if(TOUS[i].tel===t)return TOUS[i]}
 function maj(t,chg,acc){msg('Enregistrement…');var b=db.batch();b.set(MB.doc(t),chg,{merge:true});acc.maj=FV.serverTimestamp();b.set(ACC,acc,{merge:true});
