@@ -1,0 +1,10 @@
+<script>(function(){var T0=Date.now();
+function v(x){if(!x)return null;if('stringValue'in x)return x.stringValue;if('integerValue'in x)return Number(x.integerValue);if('doubleValue'in x)return x.doubleValue;
+ if('arrayValue'in x)return(x.arrayValue.values||[]).map(v);if('mapValue'in x){var o={},f=x.mapValue.fields||{};for(var k in f)o[k]=v(f[k]);return o}return null}
+var C=window.FIREBASE_CONFIG;if(!C||!window.fetch)return;
+fetch('https://firestore.googleapis.com/v1/projects/'+C.projectId+'/databases/(default)/documents/public/acces?key='+C.apiKey)
+.then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.fields)return;var f=d.fields,
+ a={ouv:v(f.ouv)||{},inscrits:(v(f.inscrits)||[]).map(Number),bloques:(v(f.bloques)||[]).map(String)},n=JSON.stringify(a),o=null;
+ try{o=localStorage.getItem('cml_acces');localStorage.setItem('cml_acces',n)}catch(e){}
+ if(o!==n&&Date.now()-T0<6000){try{if(sessionStorage.getItem('cml_rl'))return;sessionStorage.setItem('cml_rl','1')}catch(e){return}location.reload()}
+}).catch(function(){})})();</script>
