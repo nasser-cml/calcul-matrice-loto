@@ -14,6 +14,7 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
 .b{display:inline-block;font-size:12px;padding:2px 7px;border-radius:8px;margin:3px 4px 0 0;background:#23405e}
 .b.v{background:#1f9d55}.b.x{background:#e08a00;color:#111}
 .act{display:flex;flex-direction:column;gap:6px;min-width:118px}.act button{padding:8px;font-size:13px}
+.src{display:flex;flex-direction:column;gap:6px}.src b{margin-top:10px}.src a{display:block;padding:11px 12px;border-radius:10px;background:#1d3a5c;color:#9fd0ff;text-decoration:none;font-weight:600}
 #msg{min-height:20px;color:#ffd27a;margin:6px 0}.hide{display:none}
 </style></head><body><div class="w">
 <h1>Espace admin · Calcul Matrice Loto</h1>
@@ -37,6 +38,31 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
   <input id="if" type="file" accept=".json,application/json">
   <input id="ic" inputmode="numeric" placeholder="Code admin">
   <button class="g" id="bi">Importer les données</button>
+ </div>
+
+ <div class="c">
+  <b>📚 Où trouver les informations</b>
+  <p class="t">Appuie sur un lien : il s’ouvre dans un nouvel onglet. Reviens ensuite ici pour remplir.</p>
+  <div class="src">
+   <b>🇳🇪 Loto Niger</b>
+   <a href="https://info.lonani.ne/resultats" target="_blank" rel="noopener">Résultats officiels LONANI</a>
+   <span class="t">Date, nom du tirage, 5 boules dans l’ordre et N° du tirage.</span>
+   <b>🇨🇮 Côte d’Ivoire</b>
+   <a href="https://lotobonheur.ci" target="_blank" rel="noopener">Loto Bonheur (LONACI) · Résultats</a>
+   <span class="t">Pour chaque tirage : le nom, les 5 numéros Gagnants puis les 5 Machine.</span>
+   <b>🏇 PMU Quinté (prochaine course)</b>
+   <a id="s-presse" target="_blank" rel="noopener">Pronostics de la presse du jour (Frequence Turf)</a>
+   <span class="t">Une ligne par journal (Equidia, Paris-Turf, Zone-Turf…) avec ses 8 numéros : recopie-les dans « Pronostics ».</span>
+   <a id="s-prono" target="_blank" rel="noopener">Partants, infos et tocard du jour (Frequence Turf)</a>
+   <span class="t">Liste des partants (numéro et nom), heure de départ, distance, et le « meilleur tocard ».</span>
+   <a href="https://www.zone-turf.fr" target="_blank" rel="noopener">Zone-Turf · programme et partants</a>
+   <a href="https://www.equidia.fr" target="_blank" rel="noopener">Equidia · course du jour</a>
+   <b>🏁 PMU Arrivée et rapports</b>
+   <a href="https://www.canalturf.com" target="_blank" rel="noopener">Canalturf · arrivées et rapports</a>
+   <a href="https://www.turfomania.fr" target="_blank" rel="noopener">Turfomania · arrivées et rapports</a>
+   <a href="https://info.lonani.ne" target="_blank" rel="noopener">LONANI · rapports PMU Niger</a>
+  </div>
+  <p class="t">Les liens Frequence Turf suivent la date choisie dans « PMU · Prochaine course ».</p>
  </div>
 
  <div class="c">
@@ -128,7 +154,7 @@ $('bl').onclick=function(){msg('Connexion…');auth.signInWithEmailAndPassword($
  .then(function(){msg('');$('pw').value=''}).catch(function(e){msg('Connexion refusée : vérifie l’e-mail et le mot de passe.')})};
 $('bo').onclick=function(){auth.signOut()};
 auth.onAuthStateChanged(function(u){$('login').classList.toggle('hide',!!u);$('app').classList.toggle('hide',!u);
- if(u){$('who').textContent='Connecté : '+u.email;$('nd').value=$('cd').value=$('rd').value=$('pd').value=jour(0);charger();chargerRes();chargerPmu()}});
+ if(u){$('who').textContent='Connecté : '+u.email;$('nd').value=$('cd').value=$('rd').value=$('pd').value=jour(0);majSrc();charger();chargerRes();chargerPmu()}});
 
 function charger(){msg('Chargement…');
  Promise.all([ACC.get(),MB.get()]).then(function(r){
@@ -186,7 +212,7 @@ function chargerPmu(){PMUD.get().then(function(d){PM=d.exists?d.data():{};var q=
  if(q){$('pd').value=q.iso||'';$('pc').value=q.course||'';$('pi').value=(q.info||[]).join('\n');$('pf').value=q.fermeture||'';$('pnp').value=q.nonPartant||'';
   $('ph').value=(q.chevaux||[]).map(function(c){return c.n+' '+c.nom}).join('\n');
   $('pp').value=(q.inter||[]).map(function(x){return x.s+' : '+x.l.join(' ')}).join('\n');
-  $('ptn').value=q.tocard?q.tocard.n:'';$('ptt').value=q.tocard?q.tocard.txt:''}
+  $('ptn').value=q.tocard?q.tocard.n:'';$('ptt').value=q.tocard?q.tocard.txt:''}majSrc();
  var h='';(PM.resultats||[]).slice().sort(function(a,b){return a.iso<b.iso?1:-1}).forEach(function(r,i){
   h+='<div class="m"><div>🏇 '+fr(r.iso)+' · '+esc(r.course)+'<br><b>'+r.arr.map(function(a){return a.n}).join(' - ')+'</b></div><button class="s" data-i="'+esc(r.iso)+'">Supprimer</button></div>'});
  $('rl').innerHTML=h}).catch(function(e){msg('Lecture PMU impossible : '+e.code)})}
@@ -194,7 +220,7 @@ $('rl').onclick=function(e){var b=e.target.closest('button');if(!b)return;var l=
  PMUD.set({resultats:l},{merge:true}).then(function(){msg('Arrivée supprimée.');chargerPmu()}).catch(function(e){msg('Échec : '+e.code)})};
 $('bp').onclick=function(){var iso=$('pd').value,ch=[],inter=[],err='';
  lignes('ph').forEach(function(x){var m=x.match(/^(\d{1,2})[\s.\-:)]+(.+)$/);if(m)ch.push({n:+m[1],nom:m[2].trim().toUpperCase()});else err='Ligne de partant mal écrite : '+x});
- lignes('pp').forEach(function(x){var i=x.lastIndexOf(':'),s=i>0?x.slice(0,i).trim():'Pronostic',l=((i>0?x.slice(i+1):x).match(/\d+/g)||[]).map(Number);
+ lignes('pp').forEach(function(x){var i=x.search(/\d/),s=(i>0?x.slice(0,i):'').replace(/[:\-–]+\s*$/,'').trim()||'Pronostic',l=((i>=0?x.slice(i):'').match(/\d+/g)||[]).map(Number);
   if(l.length<5)err='Il faut au moins 5 numéros dans : '+x;else inter.push({s:s,l:l.slice(0,8)})});
  if(!iso){msg('Choisis la date de la course.');return}if(!$('pc').value.trim()){msg('Tape l’hippodrome et le prix.');return}
  if(ch.length<5){msg('Tape les partants, un par ligne.');return}if(err){msg(err);return}
@@ -210,6 +236,12 @@ $('br').onclick=function(){var iso=$('rd').value,a=nums($('ra').value),q=PM.proc
   rap:lignes('rr').map(function(x){var i=x.lastIndexOf(':');return{l:i>0?x.slice(0,i).trim():x,m:i>0?x.slice(i+1).trim():''}}),
   inter:q?q.inter:[],noms:q?q.chevaux.map(function(c){return{n:c.n,nom:c.nom}}):[]};
  msg('Publication…');PMUD.set({resultats:FV.arrayUnion(r),maj:FV.serverTimestamp()},{merge:true}).then(function(){msg('Arrivée du '+fr(iso)+' publiée : '+a.join(' - '));$('ra').value='';$('rr').value='';chargerPmu()}).catch(function(e){msg('Échec : '+e.code)})};
+
+function ftUrl(iso,presse){if(!iso)iso=jour(0);var d=new Date(iso+'T12:00:00Z'),J=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],
+ M=['janvier','fevrier','mars','avril','mai','juin','juillet','aout','septembre','octobre','novembre','decembre'],n=d.getUTCDate();
+ return 'https://frequence-turf.fr/'+(presse?'pronostics-de-la-presse-pour-le-quinte':'pronostic-pour-le-quinte')+'-du-'+J[d.getUTCDay()]+'-'+(n===1?'1er':n)+'-'+M[d.getUTCMonth()]+'-'+d.getUTCFullYear()+'/'}
+function majSrc(){var iso=$('pd').value;$('s-presse').href=ftUrl(iso,1);$('s-prono').href=ftUrl(iso,0)}
+$('pd').addEventListener('change',majSrc);majSrc();
 
 function trouver(t){for(var i=0;i<TOUS.length;i++)if(TOUS[i].tel===t)return TOUS[i]}
 function maj(t,chg,acc){msg('Enregistrement…');var b=db.batch();b.set(MB.doc(t),chg,{merge:true});acc.maj=FV.serverTimestamp();b.set(ACC,acc,{merge:true});
