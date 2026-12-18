@@ -134,12 +134,15 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
  </div>
 
  <div class="c" id="membre">
-  <b>Ajouter un membre</b>
+  <b>📝 Inscrire un membre</b>
+  <p class="t">Colle ici le message « Inscription Shema » reçu sur WhatsApp : les champs se remplissent tout seuls.</p>
+  <textarea id="amsg" rows="4" placeholder="Inscription Shema&#10;Nom : …&#10;Prénom : …&#10;WhatsApp : …"></textarea>
   <input id="an" placeholder="Nom et prénom">
   <input id="at" inputmode="numeric" placeholder="WhatsApp (8 chiffres)">
   <label class="t"><input id="ap" type="checkbox" style="width:auto;margin-right:6px">A payé (ouvrir 30 jours)</label><br><br>
   <button id="ba">Ajouter</button>
   <div id="ar" class="t" style="margin-top:8px"></div>
+  <a id="awa" class="hide" target="_blank" rel="noopener" style="display:block;margin-top:10px;padding:13px;border-radius:10px;background:#1f9d55;color:#fff;text-align:center;font-weight:700;text-decoration:none">📲 Envoyer le code sur WhatsApp</a>
  </div>
 
  <div class="c">
@@ -294,6 +297,13 @@ function chargerStats(){var d7=jour(-6),auj=jour(0);db.collection('visites').whe
 }).catch(function(e){$('st-live').textContent='Statistiques indisponibles ('+e.code+'). As-tu publié les nouvelles règles Firebase ?'})}
 $('st-maj').onclick=chargerStats;setInterval(function(){if(auth.currentUser&&!document.hidden)chargerStats()},30000);
 
+$('amsg').addEventListener('input',function(){var x=$('amsg').value,g=function(re){var m=x.match(re);return m?m[1].trim():''};
+ var nom=g(/(?:^|\n)\s*Nom\s*:\s*(.+)/i),pre=g(/Pr[ée]nom\s*:\s*(.+)/i),tel=g(/WhatsApp\s*:\s*([+\d\s]+)/i).replace(/\D/g,'').slice(-8);
+ if(nom||pre)$('an').value=(pre+' '+nom).trim();if(tel)$('at').value=tel;$('awa').classList.add('hide')});
+function bienvenue(t,nom,paye){var pr=(nom||'').split(' ')[0]||'',fin=fr(jour(30)),promo=Date.now()<Date.parse('2026-12-21T08:00:00+01:00');
+ return 'Bonjour '+pr+',\n\n*Bienvenue sur Calcul Matrice Loto et PMU*\nTon inscription est enregistrée.\n\n*Ton code d’accès : '+codeInscr(t)+'*\nOuvre l’application, écris ton numéro WhatsApp et ce code :\nhttps://calcul-matrice-loto.pages.dev\n'
+  +(paye?'\n*Accès VIP activé jusqu’au '+fin+'*\n':'')+(promo?'\nPromo : tout est ouvert gratuitement jusqu’au lundi 21/12 à 8h.\n':'')+'\nNasser, admin du groupe'}
+
 function trouver(t){for(var i=0;i<TOUS.length;i++)if(TOUS[i].tel===t)return TOUS[i]}
 function maj(t,chg,acc){msg('Enregistrement…');var b=db.batch();b.set(MB.doc(t),chg,{merge:true});acc.maj=FV.serverTimestamp();b.set(ACC,acc,{merge:true});
  return b.commit().then(function(){var m=trouver(t);if(!m){m={tel:t};TOUS.push(m)}Object.assign(m,chg);afficher();msg('Enregistré.')})
@@ -311,7 +321,8 @@ $('ba').onclick=function(){var t=$('at').value.replace(/\D/g,'').slice(-8),nom=$
  var ex={nom:nom||(trouver(t)||{}).nom||'',inscrit:true,tel:t};
  (($('ap').checked)?ouvrir30(t,ex):inscrire(t,ex)).then(function(){
   $('ar').innerHTML='<b>'+esc(ex.nom)+'</b> '+t+' · code d’inscription <b>'+codeInscr(t)+'</b>'+($('ap').checked?' · VIP jusqu’au '+fr(jour(30)):'');
-  $('an').value='';$('at').value='';$('ap').checked=false})};
+  var pay=$('ap').checked;$('awa').href='https://wa.me/227'+t+'?text='+encodeURIComponent(bienvenue(t,ex.nom,pay));$('awa').classList.remove('hide');
+  $('an').value='';$('at').value='';$('amsg').value='';$('ap').checked=false})};
 
 function b64(x){var r=atob(x),u=new Uint8Array(r.length);for(var i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u}
 $('bi').onclick=function(){var S=crypto.subtle,code=$('ic').value.trim(),f=$('if').files[0],ENC;
