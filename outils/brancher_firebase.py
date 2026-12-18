@@ -10,6 +10,10 @@ head = ('<script>try{window.__ACC=JSON.parse(localStorage.getItem("cml_acces")||
         'try{window.__RES=JSON.parse(localStorage.getItem("cml_res")||"null")}catch(e){window.__RES=null}'
         'try{window.__PMU=JSON.parse(localStorage.getItem("cml_pmu")||"null")}catch(e){window.__PMU=null}'
         'try{window.__PROG=JSON.parse(localStorage.getItem("cml_prog")||"null")}catch(e){window.__PROG=null}</script>')
+head += ('<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
+         '<link rel="icon" href="/icon-192.png"><meta name="theme-color" content="#0d3b66">'
+         '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">'
+         '<meta name="apple-mobile-web-app-title" content="CML"><meta name="apple-mobile-web-app-status-bar-style" content="default">')
 i = s.find('<head>'); assert i >= 0, '<head> introuvable'
 s = s[:i+6] + head + s[i+6:]
 # accès
@@ -42,6 +46,7 @@ j += len('    vip:true\n  };')
 s = s[:j] + '\n' + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pmu_merge.js'), encoding='utf8').read().strip() + s[j:]
 sync = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sync_acces.html'), encoding='utf8').read().strip()
 i = s.rfind('</body>'); assert i >= 0
-s = s[:i] + '<script src="firebase-config.js"></script>' + sync + s[i:]
+inst = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'installer.html'), encoding='utf8').read().strip()
+s = s[:i] + '<script src="firebase-config.js"></script>' + sync + inst + s[i:]
 open(dst, 'w', encoding='utf8').write(s)
 print('ok', len(s))

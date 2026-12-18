@@ -1,4 +1,4 @@
-<!doctype html><html><head><script>try{window.__ACC=JSON.parse(localStorage.getItem("cml_acces")||"null")}catch(e){window.__ACC=null}try{window.__RES=JSON.parse(localStorage.getItem("cml_res")||"null")}catch(e){window.__RES=null}try{window.__PMU=JSON.parse(localStorage.getItem("cml_pmu")||"null")}catch(e){window.__PMU=null}try{window.__PROG=JSON.parse(localStorage.getItem("cml_prog")||"null")}catch(e){window.__PROG=null}</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><script>try{window.__ACC=JSON.parse(localStorage.getItem("cml_acces")||"null")}catch(e){window.__ACC=null}try{window.__RES=JSON.parse(localStorage.getItem("cml_res")||"null")}catch(e){window.__RES=null}try{window.__PMU=JSON.parse(localStorage.getItem("cml_pmu")||"null")}catch(e){window.__PMU=null}try{window.__PROG=JSON.parse(localStorage.getItem("cml_prog")||"null")}catch(e){window.__PROG=null}</script><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/icon-192.png"><meta name="theme-color" content="#0d3b66"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CML"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -4893,4 +4893,35 @@ Promise.all([lire('acces'),lire('resultats'),lire('pmu'),lire('programme')]).the
   :Promise.resolve(!gm&&pv?(function(){try{localStorage.removeItem('cml_prog')}catch(e){}return true})():false);
  return suite.then(function(c2){ch=ch||c2;
  if(ch&&Date.now()-T0<8000){try{if(sessionStorage.getItem('cml_rl'))return;sessionStorage.setItem('cml_rl','1')}catch(e){return}location.reload()}
-})})})();</script></body></html>
+})})})();</script><style>
+#cml-inst{position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;background:#0d3b66;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35);font:15px/1.35 -apple-system,system-ui,sans-serif;display:none;align-items:center;gap:10px}
+#cml-inst img{width:44px;height:44px;border-radius:10px;flex:none}
+#cml-inst .tx{flex:1;min-width:0}#cml-inst b{display:block;font-size:15px}
+#cml-inst button{border:0;border-radius:10px;padding:10px 12px;font-weight:700;font-size:14px;cursor:pointer}
+#cml-inst .ok{background:#1f9d55;color:#fff}#cml-inst .no{background:transparent;color:#cfe0f2;padding:10px 6px}
+#cml-ios{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
+#cml-ios .bx{background:#fff;color:#111;border-radius:18px 18px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px));width:100%;max-width:520px;font:16px/1.45 -apple-system,system-ui,sans-serif}
+#cml-ios h3{margin:0 0 10px;font-size:18px;color:#0d3b66}#cml-ios ol{margin:0 0 14px;padding-left:22px}#cml-ios li{margin:6px 0}
+#cml-ios button{width:100%;border:0;border-radius:12px;padding:13px;font-weight:700;font-size:16px;background:#0d3b66;color:#fff}
+</style>
+<div id="cml-inst" role="dialog" aria-label="Installer l’application"><img src="/icon-192.png" alt=""><div class="tx"><b>Installer l’application CML</b>Un raccourci avec le logo sur votre téléphone</div><button class="ok" id="cml-i-ok">Installer</button><button class="no" id="cml-i-no">Plus tard</button></div>
+<div id="cml-ios"><div class="bx"><h3>Ajouter CML à l’écran d’accueil</h3><ol id="cml-ios-l"></ol><button id="cml-ios-ok">J’ai compris</button></div></div>
+<script>(function(){
+if('serviceWorker' in navigator){try{navigator.serviceWorker.register('/sw.js').catch(function(){})}catch(e){}}
+var st=window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(st)return;
+var bar=document.getElementById('cml-inst'),ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+ android=/android/i.test(navigator.userAgent),dp=null;
+function plusTard(){try{var t=+localStorage.getItem('cml_inst_non')||0;return Date.now()-t<3*864e5}catch(e){return false}}
+function montrer(){if(!plusTard())bar.style.display='flex'}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;setTimeout(montrer,2500)});
+if(ios||android)setTimeout(function(){if(!dp)montrer()},4000);
+document.getElementById('cml-i-no').onclick=function(){bar.style.display='none';try{localStorage.setItem('cml_inst_non',Date.now())}catch(e){}};
+document.getElementById('cml-i-ok').onclick=function(){
+ if(dp){dp.prompt();dp.userChoice.then(function(){bar.style.display='none';dp=null});return}
+ var L=ios?['Appuyez sur le bouton <b>Partager</b> (le carré avec une flèche vers le haut), en bas ou en haut de Safari.','Faites défiler et choisissez <b>Sur l’écran d’accueil</b>.','Appuyez sur <b>Ajouter</b> : l’icône CML apparaît sur votre téléphone.','Sur iPhone, utilisez <b>Safari</b> (pas l’application WhatsApp ni Chrome).']
+  :['Ouvrez ce lien dans <b>Chrome</b> (si vous êtes dans WhatsApp, appuyez sur les 3 points puis « Ouvrir dans Chrome »).','Appuyez sur les <b>3 points</b> en haut à droite.','Choisissez <b>Installer l’application</b> ou <b>Ajouter à l’écran d’accueil</b>.','Confirmez : l’icône CML apparaît sur votre téléphone.'];
+ document.getElementById('cml-ios-l').innerHTML=L.map(function(x){return'<li>'+x+'</li>'}).join('');
+ document.getElementById('cml-ios').style.display='flex';bar.style.display='none'};
+document.getElementById('cml-ios-ok').onclick=function(){document.getElementById('cml-ios').style.display='none'};
+window.addEventListener('appinstalled',function(){bar.style.display='none'});
+})();</script></body></html>
