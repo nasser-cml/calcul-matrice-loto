@@ -4894,34 +4894,44 @@ Promise.all([lire('acces'),lire('resultats'),lire('pmu'),lire('programme')]).the
  return suite.then(function(c2){ch=ch||c2;
  if(ch&&Date.now()-T0<8000){try{if(sessionStorage.getItem('cml_rl'))return;sessionStorage.setItem('cml_rl','1')}catch(e){return}location.reload()}
 })})})();</script><style>
-#cml-inst{position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;background:#0d3b66;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35);font:15px/1.35 -apple-system,system-ui,sans-serif;display:none;align-items:center;gap:10px}
-#cml-inst img{width:44px;height:44px;border-radius:10px;flex:none}
-#cml-inst .tx{flex:1;min-width:0}#cml-inst b{display:block;font-size:15px}
-#cml-inst button{border:0;border-radius:10px;padding:10px 12px;font-weight:700;font-size:14px;cursor:pointer}
-#cml-inst .ok{background:#1f9d55;color:#fff}#cml-inst .no{background:transparent;color:#cfe0f2;padding:10px 6px}
-#cml-ios{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
-#cml-ios .bx{background:#fff;color:#111;border-radius:18px 18px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px));width:100%;max-width:520px;font:16px/1.45 -apple-system,system-ui,sans-serif}
-#cml-ios h3{margin:0 0 10px;font-size:18px;color:#0d3b66}#cml-ios ol{margin:0 0 14px;padding-left:22px}#cml-ios li{margin:6px 0}
-#cml-ios button{width:100%;border:0;border-radius:12px;padding:13px;font-weight:700;font-size:16px;background:#0d3b66;color:#fff}
+#cml-gate{position:fixed;inset:0;z-index:2147483000;background:#0d3b66;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 22px calc(24px + env(safe-area-inset-bottom,0px));font:16px/1.45 -apple-system,system-ui,Roboto,sans-serif;overflow:auto}
+#cml-gate img{width:110px;height:110px;border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.35);margin-bottom:18px}
+#cml-gate h1{font-size:24px;line-height:1.2;margin:0 0 8px}#cml-gate p{margin:0 0 18px;color:#d7e6f5;max-width:420px}
+#cml-gate .bt{display:block;width:100%;max-width:380px;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:800;cursor:pointer;margin:0 auto 12px;text-decoration:none}
+#cml-gate .ok{background:#1f9d55;color:#fff}#cml-gate .sec{background:transparent;color:#cfe0f2;border:1px solid #4a7aa8;font-size:15px;font-weight:600;padding:12px}
+#cml-gate ol{text-align:left;max-width:400px;margin:0 auto 18px;padding-left:22px;color:#fff}#cml-gate li{margin:8px 0}
+#cml-gate .etat{min-height:22px;color:#ffd27a;margin-bottom:10px}
 </style>
-<div id="cml-inst" role="dialog" aria-label="Installer l’application"><img src="/icon-192.png" alt=""><div class="tx"><b>Installer l’application CML</b>Un raccourci avec le logo sur votre téléphone</div><button class="ok" id="cml-i-ok">Installer</button><button class="no" id="cml-i-no">Plus tard</button></div>
-<div id="cml-ios"><div class="bx"><h3>Ajouter CML à l’écran d’accueil</h3><ol id="cml-ios-l"></ol><button id="cml-ios-ok">J’ai compris</button></div></div>
+<div id="cml-gate" role="dialog" aria-label="Installer l’application CML">
+ <img src="/icon-192.png" alt="Logo CML">
+ <h1>Installez l’application CML</h1>
+ <p>Pour utiliser Calcul Matrice Loto et PMU, installez d’abord l’application sur votre téléphone. C’est gratuit et ça prend 5 secondes.</p>
+ <div id="cml-g-zone"></div>
+</div>
 <script>(function(){
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('/sw.js').catch(function(){})}catch(e){}}
-var st=window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(st)return;
-var bar=document.getElementById('cml-inst'),ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
- android=/android/i.test(navigator.userAgent),dp=null;
-function plusTard(){try{var t=+localStorage.getItem('cml_inst_non')||0;return Date.now()-t<3*864e5}catch(e){return false}}
-function montrer(){if(!plusTard())bar.style.display='flex'}
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;setTimeout(montrer,2500)});
-if(ios||android)setTimeout(function(){if(!dp)montrer()},4000);
-document.getElementById('cml-i-no').onclick=function(){bar.style.display='none';try{localStorage.setItem('cml_inst_non',Date.now())}catch(e){}};
-document.getElementById('cml-i-ok').onclick=function(){
- if(dp){dp.prompt();dp.userChoice.then(function(){bar.style.display='none';dp=null});return}
- var L=ios?['Appuyez sur le bouton <b>Partager</b> (le carré avec une flèche vers le haut), en bas ou en haut de Safari.','Faites défiler et choisissez <b>Sur l’écran d’accueil</b>.','Appuyez sur <b>Ajouter</b> : l’icône CML apparaît sur votre téléphone.','Sur iPhone, utilisez <b>Safari</b> (pas l’application WhatsApp ni Chrome).']
-  :['Ouvrez ce lien dans <b>Chrome</b> (si vous êtes dans WhatsApp, appuyez sur les 3 points puis « Ouvrir dans Chrome »).','Appuyez sur les <b>3 points</b> en haut à droite.','Choisissez <b>Installer l’application</b> ou <b>Ajouter à l’écran d’accueil</b>.','Confirmez : l’icône CML apparaît sur votre téléphone.'];
- document.getElementById('cml-ios-l').innerHTML=L.map(function(x){return'<li>'+x+'</li>'}).join('');
- document.getElementById('cml-ios').style.display='flex';bar.style.display='none'};
-document.getElementById('cml-ios-ok').onclick=function(){document.getElementById('cml-ios').style.display='none'};
-window.addEventListener('appinstalled',function(){bar.style.display='none'});
+var st=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+function lu(){try{return localStorage.getItem('cml_installe')==='1'}catch(e){return false}}
+function fait(){try{localStorage.setItem('cml_installe','1')}catch(e){}}
+if(st){fait();return}if(lu())return;
+var G=document.getElementById('cml-gate'),Z=document.getElementById('cml-g-zone'),ua=navigator.userAgent,dp=null,
+ ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+ chrome=/Chrome\/\d/.test(ua)&&!/wv\)|; wv|EdgA|OPR|SamsungBrowser|FBAN|FBAV|Instagram|WhatsApp/i.test(ua);
+G.style.display='flex';document.documentElement.style.overflow='hidden';
+function fermer(){G.style.display='none';document.documentElement.style.overflow=''}
+function ecran(h){Z.innerHTML=h}
+function finInstalle(){fait();ecran('<p><b>Application installée.</b></p><p>Fermez cette page et ouvrez CML depuis l’icône sur votre téléphone.</p><button class="bt sec" id="cml-g-ici">Continuer ici</button>');
+ document.getElementById('cml-g-ici').onclick=fermer}
+function manuel(){var L=ios?['Ouvrez ce lien dans <b>Safari</b>.','Appuyez sur <b>Partager</b> (le carré avec une flèche vers le haut).','Choisissez <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>.']
+ :['Appuyez sur les <b>3 points ⋮</b> en haut à droite de Chrome.','Choisissez <b>Installer l’application</b> ou <b>Ajouter à l’écran d’accueil</b>.','Confirmez avec <b>Installer</b>.'];
+ var h='<ol>'+L.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol>';
+ if(!ios&&!chrome)h='<p>Vous n’êtes pas dans Chrome. Ouvrez d’abord le lien dans Chrome :</p><a class="bt ok" href="intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end">Ouvrir dans Chrome</a>'+h;
+ h+='<button class="bt sec" id="cml-g-fait">C’est fait, j’ai installé l’application</button>';ecran(h);
+ document.getElementById('cml-g-fait').onclick=function(){fait();finInstalle()}}
+function pret(){ecran('<div class="etat" id="cml-g-e"></div><button class="bt ok" id="cml-g-ok">📲 Installer l’application</button>');
+ document.getElementById('cml-g-ok').onclick=function(){if(!dp){manuel();return}dp.prompt();dp.userChoice.then(function(c){
+  if(c&&c.outcome==='accepted')finInstalle();else{document.getElementById('cml-g-e').textContent='L’installation est nécessaire pour continuer.'}dp=null}).catch(manuel)}}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;pret()});
+window.addEventListener('appinstalled',finInstalle);
+pret();setTimeout(function(){if(!dp)manuel()},3500);
 })();</script></body></html>
