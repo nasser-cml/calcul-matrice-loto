@@ -52,6 +52,15 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
   <a id="awa" class="hide" target="_blank" rel="noopener" style="display:block;margin-top:10px;padding:13px;border-radius:10px;background:#1f9d55;color:#fff;text-align:center;font-weight:700;text-decoration:none">📲 Envoyer le code sur WhatsApp</a>
  </div>
 
+ <div class="c" id="vip">
+  <b>⭐ Activer un membre VIP</b>
+  <p class="t">Tape le numéro du membre qui a payé : il aura 30 jours de VIP.</p>
+  <input id="vt" inputmode="numeric" placeholder="Numéro WhatsApp (8 chiffres)">
+  <div id="vi" class="t" style="margin:2px 0 8px"></div>
+  <button class="g" id="bv30">Ouvrir 30 jours VIP</button>
+  <a id="vwa" class="hide" target="_blank" rel="noopener" style="display:block;margin-top:10px;padding:13px;border-radius:10px;background:#1f9d55;color:#fff;text-align:center;font-weight:700;text-decoration:none">📲 Prévenir le membre sur WhatsApp</a>
+ </div>
+
  <div class="c" id="stats">
   <b>📊 Statistiques des connexions</b>
   <div id="st-live" style="margin:10px 0 4px;font-size:18px;font-weight:800"></div>
@@ -304,6 +313,15 @@ $('amsg').addEventListener('input',function(){var x=$('amsg').value,g=function(r
 function bienvenue(t,nom,paye){var pr=(nom||'').split(' ')[0]||'',fin=fr(jour(30)),promo=Date.now()<Date.parse('2026-12-21T08:00:00+01:00');
  return 'Bonjour '+pr+',\n\n*Bienvenue sur Calcul Matrice Loto et PMU*\nTon inscription est enregistrée.\n\n*Ton code d’accès : '+codeInscr(t)+'*\nOuvre l’application, écris ton numéro WhatsApp et ce code :\nhttps://calcul-matrice-loto.pages.dev\n'
   +(paye?'\n*Accès VIP activé jusqu’au '+fin+'*\n':'')+(promo?'\nPromo : tout est ouvert gratuitement jusqu’au lundi 21/12 à 8h.\n':'')+'\nNasser, admin du groupe'}
+
+function vInfo(){var x=$('vt').value.replace(/\D/g,'').slice(-8),m=x.length===8?trouver(x):null,auj=jour(0);$('vwa').classList.add('hide');
+ if(x.length<8){$('vi').textContent='';return}
+ $('vi').innerHTML=m?('<b>'+esc(m.nom||'Sans nom')+'</b> · code '+codeInscr(x)+' · '+(m.vip&&m.vip>=auj?'VIP jusqu’au '+fr(m.vip):'pas VIP')+(m.bloque?' · bloqué':'')):'Numéro pas encore inscrit : il sera ajouté. Code '+codeInscr(x)+'.'}
+$('vt').addEventListener('input',vInfo);
+$('bv30').onclick=function(){var x=$('vt').value.replace(/\D/g,'').slice(-8);if(x.length!==8){msg('Le numéro doit avoir 8 chiffres.');return}
+ var m=trouver(x)||{},fin=fr(jour(30));ouvrir30(x,{inscrit:true,tel:x,nom:m.nom||''}).then(function(){vInfo();
+  var pr=(m.nom||'').split(' ')[0]||'';$('vwa').href='https://wa.me/227'+x+'?text='+encodeURIComponent('Bonjour '+pr+',\n\n*Ton accès VIP Calcul Matrice Loto et PMU est activé*\nValable jusqu’au *'+fin+'*.\n\nTon code d’accès : *'+codeInscr(x)+'*\nhttps://calcul-matrice-loto.pages.dev\n\nMerci pour ta confiance.\nNasser, admin du groupe');
+  $('vwa').classList.remove('hide')})};
 
 function trouver(t){for(var i=0;i<TOUS.length;i++)if(TOUS[i].tel===t)return TOUS[i]}
 function maj(t,chg,acc){msg('Enregistrement…');var b=db.batch();b.set(MB.doc(t),chg,{merge:true});acc.maj=FV.serverTimestamp();b.set(ACC,acc,{merge:true});
