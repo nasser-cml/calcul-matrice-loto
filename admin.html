@@ -40,7 +40,7 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
   <button class="g" id="bi">Importer les données</button>
  </div>
 
- <div class="c">
+ <div class="c" id="stats">
   <b>📊 Statistiques des connexions</b>
   <div id="st-live" style="margin:10px 0 4px;font-size:18px;font-weight:800"></div>
   <div id="st-jours" class="t" style="margin:8px 0"></div>
@@ -49,7 +49,7 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
   <button class="s" id="st-maj" style="margin-top:10px">Actualiser</button>
  </div>
 
- <div class="c">
+ <div class="c" id="sources">
   <b>📚 Où trouver les informations</b>
   <p class="t">Appuie sur un lien : il s’ouvre dans un nouvel onglet. Reviens ensuite ici pour remplir.</p>
   <div class="src">
@@ -74,7 +74,7 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
   <p class="t">Les liens Frequence Turf suivent la date choisie dans « PMU · Prochaine course ».</p>
  </div>
 
- <div class="c">
+ <div class="c" id="niger">
   <b>Publier un résultat · Loto Niger 🇳🇪</b>
   <input id="nd" type="date">
   <input id="nt" inputmode="numeric" placeholder="N° du tirage (ex. 5229)">
@@ -82,7 +82,7 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
   <button class="g" id="bn">Publier Loto Niger</button>
  </div>
 
- <div class="c">
+ <div class="c" id="ci">
   <b>Publier un résultat · Côte d’Ivoire 🇨🇮</b>
   <input id="cd" type="date">
   <input id="cn" list="cnoms" placeholder="Nom du tirage (ex. Akwaba)">
@@ -92,7 +92,7 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
   <button class="g" id="bc">Publier Côte d’Ivoire</button>
  </div>
 
- <div class="c">
+ <div class="c" id="pmu">
   <b>PMU · Prochaine course (Quinté) 🏇</b>
   <input id="pd" type="date">
   <input id="pc" placeholder="Hippodrome – Prix (ex. VINCENNES – PRIX DE ROANNE)">
@@ -106,7 +106,7 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
   <button class="g" id="bp">Publier la course</button>
  </div>
 
- <div class="c">
+ <div class="c" id="programme">
   <b>PMU Niger · Programme officiel LONANI 📄</b>
   <p class="t">Les photos du programme que tu reçois de la LONANI (1 à 3 pages). Il s’affiche dans « Pronostic PMU Niger » le jour de la course publiée ci-dessus.</p>
   <input id="gd" type="date">
@@ -117,7 +117,7 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
   <div id="gl" class="t" style="margin-top:8px"></div>
  </div>
 
- <div class="c">
+ <div class="c" id="arrivee">
   <b>PMU · Arrivée 🏁</b>
   <input id="rd" type="date">
   <input id="rc" placeholder="Hippodrome – Prix (laisse vide si c’est la course publiée ci-dessus)">
@@ -133,7 +133,7 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
   <div id="pl" class="t"></div>
  </div>
 
- <div class="c">
+ <div class="c" id="membre">
   <b>Ajouter un membre</b>
   <input id="an" placeholder="Nom et prénom">
   <input id="at" inputmode="numeric" placeholder="WhatsApp (8 chiffres)">
@@ -149,7 +149,7 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
   <button class="g" id="bj">Copier les changements</button> <button class="s" id="bv">Vider</button>
  </div>
 
- <h2>Membres <span id="cnt" class="t"></span></h2>
+ <h2 id="membres">Membres <span id="cnt" class="t"></span></h2>
  <input id="q" placeholder="Rechercher un nom ou un numéro">
  <div id="list" class="c"></div>
 </div>
@@ -174,7 +174,7 @@ $('bl').onclick=function(){msg('Connexion…');auth.signInWithEmailAndPassword($
  .then(function(){msg('');$('pw').value=''}).catch(function(e){msg('Connexion refusée : vérifie l’e-mail et le mot de passe.')})};
 $('bo').onclick=function(){auth.signOut()};
 auth.onAuthStateChanged(function(u){$('login').classList.toggle('hide',!!u);$('app').classList.toggle('hide',!u);
- if(u){$('who').textContent='Connecté : '+u.email;$('nd').value=$('cd').value=$('rd').value=$('pd').value=$('gd').value=jour(0);majSrc();charger();chargerRes();chargerPmu();chargerProg();chargerStats()}});
+ if(u){$('who').textContent='Connecté : '+u.email;$('nd').value=$('cd').value=$('rd').value=$('pd').value=$('gd').value=jour(0);majSrc();charger();chargerRes();chargerPmu();chargerProg();chargerStats();if(location.hash)setTimeout(function(){var e=document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView({behavior:'smooth'})},800)}});
 
 function charger(){msg('Chargement…');
  Promise.all([ACC.get(),MB.get()]).then(function(r){

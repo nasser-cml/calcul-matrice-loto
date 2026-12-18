@@ -75,7 +75,8 @@ s = s[:j] + '\n' + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 sync = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sync_acces.html'), encoding='utf8').read().strip()
 i = s.rfind('</body>'); assert i >= 0
 vis = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'visites.html'), encoding='utf8').read().strip()
+adm = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'raccourcis_admin.html'), encoding='utf8').read().strip()
 inst = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'installer.html'), encoding='utf8').read().strip()
-s = s[:i] + '<script src="firebase-config.js"></script>' + sync + vis + inst + s[i:]
+s = s[:i] + '<script src="firebase-config.js"></script>' + sync + vis + adm + inst + s[i:]
 open(dst, 'w', encoding='utf8').write(s)
 print('ok', len(s))

@@ -1,0 +1,47 @@
+<style>
+#cml-adm-b{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147482000;border:0;border-radius:24px;background:#0d3b66;color:#fff;font:700 14px/1 -apple-system,system-ui,Roboto,sans-serif;padding:12px 14px;box-shadow:0 6px 18px rgba(0,0,0,.35);display:none}
+#cml-adm{position:fixed;inset:0;z-index:2147482001;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+#cml-adm .bx{background:#10263d;color:#eef;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom,0px));font:15px/1.4 -apple-system,system-ui,Roboto,sans-serif}
+#cml-adm h3{margin:2px 4px 10px;font-size:18px}#cml-adm .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#cml-adm a,#cml-adm button.k{display:block;text-align:left;text-decoration:none;color:#fff;background:#1d3a5c;border:0;border-radius:12px;padding:12px;font:600 14px/1.3 -apple-system,system-ui,Roboto,sans-serif;min-height:52px}
+#cml-adm a.p{background:#1f9d55;grid-column:1/-1;font-size:16px}#cml-adm .t{color:#9fb6cf;font-size:12px;margin:12px 4px 6px}
+#cml-adm .f{width:100%;margin-top:12px;border:0;border-radius:12px;padding:13px;background:#33506e;color:#fff;font:700 15px -apple-system,system-ui,Roboto,sans-serif}
+</style>
+<button id="cml-adm-b" type="button">🔐 Admin</button>
+<div id="cml-adm" role="dialog" aria-label="Raccourcis admin"><div class="bx">
+ <h3>🔐 Raccourcis admin</h3>
+ <div class="g">
+  <a class="p" href="/admin.html">Ouvrir l’espace admin</a>
+  <a href="/admin.html#membre">➕ Ajouter un membre</a>
+  <a href="/admin.html#membres">👥 Membres et codes</a>
+  <a href="/admin.html#stats">📊 Statistiques</a>
+  <a href="/admin.html#niger">🇳🇪 Résultat Loto Niger</a>
+  <a href="/admin.html#ci">🇨🇮 Résultat Côte d’Ivoire</a>
+  <a href="/admin.html#pmu">🏇 Course PMU</a>
+  <a href="/admin.html#programme">📄 Programme LONANI</a>
+  <a href="/admin.html#arrivee">🏁 Arrivée PMU</a>
+  <a href="/admin.html#sources">📚 Sources</a>
+ </div>
+ <div class="t">Partager</div>
+ <div class="g">
+  <button class="k" type="button" data-c="https://calcul-matrice-loto.pages.dev">📋 Copier le lien membres</button>
+  <a href="/?reinit">🧪 Refaire un test</a>
+ </div>
+ <div class="t">Outils (rarement utiles)</div>
+ <div class="g">
+  <a href="https://console.firebase.google.com/project/calcul-matrice-loto/firestore" target="_blank" rel="noopener">🔥 Firebase</a>
+  <a href="https://dash.cloudflare.com" target="_blank" rel="noopener">☁️ Cloudflare</a>
+  <a href="https://github.com/nasser-cml/calcul-matrice-loto" target="_blank" rel="noopener">💾 GitHub</a>
+  <a href="https://info.lonani.ne/resultats" target="_blank" rel="noopener">🎱 LONANI</a>
+ </div>
+ <button class="f" type="button" id="cml-adm-x">Fermer</button>
+</div></div>
+<script>(function(){
+function t8(s){var d=String(s||'').replace(/\D/g,'');if(d.slice(0,2)==='00')d=d.slice(2);return d.slice(-8)}
+var i=null;try{i=JSON.parse(localStorage.getItem('shema_info_v2')||'null');if(localStorage.getItem('shema_ok_v2')!=='1')i=null}catch(e){}
+if(!i||t8(i.t)!=='96508580')return;
+var B=document.getElementById('cml-adm-b'),M=document.getElementById('cml-adm');B.style.display='block';
+B.onclick=function(){M.style.display='flex'};document.getElementById('cml-adm-x').onclick=function(){M.style.display='none'};
+M.addEventListener('click',function(e){if(e.target===M)M.style.display='none';var b=e.target.closest('button[data-c]');if(!b)return;var x=b.textContent;
+ (navigator.clipboard?navigator.clipboard.writeText(b.dataset.c):Promise.reject()).then(function(){b.textContent='✓ Lien copié'},function(){b.textContent='calcul-matrice-loto.pages.dev'}).then(function(){setTimeout(function(){b.textContent=x},2000)})});
+})();</script>
