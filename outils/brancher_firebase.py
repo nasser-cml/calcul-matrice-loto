@@ -9,7 +9,9 @@ if 'cml_acces' in s:
 head = ('<script>try{window.__ACC=JSON.parse(localStorage.getItem("cml_acces")||"null")}catch(e){window.__ACC=null}'
         'try{window.__RES=JSON.parse(localStorage.getItem("cml_res")||"null")}catch(e){window.__RES=null}'
         'try{window.__PMU=JSON.parse(localStorage.getItem("cml_pmu")||"null")}catch(e){window.__PMU=null}'
-        'try{window.__PROG=JSON.parse(localStorage.getItem("cml_prog")||"null")}catch(e){window.__PROG=null}</script>')
+        'try{window.__PROG=JSON.parse(localStorage.getItem("cml_prog")||"null")}catch(e){window.__PROG=null}'
+        'try{if(localStorage.getItem("shema_ok_v2")!=="1"&&!/[?&]reinit/.test(location.search)){var m=document.cookie.match(/(?:^|; )cml_id=([^;]+)/);'
+        'if(m){var o=JSON.parse(decodeURIComponent(m[1]));if(o&&o.t){localStorage.setItem("shema_info_v2",JSON.stringify(o));localStorage.setItem("shema_ok_v2","1");localStorage.setItem("cml_installe","1")}}}}catch(e){}</script>')
 head += ('<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
          '<link rel="icon" href="/icon-192.png"><meta name="theme-color" content="#0d3b66">'
          '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">'
@@ -26,13 +28,13 @@ assert s.count(o) == 1, 'entrée automatique des inscrits introuvable'
 s = s.replace(o, "if(false){try{localStorage.setItem(KEY,'1')}catch(e){}}")
 o = "var dejaI=inscrit(tel2.value);"
 assert s.count(o) == 1, 'dejaI introuvable'
-s = s.replace(o, "var dejaI=false;")
+s = s.replace(o, "var dejaI=!!(window.__VAL&&window.__VAL[tel8(tel2.value)]);")
 for o in ["function etape2(){if(!tel2.value)tel2.value=tel.value;f1.hidden=true;f2.hidden=false;if(window.__GRATUIT){",
           "if(!dejaI&&!window.__GRATUIT&&cin.value.length!==4)", "if(!dejaI&&!window.__GRATUIT&&cin.value!==codeDe(tel2.value))"]:
     assert s.count(o) == 1, 'étape 2 introuvable'
     s = s.replace(o, o.replace('window.__GRATUIT', 'false'))
 # Lien de remise à zéro pour les tests : ?reinit
-s = s.replace(head, head + '<script>if(/[?&]reinit/.test(location.search)){try{localStorage.clear();sessionStorage.clear()}catch(e){}location.replace(location.pathname)}</script>', 1)
+s = s.replace(head, head + '<script>if(/[?&]reinit/.test(location.search)){try{localStorage.clear();sessionStorage.clear();document.cookie="cml_id=;max-age=0;path=/"}catch(e){}location.replace(location.pathname)}</script>', 1)
 
 # Textes de l'inscription : message WhatsApp + code pour tout le monde
 for a, b in [
@@ -75,8 +77,9 @@ s = s[:j] + '\n' + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 sync = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sync_acces.html'), encoding='utf8').read().strip()
 i = s.rfind('</body>'); assert i >= 0
 vis = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'visites.html'), encoding='utf8').read().strip()
+con = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'connexion.html'), encoding='utf8').read().strip()
 adm = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'raccourcis_admin.html'), encoding='utf8').read().strip()
 inst = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'installer.html'), encoding='utf8').read().strip()
-s = s[:i] + '<script src="firebase-config.js"></script>' + sync + vis + adm + inst + s[i:]
+s = s[:i] + '<script src="firebase-config.js"></script>' + sync + vis + con + adm + inst + s[i:]
 open(dst, 'w', encoding='utf8').write(s)
 print('ok', len(s))

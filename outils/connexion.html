@@ -1,0 +1,28 @@
+<script>(function(){var C=window.FIREBASE_CONFIG;if(!C||!window.fetch)return;
+var KEY='shema_ok_v2',KEY1='shema_info_v2',U='https://firestore.googleapis.com/v1/projects/'+C.projectId+'/databases/(default)/documents/valides/';
+function t8(s){var d=String(s||'').replace(/\D/g,'');if(d.slice(0,2)==='00')d=d.slice(2);return d.slice(-8)}
+function L(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function S(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+window.__VAL=window.__VAL||{};
+function verifier(t,cb){t=t8(t);if(t.length!==8)return cb(false);if(window.__VAL[t])return cb(true,window.__VAL[t]);
+ fetch(U+t+'?key='+C.apiKey).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.fields){window.__VAL[t]=(d.fields.nom&&d.fields.nom.stringValue)||' ';cb(true,window.__VAL[t])}else cb(false)}).catch(function(){cb(false)})}
+// 1) Mémoire de secours (cookie d'un an) + enregistrement du numéro validé
+var i=null;try{i=JSON.parse(L(KEY1)||'null')}catch(e){}
+if(L(KEY)==='1'&&i&&i.t){var t=t8(i.t);
+ try{document.cookie='cml_id='+encodeURIComponent(JSON.stringify({n:i.n||'',p:i.p||'',t:t}))+';max-age=31536000;path=/;SameSite=Lax'}catch(e){}
+ if(L('cml_val')!==t){fetch(U+t+'?key='+C.apiKey+'&updateMask.fieldPaths=tel&updateMask.fieldPaths=nom&currentDocument.exists=false',{method:'PATCH',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({fields:{tel:{stringValue:t},nom:{stringValue:((i.p||'')+' '+(i.n||'')).trim().slice(0,70)}}})}).then(function(r){if(r.ok||r.status===400||r.status===403||r.status===409)S('cml_val',t)}).catch(function(){})}
+ return}
+// 2) Écran d'inscription : un numéro déjà validé se connecte sans code
+function entrer(t,n,p){S(KEY1,JSON.stringify({n:n||'',p:p||'',t:t}));S(KEY,'1');try{location.reload()}catch(e){}}
+var tel=document.getElementById('g-tel'),go=document.getElementById('g-go'),tel2=document.getElementById('g-tel2'),cin=document.getElementById('g-code'),
+ deja=document.getElementById('g-deja'),nom=document.getElementById('g-nom'),pre=document.getElementById('g-pre');
+if(deja){deja.textContent='🔑 Déjà inscrit ? Connexion avec mon numéro';deja.style.setProperty('display','block','important');deja.style.setProperty('margin','4px 0 14px');var lb0=document.querySelector('label[for="g-nom"]');if(lb0)lb0.parentNode.insertBefore(deja,lb0)}
+function aide(el,ok){var id=el.id+'-ok',p=document.getElementById(id);if(!p){p=document.createElement('p');p.id=id;p.style.cssText='margin:6px 0 0;font-weight:700;color:#1f9d55';el.closest('.fld').after(p)}
+ p.textContent=ok?'✅ Numéro reconnu : appuie sur le bouton pour entrer, sans code.':''}
+if(tel&&go){tel.addEventListener('input',function(){verifier(tel.value,function(ok){aide(tel,ok);go.textContent=ok?'Entrer':'Accéder'})});
+ go.addEventListener('click',function(e){var t=t8(tel.value);if(window.__VAL[t]){e.preventDefault();e.stopImmediatePropagation();entrer(t,(nom&&nom.value.trim())||'',(pre&&pre.value.trim())||window.__VAL[t].trim())}},true)}
+if(tel2){var maj=function(){verifier(tel2.value,function(ok){aide(tel2,ok);if(cin){var f=cin.closest('.fld');if(f)f.style.display=ok?'none':'';var lb=document.querySelector('label[for="g-code"]');if(lb)lb.style.display=ok?'none':''}})};
+ tel2.addEventListener('input',maj);setTimeout(maj,300);
+ var f2=document.getElementById('gcode');if(f2)f2.addEventListener('submit',function(e){var t=t8(tel2.value);if(window.__VAL[t]){e.preventDefault();e.stopImmediatePropagation();entrer(t,'',window.__VAL[t].trim())}},true)}
+})();</script>

@@ -1,4 +1,4 @@
-<!doctype html><html><head><script>try{window.__ACC=JSON.parse(localStorage.getItem("cml_acces")||"null")}catch(e){window.__ACC=null}try{window.__RES=JSON.parse(localStorage.getItem("cml_res")||"null")}catch(e){window.__RES=null}try{window.__PMU=JSON.parse(localStorage.getItem("cml_pmu")||"null")}catch(e){window.__PMU=null}try{window.__PROG=JSON.parse(localStorage.getItem("cml_prog")||"null")}catch(e){window.__PROG=null}</script><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/icon-192.png"><meta name="theme-color" content="#0d3b66"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CML"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script>if(/[?&]reinit/.test(location.search)){try{localStorage.clear();sessionStorage.clear()}catch(e){}location.replace(location.pathname)}</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><script>try{window.__ACC=JSON.parse(localStorage.getItem("cml_acces")||"null")}catch(e){window.__ACC=null}try{window.__RES=JSON.parse(localStorage.getItem("cml_res")||"null")}catch(e){window.__RES=null}try{window.__PMU=JSON.parse(localStorage.getItem("cml_pmu")||"null")}catch(e){window.__PMU=null}try{window.__PROG=JSON.parse(localStorage.getItem("cml_prog")||"null")}catch(e){window.__PROG=null}try{if(localStorage.getItem("shema_ok_v2")!=="1"&&!/[?&]reinit/.test(location.search)){var m=document.cookie.match(/(?:^|; )cml_id=([^;]+)/);if(m){var o=JSON.parse(decodeURIComponent(m[1]));if(o&&o.t){localStorage.setItem("shema_info_v2",JSON.stringify(o));localStorage.setItem("shema_ok_v2","1");localStorage.setItem("cml_installe","1")}}}}catch(e){}</script><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/icon-192.png"><meta name="theme-color" content="#0d3b66"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CML"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script>if(/[?&]reinit/.test(location.search)){try{localStorage.clear();sessionStorage.clear();document.cookie="cml_id=;max-age=0;path=/"}catch(e){}location.replace(location.pathname)}</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -4317,7 +4317,7 @@ if(g&&g.iso&&g.pages&&g.pages.length&&lab(g.iso)===PMU.date)PMU.niger={jour:PMU.
     f2.addEventListener('submit',function(e){
       e.preventDefault();
       if(String(tel2.value).replace(/\D/g,'').length<8){cerr.textContent='Écris ton numéro WhatsApp.';tel2.focus();return}
-      var dejaI=false;
+      var dejaI=!!(window.__VAL&&window.__VAL[tel8(tel2.value)]);
       if(!dejaI&&!false&&cin.value.length!==4){cerr.textContent='Le code a 4 chiffres.';return}
       if(!dejaI&&!false&&cin.value!==codeDe(tel2.value)){cerr.textContent='Code incorrect. Vérifie ton numéro et le code envoyé par Nasser.';return}
       ecrire(KEY1,JSON.stringify({n:propre(nom.value),p:propre(pre.value),t:propre(tel2.value)}));
@@ -4903,6 +4903,33 @@ function envoyer(){var i=info();if(!i||!i.t||!ok()||document.hidden)return;var t
  fetch('https://firestore.googleapis.com/v1/projects/'+C.projectId+'/databases/(default)/documents/visites/'+id+'?key='+C.apiKey+'&updateMask.fieldPaths=tel&updateMask.fieldPaths=nom&updateMask.fieldPaths=iso&updateMask.fieldPaths=der&updateMask.fieldPaths=app',
   {method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(function(){})}
 setTimeout(envoyer,3000);setInterval(envoyer,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)envoyer()});
+})();</script><script>(function(){var C=window.FIREBASE_CONFIG;if(!C||!window.fetch)return;
+var KEY='shema_ok_v2',KEY1='shema_info_v2',U='https://firestore.googleapis.com/v1/projects/'+C.projectId+'/databases/(default)/documents/valides/';
+function t8(s){var d=String(s||'').replace(/\D/g,'');if(d.slice(0,2)==='00')d=d.slice(2);return d.slice(-8)}
+function L(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function S(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+window.__VAL=window.__VAL||{};
+function verifier(t,cb){t=t8(t);if(t.length!==8)return cb(false);if(window.__VAL[t])return cb(true,window.__VAL[t]);
+ fetch(U+t+'?key='+C.apiKey).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.fields){window.__VAL[t]=(d.fields.nom&&d.fields.nom.stringValue)||' ';cb(true,window.__VAL[t])}else cb(false)}).catch(function(){cb(false)})}
+// 1) Mémoire de secours (cookie d'un an) + enregistrement du numéro validé
+var i=null;try{i=JSON.parse(L(KEY1)||'null')}catch(e){}
+if(L(KEY)==='1'&&i&&i.t){var t=t8(i.t);
+ try{document.cookie='cml_id='+encodeURIComponent(JSON.stringify({n:i.n||'',p:i.p||'',t:t}))+';max-age=31536000;path=/;SameSite=Lax'}catch(e){}
+ if(L('cml_val')!==t){fetch(U+t+'?key='+C.apiKey+'&updateMask.fieldPaths=tel&updateMask.fieldPaths=nom&currentDocument.exists=false',{method:'PATCH',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({fields:{tel:{stringValue:t},nom:{stringValue:((i.p||'')+' '+(i.n||'')).trim().slice(0,70)}}})}).then(function(r){if(r.ok||r.status===400||r.status===403||r.status===409)S('cml_val',t)}).catch(function(){})}
+ return}
+// 2) Écran d'inscription : un numéro déjà validé se connecte sans code
+function entrer(t,n,p){S(KEY1,JSON.stringify({n:n||'',p:p||'',t:t}));S(KEY,'1');try{location.reload()}catch(e){}}
+var tel=document.getElementById('g-tel'),go=document.getElementById('g-go'),tel2=document.getElementById('g-tel2'),cin=document.getElementById('g-code'),
+ deja=document.getElementById('g-deja'),nom=document.getElementById('g-nom'),pre=document.getElementById('g-pre');
+if(deja){deja.textContent='🔑 Déjà inscrit ? Connexion avec mon numéro';deja.style.setProperty('display','block','important');deja.style.setProperty('margin','4px 0 14px');var lb0=document.querySelector('label[for="g-nom"]');if(lb0)lb0.parentNode.insertBefore(deja,lb0)}
+function aide(el,ok){var id=el.id+'-ok',p=document.getElementById(id);if(!p){p=document.createElement('p');p.id=id;p.style.cssText='margin:6px 0 0;font-weight:700;color:#1f9d55';el.closest('.fld').after(p)}
+ p.textContent=ok?'✅ Numéro reconnu : appuie sur le bouton pour entrer, sans code.':''}
+if(tel&&go){tel.addEventListener('input',function(){verifier(tel.value,function(ok){aide(tel,ok);go.textContent=ok?'Entrer':'Accéder'})});
+ go.addEventListener('click',function(e){var t=t8(tel.value);if(window.__VAL[t]){e.preventDefault();e.stopImmediatePropagation();entrer(t,(nom&&nom.value.trim())||'',(pre&&pre.value.trim())||window.__VAL[t].trim())}},true)}
+if(tel2){var maj=function(){verifier(tel2.value,function(ok){aide(tel2,ok);if(cin){var f=cin.closest('.fld');if(f)f.style.display=ok?'none':'';var lb=document.querySelector('label[for="g-code"]');if(lb)lb.style.display=ok?'none':''}})};
+ tel2.addEventListener('input',maj);setTimeout(maj,300);
+ var f2=document.getElementById('gcode');if(f2)f2.addEventListener('submit',function(e){var t=t8(tel2.value);if(window.__VAL[t]){e.preventDefault();e.stopImmediatePropagation();entrer(t,'',window.__VAL[t].trim())}},true)}
 })();</script><style>
 #cml-adm-b{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147482000;border:0;border-radius:24px;background:#0d3b66;color:#fff;font:700 14px/1 -apple-system,system-ui,Roboto,sans-serif;padding:12px 14px;box-shadow:0 6px 18px rgba(0,0,0,.35);display:none}
 #cml-adm{position:fixed;inset:0;z-index:2147482001;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
