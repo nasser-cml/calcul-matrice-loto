@@ -46,22 +46,20 @@ def chevaux(d, r, c):
     return out, np_
 
 def presse(d):
-    """Lit la page « pronostics de la presse » de Frequence Turf : lignes « Journal : 8 numéros »."""
+    """Lit la page « pronostics de la presse » de Frequence Turf : un titre par journal puis une liste de 8 numéros."""
     n = d.day
     url = f"https://frequence-turf.fr/pronostics-de-la-presse-pour-le-quinte-du-{JOURS[d.weekday()]}-{'1er' if n == 1 else n}-{MOIS[d.month-1]}-{d.year}/"
     try:
-        t = html.unescape(re.sub(r'<[^>]+>', '\n', get(url, js=False)))
+        h = get(url, js=False)
     except Exception as e:
         print('Presse illisible :', e); return []
     res, vus = [], set()
-    for ligne in t.split('\n'):
-        ligne = ligne.strip()
-        m = re.match(r"^([A-Za-zÀ-ÿ'’.\- ]{3,30}?)\s*[:\-–]\s*((?:\d{1,2}\s*[-–,. ]\s*){7}\d{1,2})\s*$", ligne)
-        if not m: continue
-        s = m.group(1).strip()
-        l = [int(x) for x in re.findall(r'\d{1,2}', m.group(2))]
-        if len(l) == 8 and len(set(l)) == 8 and s.lower() not in vus and all(1 <= x <= 20 for x in l):
-            vus.add(s.lower()); res.append({'s': s, 'l': l})
+    for titre, liste in re.findall(r'<h[2-4][^>]*>(.*?)</h[2-4]>\s*(?:<[^o][^>]*>\s*)*<ol[^>]*>(.*?)</ol>', h, re.S | re.I):
+        s = html.unescape(re.sub(r'<[^>]+>', '', titre)).strip()
+        l = [int(x) for x in re.findall(r'<li[^>]*>\s*(?:<[^>]+>\s*)*(\d{1,2})', liste)]
+        if 2 < len(s) < 40 and len(l) >= 8 and len(set(l[:8])) == 8 and s.lower() not in vus and all(1 <= x <= 20 for x in l[:8]):
+            vus.add(s.lower()); res.append({'s': s, 'l': l[:8]})
+    print('Presse :', len(res), 'journaux', [r['s'] for r in res])
     return res[:12]
 
 def musique_score(m):
@@ -113,7 +111,7 @@ def arrivee(d):
             tp = str(p.get('typePari', ''))
             if tp not in ('QUINTE_PLUS', 'QUARTE_PLUS', 'TIERCE', 'SIMPLE_GAGNANT'): continue
             for x in (p.get('rapports') or [])[:3]:
-                lib = f"{tp.replace('_PLUS', '+').replace('_', ' ').title()} {x.get('libelle', '')}".strip()
+                lib = str(x.get('libelle') or tp.replace('_PLUS', '+').replace('_', ' ').title()).strip()
                 div = x.get('dividendePourUnEuro') or x.get('dividende')
                 if div: rap.append({'l': lib + ' (pour 1 €)', 'm': f"{div/100:.2f} €".replace('.', ',')})
     except Exception as e:
