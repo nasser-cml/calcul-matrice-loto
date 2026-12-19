@@ -4,9 +4,10 @@ function v(x){if(!x)return null;if('stringValue'in x)return x.stringValue;if('in
 function lire(doc){return fetch('https://firestore.googleapis.com/v1/projects/'+C.projectId+'/databases/(default)/documents/public/'+doc+'?key='+C.apiKey)
  .then(function(r){return r.ok?r.json():null}).then(function(d){return d&&d.fields?d.fields:null}).catch(function(){return null})}
 function garder(cle,val){var n=JSON.stringify(val),o=null;try{o=localStorage.getItem(cle);localStorage.setItem(cle,n)}catch(e){}return o!==n}
-Promise.all([lire('acces'),lire('resultats'),lire('pmu'),lire('programme')]).then(function(r){var ch=false,f,g=r[3];
+var ciGit=fetch('https://raw.githubusercontent.com/nasser-cml/calcul-matrice-loto/main/donnees/ci.json?t='+Math.floor(Date.now()/300000)).then(function(r){return r.ok?r.json():[]}).catch(function(){return[]});
+Promise.all([lire('acces'),lire('resultats'),lire('pmu'),lire('programme'),ciGit]).then(function(r){var ch=false,f,g=r[3],cg=Array.isArray(r[4])?r[4].map(String):[];
  if(f=r[0])ch=garder('cml_acces',{ouv:v(f.ouv)||{},inscrits:(v(f.inscrits)||[]).map(Number),bloques:(v(f.bloques)||[]).map(String)})||ch;
- if(f=r[1])ch=garder('cml_res',{niger:(v(f.niger)||[]).filter(function(e){return e&&e.d&&e.n&&e.n.length===5}),ci:(v(f.ci)||[]).map(String)})||ch;
+ f=r[1]||{};if(r[1]||cg.length)ch=garder('cml_res',{niger:(v(f.niger)||[]).filter(function(e){return e&&e.d&&e.n&&e.n.length===5}),ci:(v(f.ci)||[]).map(String).concat(cg)})||ch;
  if(f=r[2])ch=garder('cml_pmu',{prochaine:v(f.prochaine),resultats:v(f.resultats)||[]})||ch;
  var pv=null;try{pv=JSON.parse(localStorage.getItem('cml_prog')||'null')}catch(e){}
  var gm=g?{iso:v(g.iso),titre:v(g.titre),jackpot:v(g.jackpot),n:v(g.n)||0,v:String(v(g.v)||'')}:null;
