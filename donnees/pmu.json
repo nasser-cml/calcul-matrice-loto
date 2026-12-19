@@ -111,6 +111,97 @@
   ],
   "inter": [
    {
+    "s": "RueDesJoueurs",
+    "l": [
+     9,
+     16,
+     12,
+     15,
+     1,
+     10,
+     14,
+     8
+    ]
+   },
+   {
+    "s": "Genybet",
+    "l": [
+     12,
+     16,
+     9,
+     10,
+     2,
+     4,
+     8,
+     7
+    ]
+   },
+   {
+    "s": "Zone-Turf.fr",
+    "l": [
+     16,
+     9,
+     12,
+     15,
+     10,
+     8,
+     7,
+     4
+    ]
+   },
+   {
+    "s": "Canalturf.com",
+    "l": [
+     10,
+     15,
+     12,
+     16,
+     9,
+     8,
+     14,
+     7
+    ]
+   },
+   {
+    "s": "Ouest-France",
+    "l": [
+     9,
+     16,
+     12,
+     15,
+     7,
+     8,
+     10,
+     2
+    ]
+   },
+   {
+    "s": "Turfomania",
+    "l": [
+     16,
+     7,
+     9,
+     8,
+     5,
+     15,
+     10,
+     14
+    ]
+   },
+   {
+    "s": "Turfoo",
+    "l": [
+     12,
+     2,
+     15,
+     16,
+     14,
+     9,
+     8,
+     7
+    ]
+   },
+   {
     "s": "Cotes PMU (favoris)",
     "l": [
      9,
@@ -129,7 +220,7 @@
    "nom": "MAMAMIA DES ARRIS",
    "txt": "Tocard choisi automatiquement : cote 17.0/1 et bonne musique (3aDa4a9a2a1a0a)."
   },
-  "source": "PMU"
+  "source": "PMU + presse"
  },
  "resultats": [
   {
