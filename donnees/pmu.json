@@ -1,0 +1,256 @@
+{
+ "prochaine": {
+  "iso": "2026-12-19",
+  "course": "VINCENNES – PRIX D'EVRECY",
+  "info": [
+   "Réunion 1 · Course 4",
+   "16 partants",
+   "Attelé · 2175 m",
+   "Allocation 40 000 €",
+   "Départ 15h15 (heure du Niger)"
+  ],
+  "fermeture": "Fermeture des kiosques PMU Niger : samedi 19/12 vers 15h10",
+  "nonPartant": "Aucun",
+  "chevaux": [
+   {
+    "n": 1,
+    "nom": "MA BELLE ATTAQUE",
+    "perf": "DaDa1a1aDaDa4aDa1a(25)",
+    "dr": "F. LAGADEUC"
+   },
+   {
+    "n": 2,
+    "nom": "MISS DE LA FERME",
+    "perf": "Da3a9a0aDa4a0aDa4aDa",
+    "dr": "M. ABRIVARD"
+   },
+   {
+    "n": 3,
+    "nom": "MELOPE DU GOUTIER",
+    "perf": "DaDa7a7aDa3a1a1a1a3a",
+    "dr": "P.PH. PLOQUIN"
+   },
+   {
+    "n": 4,
+    "nom": "MERYTATON",
+    "perf": "4aDaDa1a8aDm(25)8a5aDa",
+    "dr": "A. MENAGER"
+   },
+   {
+    "n": 5,
+    "nom": "MY HAPPY STORY",
+    "perf": "0a0aDa0aDa0a0aDa6a4a",
+    "dr": "D. BONNE"
+   },
+   {
+    "n": 6,
+    "nom": "MONA D'AVRIL",
+    "perf": "0aDaDa8aDaDa1a(25)3a9a",
+    "dr": "N. BAZIRE"
+   },
+   {
+    "n": 7,
+    "nom": "MALVINA MADRIK",
+    "perf": "DaDaDaDaDa9a9a3aDaDa",
+    "dr": "M. MOTTIER"
+   },
+   {
+    "n": 8,
+    "nom": "MAMAMIA DES ARRIS",
+    "perf": "3aDa4a9a2a1a0a3a2a7a",
+    "dr": "A. REBECHE"
+   },
+   {
+    "n": 9,
+    "nom": "MARVA CALENDES",
+    "perf": "Da3a1a0aDaDa2a(25)7a7a",
+    "dr": "E. RAFFIN"
+   },
+   {
+    "n": 10,
+    "nom": "MEXICA BELLA",
+    "perf": "2a6a5a1a4a2aDa0a2a4a",
+    "dr": "D. THOMAIN"
+   },
+   {
+    "n": 11,
+    "nom": "MISS MOCCA",
+    "perf": "0aDa4a1aDa3a1a(25)3a9a",
+    "dr": "R. LAMY"
+   },
+   {
+    "n": 12,
+    "nom": "MOANA MESLOISE",
+    "perf": "1a6aDaDmDa0aDaDa0a(25)",
+    "dr": "P. BELLOCHE"
+   },
+   {
+    "n": 13,
+    "nom": "MAGIE DE CHAHAINS",
+    "perf": "8a4a7a4a4a2a3a0a0a6a",
+    "dr": "A. COLLETTE"
+   },
+   {
+    "n": 14,
+    "nom": "MUSIQUE CLASSIQUE",
+    "perf": "8a2a5a6a0a5a0a7a3a2a",
+    "dr": "F. NIVARD"
+   },
+   {
+    "n": 15,
+    "nom": "MOONSTAR JYL",
+    "perf": "6a2a4a5a7a0a5a6aAaDa",
+    "dr": "B. ROCHARD"
+   },
+   {
+    "n": 16,
+    "nom": "METALLICA SMART",
+    "perf": "2aDa1aDa4a2a3a2aGa(25)",
+    "dr": "A. ABRIVARD"
+   }
+  ],
+  "inter": [
+   {
+    "s": "Cotes PMU (favoris)",
+    "l": [
+     9,
+     16,
+     12,
+     10,
+     15,
+     13,
+     2,
+     8
+    ]
+   }
+  ],
+  "tocard": {
+   "n": 8,
+   "nom": "MAMAMIA DES ARRIS",
+   "txt": "Tocard choisi automatiquement : cote 17.0/1 et bonne musique (3aDa4a9a2a1a0a)."
+  },
+  "source": "PMU"
+ },
+ "resultats": [
+  {
+   "iso": "2026-12-18",
+   "course": "DEAUVILLE – PRIX DE SAINTE-MERE-EGLISE",
+   "info": "R1-C8 · 14 partants",
+   "arr": [
+    {
+     "n": 11,
+     "nom": "MISTER BLACK"
+    },
+    {
+     "n": 3,
+     "nom": "CITY SOLACE"
+    },
+    {
+     "n": 6,
+     "nom": "VERNON"
+    },
+    {
+     "n": 7,
+     "nom": "BON VIVEUR"
+    },
+    {
+     "n": 10,
+     "nom": "CHILL Y FLAMA"
+    }
+   ],
+   "np": "5, 13",
+   "rap": [
+    {
+     "l": "Simple Gagnant Simple Gagnant (pour 1 €)",
+     "m": "3,20 €"
+    },
+    {
+     "l": "Tierce Tiercé Ordre (pour 1 €)",
+     "m": "110,50 €"
+    },
+    {
+     "l": "Tierce Tiercé Désordre (pour 1 €)",
+     "m": "18,80 €"
+    },
+    {
+     "l": "Quarte+ Quarté+ Ordre (pour 1 €)",
+     "m": "1239,80 €"
+    },
+    {
+     "l": "Quarte+ Quarté+ Désordre (pour 1 €)",
+     "m": "113,50 €"
+    },
+    {
+     "l": "Quarte+ Bonus (pour 1 €)",
+     "m": "6,80 €"
+    },
+    {
+     "l": "Quinte+ Quinté+ Ordre (pour 1 €)",
+     "m": "20215,80 €"
+    },
+    {
+     "l": "Quinte+ Quinté+ Désordre (pour 1 €)",
+     "m": "314,70 €"
+    }
+   ],
+   "noms": [
+    {
+     "n": 1,
+     "nom": "WINE PALACE"
+    },
+    {
+     "n": 2,
+     "nom": "ZARAMIX"
+    },
+    {
+     "n": 3,
+     "nom": "CITY SOLACE"
+    },
+    {
+     "n": 4,
+     "nom": "BOCCA AL LUPO"
+    },
+    {
+     "n": 6,
+     "nom": "VERNON"
+    },
+    {
+     "n": 7,
+     "nom": "BON VIVEUR"
+    },
+    {
+     "n": 8,
+     "nom": "GIUDICELLA"
+    },
+    {
+     "n": 9,
+     "nom": "CANENA"
+    },
+    {
+     "n": 10,
+     "nom": "CHILL Y FLAMA"
+    },
+    {
+     "n": 11,
+     "nom": "MISTER BLACK"
+    },
+    {
+     "n": 12,
+     "nom": "MIA LOT"
+    },
+    {
+     "n": 14,
+     "nom": "IL MAGISTERO"
+    },
+    {
+     "n": 15,
+     "nom": "MIDNIGHT RODEO"
+    },
+    {
+     "n": 16,
+     "nom": "SODA ZABEEL"
+    }
+   ]
+  }
+ ]
+}
