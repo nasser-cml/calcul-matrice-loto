@@ -6,6 +6,9 @@ src, dst = sys.argv[1], sys.argv[2]
 s = open(src, encoding='utf8').read()
 if 'cml_acces' in s:
     raise SystemExit('page déjà branchée ?')
+import re as _re
+# retirer le message « nouvelle adresse » affiché seulement dans l'ancienne appli Claude
+s = _re.sub(r'<!--CML-MIGRATION-->.*?<!--/CML-MIGRATION-->', '', s, flags=_re.S)
 head = ('<script>try{window.__ACC=JSON.parse(localStorage.getItem("cml_acces")||"null")}catch(e){window.__ACC=null}'
         'try{window.__RES=JSON.parse(localStorage.getItem("cml_res")||"null")}catch(e){window.__RES=null}'
         'try{window.__PMU=JSON.parse(localStorage.getItem("cml_pmu")||"null")}catch(e){window.__PMU=null}'
