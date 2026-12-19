@@ -14,6 +14,6 @@ var q=p.prochaine;if(q&&q.iso&&q.iso>=auj&&q.chevaux&&q.chevaux.length){
  if(q.inter&&q.inter.length){PMU.inter=q.inter.map(function(x){var l=x.l.map(Number);return{s:x.s,u:'',l:l,fav:l.slice(0,2),out:l.slice(2)}});
   var sc={};PMU.inter.forEach(function(x){x.l.forEach(function(n,i){sc[n]=(sc[n]||0)+(8-i)})});
   var o=Object.keys(sc).map(Number).sort(function(a,b){return sc[b]-sc[a]||a-b});PMU.defaut={base:o.slice(0,1),fav:o.slice(1,4),out:o.slice(4,8),autre:o.slice(8,11)}}
- PMU.tocard=q.tocard&&q.tocard.n?{n:Number(q.tocard.n),nom:q.tocard.nom||'',dr:'',en:'',txt:q.tocard.txt||'',s:'Nasser',u:''}:null}}
+ PMU.tocard=q.tocard&&q.tocard.n?{n:Number(q.tocard.n),nom:q.tocard.nom||'',dr:'',en:'',txt:q.tocard.txt||'',s:q.tocard.s||(q.source?'Calcul automatique':'Nasser'),u:''}:null}}
 if(g&&g.iso&&g.pages&&g.pages.length&&lab(g.iso)===PMU.date)PMU.niger={jour:PMU.date,titre:g.titre||'Programme officiel LONANI',jackpot:g.jackpot||'',pages:g.pages};
 }catch(e){}})(window.__PMU,window.__PROG);
