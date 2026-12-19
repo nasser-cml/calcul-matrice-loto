@@ -1,228 +1,451 @@
 {
  "prochaine": {
-  "iso": "2026-12-19",
-  "course": "VINCENNES – PRIX D'EVRECY",
+  "iso": "2026-12-20",
+  "course": "VINCENNES – PRIX DE BRIARE",
   "info": [
    "Réunion 1 · Course 4",
-   "16 partants",
-   "Attelé · 2175 m",
-   "Allocation 40 000 €",
+   "17 partants",
+   "Attelé · 2700 m",
+   "Allocation 59 000 €",
    "Départ 15h15 (heure du Niger)"
   ],
-  "fermeture": "Fermeture des kiosques PMU Niger : samedi 19/12 vers 15h10",
-  "nonPartant": "Aucun",
+  "fermeture": "Fermeture des kiosques PMU Niger : dimanche 20/12 vers 15h10",
+  "nonPartant": "13",
   "chevaux": [
    {
     "n": 1,
-    "nom": "MA BELLE ATTAQUE",
-    "perf": "DaDa1a1aDaDa4aDa1a(25)",
+    "nom": "SAVASTANO",
+    "perf": "7a1a3a4a8aAa",
     "dr": "F. LAGADEUC"
    },
    {
     "n": 2,
-    "nom": "MISS DE LA FERME",
-    "perf": "Da3a9a0aDa4a0aDa4aDa",
-    "dr": "M. ABRIVARD"
+    "nom": "DOMENIK JET",
+    "perf": "4a4a4a1a1a2a4a1a1a1a",
+    "dr": "A. COLLETTE"
    },
    {
     "n": 3,
-    "nom": "MELOPE DU GOUTIER",
-    "perf": "DaDa7a7aDa3a1a1a1a3a",
-    "dr": "P.PH. PLOQUIN"
+    "nom": "MAX OCCAGNES",
+    "perf": "2a3a7a0a0a0a1a1aDa9a",
+    "dr": "B. ROCHARD"
    },
    {
     "n": 4,
-    "nom": "MERYTATON",
-    "perf": "4aDaDa1a8aDm(25)8a5aDa",
-    "dr": "A. MENAGER"
-   },
-   {
-    "n": 5,
-    "nom": "MY HAPPY STORY",
-    "perf": "0a0aDa0aDa0a0aDa6a4a",
+    "nom": "EXPRESS D'ARC",
+    "perf": "6a4m7a3a5aDaDa9a1a6a",
     "dr": "D. BONNE"
    },
    {
+    "n": 5,
+    "nom": "KINGEN MEARAS",
+    "perf": "1a6a3a3a3a2a",
+    "dr": "CH. MARTENS"
+   },
+   {
     "n": 6,
-    "nom": "MONA D'AVRIL",
-    "perf": "0aDaDa8aDaDa1a(25)3a9a",
-    "dr": "N. BAZIRE"
+    "nom": "KAXIG IN",
+    "perf": "5a7a6a6a3a8a",
+    "dr": "F. OUVRIE"
    },
    {
     "n": 7,
-    "nom": "MALVINA MADRIK",
-    "perf": "DaDaDaDaDa9a9a3aDaDa",
+    "nom": "KHEO VIVANCIERE",
+    "perf": "1a4a1a0a8a1a3a1a2a0a",
     "dr": "M. MOTTIER"
    },
    {
     "n": 8,
-    "nom": "MAMAMIA DES ARRIS",
-    "perf": "3aDa4a9a2a1a0a3a2a7a",
-    "dr": "A. REBECHE"
-   },
-   {
-    "n": 9,
-    "nom": "MARVA CALENDES",
-    "perf": "Da3a1a0aDaDa2a(25)7a7a",
-    "dr": "E. RAFFIN"
-   },
-   {
-    "n": 10,
-    "nom": "MEXICA BELLA",
-    "perf": "2a6a5a1a4a2aDa0a2a4a",
+    "nom": "KRYSTAL PIYA",
+    "perf": "6a7a4a4aDa8a4aDa3a1a",
     "dr": "D. THOMAIN"
    },
    {
+    "n": 9,
+    "nom": "CAMERON",
+    "perf": "5a6aDa1m2m2m7a5m6a2a",
+    "dr": "G. GELORMINI"
+   },
+   {
+    "n": 10,
+    "nom": "KOALA BLUE",
+    "perf": "Da1a0a0a0a2a2a0a7a1a",
+    "dr": "A. ABRIVARD"
+   },
+   {
     "n": 11,
-    "nom": "MISS MOCCA",
-    "perf": "0aDa4a1aDa3a1a(25)3a9a",
-    "dr": "R. LAMY"
+    "nom": "ZOOM DIAMANT",
+    "perf": "DaDa2aDa1a6a",
+    "dr": "B. GOOP"
    },
    {
     "n": 12,
-    "nom": "MOANA MESLOISE",
-    "perf": "1a6aDaDmDa0aDaDa0a(25)",
-    "dr": "P. BELLOCHE"
-   },
-   {
-    "n": 13,
-    "nom": "MAGIE DE CHAHAINS",
-    "perf": "8a4a7a4a4a2a3a0a0a6a",
-    "dr": "A. COLLETTE"
+    "nom": "KISS ME AGAIN",
+    "perf": "1a1a3aDa3a(25)1a2a9a1a",
+    "dr": "P.Y. VERVA"
    },
    {
     "n": 14,
-    "nom": "MUSIQUE CLASSIQUE",
-    "perf": "8a2a5a6a0a5a0a7a3a2a",
-    "dr": "F. NIVARD"
+    "nom": "KARMA POWER",
+    "perf": "5a0a4a4a(25)1a0a0a1a1a",
+    "dr": "E. RAFFIN"
    },
    {
     "n": 15,
-    "nom": "MOONSTAR JYL",
-    "perf": "6a2a4a5a7a0a5a6aAaDa",
-    "dr": "B. ROCHARD"
+    "nom": "KEVIN PRINCE",
+    "perf": "1a2a2a1a0aDa3a1a1a1a",
+    "dr": "M. ABRIVARD"
    },
    {
     "n": 16,
-    "nom": "METALLICA SMART",
-    "perf": "2aDa1aDa4a2a3a2aGa(25)",
-    "dr": "A. ABRIVARD"
+    "nom": "CALL ME GLEIPNER",
+    "perf": "8a5a4a3a1a3a",
+    "dr": "P.PH. PLOQUIN"
+   },
+   {
+    "n": 17,
+    "nom": "KAISER",
+    "perf": "3a6aDa9a6a3a2a1a7a1a",
+    "dr": "F. NIVARD"
+   },
+   {
+    "n": 18,
+    "nom": "KNOCKONWOOD",
+    "perf": "DaDa8a4a1aDaDaDa5a6a",
+    "dr": "R. LAMY"
    }
   ],
   "inter": [
    {
-    "s": "RueDesJoueurs",
+    "s": "Turfoo",
     "l": [
-     9,
-     16,
-     12,
-     15,
-     1,
-     10,
      14,
-     8
-    ]
-   },
-   {
-    "s": "Genybet",
-    "l": [
+     11,
+     13,
      12,
      16,
-     9,
-     10,
-     2,
+     17,
      4,
-     8,
-     7
+     1
     ]
    },
    {
-    "s": "Zone-Turf.fr",
+    "s": "ZEturf",
     "l": [
-     16,
-     9,
+     14,
+     3,
+     7,
      12,
      15,
-     10,
-     8,
-     7,
-     4
+     2,
+     17,
+     8
     ]
    },
    {
     "s": "Canalturf.com",
     "l": [
-     10,
-     15,
-     12,
-     16,
-     9,
-     8,
      14,
-     7
-    ]
-   },
-   {
-    "s": "Ouest-France",
-    "l": [
-     9,
-     16,
      12,
-     15,
      7,
-     8,
+     3,
+     17,
+     2,
      10,
-     2
+     15
     ]
    },
    {
     "s": "Turfomania",
     "l": [
-     16,
-     7,
-     9,
-     8,
-     5,
-     15,
-     10,
-     14
-    ]
-   },
-   {
-    "s": "Turfoo",
-    "l": [
      12,
      2,
-     15,
-     16,
+     3,
+     1,
      14,
-     9,
+     16,
      8,
      7
     ]
    },
    {
-    "s": "Cotes PMU (favoris)",
+    "s": "Equidia",
     "l": [
-     9,
+     14,
      16,
+     3,
+     7,
      12,
-     10,
-     15,
+     8,
      2,
+     17
+    ]
+   },
+   {
+    "s": "RDJ",
+    "l": [
+     14,
+     7,
+     3,
+     12,
+     1,
+     2,
+     17,
+     16
+    ]
+   },
+   {
+    "s": "Genybet",
+    "l": [
+     14,
+     12,
+     11,
      13,
+     16,
+     7,
+     2,
      8
     ]
    }
   ],
-  "tocard": {
-   "n": 8,
-   "nom": "MAMAMIA DES ARRIS",
-   "txt": "Tocard choisi automatiquement : cote 15.0/1 et bonne musique (3aDa4a9a2a1a0a)."
-  },
+  "tocard": null,
   "source": "PMU + presse"
  },
  "resultats": [
+  {
+   "iso": "2026-12-19",
+   "course": "VINCENNES – PRIX D'EVRECY",
+   "info": "R1-C4 · 16 partants",
+   "arr": [
+    {
+     "n": 16,
+     "nom": "METALLICA SMART"
+    },
+    {
+     "n": 9,
+     "nom": "MARVA CALENDES"
+    },
+    {
+     "n": 15,
+     "nom": "MOONSTAR JYL"
+    },
+    {
+     "n": 8,
+     "nom": "MAMAMIA DES ARRIS"
+    },
+    {
+     "n": 10,
+     "nom": "MEXICA BELLA"
+    }
+   ],
+   "np": "Aucun",
+   "rap": [
+    {
+     "l": "Simple Gagnant (pour 1 €)",
+     "m": "4,20 €"
+    },
+    {
+     "l": "Tiercé Ordre (pour 1 €)",
+     "m": "45,30 €"
+    },
+    {
+     "l": "Tiercé Désordre (pour 1 €)",
+     "m": "7,80 €"
+    },
+    {
+     "l": "Quarté+ Ordre (pour 1 €)",
+     "m": "131,30 €"
+    },
+    {
+     "l": "Quarté+ Désordre (pour 1 €)",
+     "m": "12,10 €"
+    },
+    {
+     "l": "Bonus (pour 1 €)",
+     "m": "2,60 €"
+    },
+    {
+     "l": "Quinté+ Ordre (pour 1 €)",
+     "m": "401,70 €"
+    },
+    {
+     "l": "Quinté+ Désordre (pour 1 €)",
+     "m": "6,50 €"
+    }
+   ],
+   "noms": [
+    {
+     "n": 1,
+     "nom": "MA BELLE ATTAQUE"
+    },
+    {
+     "n": 2,
+     "nom": "MISS DE LA FERME"
+    },
+    {
+     "n": 3,
+     "nom": "MELOPE DU GOUTIER"
+    },
+    {
+     "n": 4,
+     "nom": "MERYTATON"
+    },
+    {
+     "n": 5,
+     "nom": "MY HAPPY STORY"
+    },
+    {
+     "n": 6,
+     "nom": "MONA D'AVRIL"
+    },
+    {
+     "n": 7,
+     "nom": "MALVINA MADRIK"
+    },
+    {
+     "n": 8,
+     "nom": "MAMAMIA DES ARRIS"
+    },
+    {
+     "n": 9,
+     "nom": "MARVA CALENDES"
+    },
+    {
+     "n": 10,
+     "nom": "MEXICA BELLA"
+    },
+    {
+     "n": 11,
+     "nom": "MISS MOCCA"
+    },
+    {
+     "n": 12,
+     "nom": "MOANA MESLOISE"
+    },
+    {
+     "n": 13,
+     "nom": "MAGIE DE CHAHAINS"
+    },
+    {
+     "n": 14,
+     "nom": "MUSIQUE CLASSIQUE"
+    },
+    {
+     "n": 15,
+     "nom": "MOONSTAR JYL"
+    },
+    {
+     "n": 16,
+     "nom": "METALLICA SMART"
+    }
+   ],
+   "inter": [
+    {
+     "s": "RueDesJoueurs",
+     "l": [
+      9,
+      16,
+      12,
+      15,
+      1,
+      10,
+      14,
+      8
+     ]
+    },
+    {
+     "s": "Genybet",
+     "l": [
+      12,
+      16,
+      9,
+      10,
+      2,
+      4,
+      8,
+      7
+     ]
+    },
+    {
+     "s": "Zone-Turf.fr",
+     "l": [
+      16,
+      9,
+      12,
+      15,
+      10,
+      8,
+      7,
+      4
+     ]
+    },
+    {
+     "s": "Canalturf.com",
+     "l": [
+      10,
+      15,
+      12,
+      16,
+      9,
+      8,
+      14,
+      7
+     ]
+    },
+    {
+     "s": "Ouest-France",
+     "l": [
+      9,
+      16,
+      12,
+      15,
+      7,
+      8,
+      10,
+      2
+     ]
+    },
+    {
+     "s": "Turfomania",
+     "l": [
+      16,
+      7,
+      9,
+      8,
+      5,
+      15,
+      10,
+      14
+     ]
+    },
+    {
+     "s": "Turfoo",
+     "l": [
+      12,
+      2,
+      15,
+      16,
+      14,
+      9,
+      8,
+      7
+     ]
+    },
+    {
+     "s": "Cotes PMU (favoris)",
+     "l": [
+      9,
+      16,
+      12,
+      10,
+      15,
+      2,
+      13,
+      8
+     ]
+    }
+   ]
+  },
   {
    "iso": "2026-12-18",
    "course": "DEAUVILLE – PRIX DE SAINTE-MERE-EGLISE",
