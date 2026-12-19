@@ -34,7 +34,8 @@ for o in ["function etape2(){if(!tel2.value)tel2.value=tel.value;f1.hidden=true;
     assert s.count(o) == 1, 'étape 2 introuvable'
     s = s.replace(o, o.replace('window.__GRATUIT', 'false'))
 # Lien de remise à zéro pour les tests : ?reinit
-s = s.replace(head, head + '<script>if(/[?&]reinit/.test(location.search)){try{localStorage.clear();sessionStorage.clear();document.cookie="cml_id=;max-age=0;path=/"}catch(e){}location.replace(location.pathname)}</script>', 1)
+s = s.replace(head, head + '<script>(function(){var m=location.search.match(/[?&]compte=(\\d{8})/);if(!m)return;try{if(localStorage.getItem("cml_admin")==="1"){var t=m[1],nm=t==="96508580"?["Boubacar","Nasser"]:(t==="92323792"?["Test","Nasser"]:["",""]);localStorage.setItem("shema_info_v2",JSON.stringify({n:nm[0],p:nm[1],t:t}));localStorage.setItem("shema_ok_v2","1");localStorage.setItem("cml_installe","1");document.cookie="cml_id=;max-age=0;path=/"}}catch(e){}location.replace(location.pathname)})();</script>'
+        '<script>if(/[?&]reinit/.test(location.search)){try{localStorage.clear();sessionStorage.clear();document.cookie="cml_id=;max-age=0;path=/"}catch(e){}location.replace(location.pathname)}</script>', 1)
 
 # Textes de l'inscription : message WhatsApp + code pour tout le monde
 for a, b in [

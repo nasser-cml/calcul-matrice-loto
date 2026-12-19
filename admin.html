@@ -15,6 +15,7 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
 .b.v{background:#1f9d55}.b.x{background:#e08a00;color:#111}
 .act{display:flex;flex-direction:column;gap:6px;min-width:118px}.act button{padding:8px;font-size:13px}
 .src{display:flex;flex-direction:column;gap:6px}.src b{margin-top:10px}.src a{display:block;padding:11px 12px;border-radius:10px;background:#1d3a5c;color:#9fd0ff;text-decoration:none;font-weight:600}
+.bt2{display:block;margin-top:8px;padding:13px;border-radius:10px;background:#2f80ed;color:#fff;text-align:center;font-weight:700;text-decoration:none}
 #msg{min-height:20px;color:#ffd27a;margin:6px 0}.hide{display:none}
 </style></head><body><div class="w">
 <h1>Espace admin · Calcul Matrice Loto</h1>
@@ -38,6 +39,15 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
   <input id="if" type="file" accept=".json,application/json">
   <input id="ic" inputmode="numeric" placeholder="Code admin">
   <button class="g" id="bi">Importer les données</button>
+ </div>
+
+ <div class="c" id="compte">
+  <b>👤 Ouvrir l’application avec un compte</b>
+  <p class="t">Pour tester ce que voit un membre, sans refaire l’inscription.</p>
+  <a class="bt2" href="/?compte=96508580">Mon compte admin (96 50 85 80)</a>
+  <a class="bt2" href="/?compte=92323792" style="background:#e08a00">Mon numéro de test (92 32 37 92)</a>
+  <input id="cpt" inputmode="numeric" placeholder="Autre numéro (8 chiffres)" style="margin-top:8px">
+  <button class="s" id="bcpt">Ouvrir avec ce numéro</button>
  </div>
 
  <div class="c" id="membre">
@@ -185,9 +195,10 @@ var ACC=db.collection('public').doc('acces'),MB=db.collection('membres'),TOUS=[]
 
 $('bl').onclick=function(){msg('Connexion…');auth.signInWithEmailAndPassword($('em').value.trim(),$('pw').value)
  .then(function(){msg('');$('pw').value=''}).catch(function(e){msg('Connexion refusée : vérifie l’e-mail et le mot de passe.')})};
-$('bo').onclick=function(){auth.signOut()};
+$('bo').onclick=function(){try{localStorage.removeItem('cml_admin')}catch(e){}auth.signOut()};
+$('bcpt').onclick=function(){var x=$('cpt').value.replace(/\D/g,'').slice(-8);if(x.length!==8){msg('Le numéro doit avoir 8 chiffres.');return}location.href='/?compte='+x};
 auth.onAuthStateChanged(function(u){$('login').classList.toggle('hide',!!u);$('app').classList.toggle('hide',!u);
- if(u){$('who').textContent='Connecté : '+u.email;$('nd').value=$('cd').value=$('rd').value=$('pd').value=$('gd').value=jour(0);majSrc();charger();chargerRes();chargerPmu();chargerProg();chargerStats();if(location.hash)setTimeout(function(){var e=document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView({behavior:'smooth'})},800)}});
+ if(u){try{localStorage.setItem('cml_admin','1')}catch(e){}$('who').textContent='Connecté : '+u.email;$('nd').value=$('cd').value=$('rd').value=$('pd').value=$('gd').value=jour(0);majSrc();charger();chargerRes();chargerPmu();chargerProg();chargerStats();if(location.hash)setTimeout(function(){var e=document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView({behavior:'smooth'})},800)}});
 
 function charger(){msg('Chargement…');
  Promise.all([ACC.get(),MB.get()]).then(function(r){
