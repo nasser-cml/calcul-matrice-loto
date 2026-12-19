@@ -321,9 +321,9 @@ $('st-maj').onclick=chargerStats;setInterval(function(){if(auth.currentUser&&!do
 $('amsg').addEventListener('input',function(){var x=$('amsg').value,g=function(re){var m=x.match(re);return m?m[1].trim():''};
  var nom=g(/(?:^|\n)\s*Nom\s*:\s*(.+)/i),pre=g(/Pr[ée]nom\s*:\s*(.+)/i),tel=g(/WhatsApp\s*:\s*([+\d\s]+)/i).replace(/\D/g,'').slice(-8);
  if(nom||pre)$('an').value=(pre+' '+nom).trim();if(tel)$('at').value=tel;$('awa').classList.add('hide')});
-function bienvenue(t,nom,paye){var pr=(nom||'').split(' ')[0]||'',fin=fr(jour(30)),promo=Date.now()<Date.parse('2026-12-21T08:00:00+01:00');
+function bienvenue(t,nom,paye){var pr=(nom||'').split(' ')[0]||'',fin=fr(jour(30)),promo=Date.now()<Date.parse('2026-12-28T08:00:00+01:00');
  return '👋 Bonjour '+pr+',\n\n🎉 *Bienvenue sur Calcul Matrice Loto et PMU*\n🙏 Merci pour ton inscription, elle est bien enregistrée.\n\n🔑 *Ton code d’accès : '+codeInscr(t)+'*\n📲 Ouvre l’application, écris ton numéro WhatsApp et ce code :\nhttps://calcul-matrice-loto.pages.dev\n'
-  +(paye?'\n⭐ *Accès VIP activé jusqu’au '+fin+'*\n':(promo?'\n🎁 Promo : tout est ouvert gratuitement jusqu’au lundi 21/12 à 8h.\n':''))
+  +(paye?'\n⭐ *Accès VIP activé jusqu’au '+fin+'*\n':(promo?'\n🎁 *Promotion : une semaine gratuite* pour profiter de tout CML.\n':''))
   +'\n🍀 Bonne chance, à bientôt.\n*Équipe Calcul Matrice Loto*'}
 
 function vInfo(){var x=$('vt').value.replace(/\D/g,'').slice(-8),m=x.length===8?trouver(x):null,auj=jour(0);$('vwa').classList.add('hide');

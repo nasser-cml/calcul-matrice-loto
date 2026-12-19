@@ -17,6 +17,10 @@ if(L(KEY)==='1'&&i&&i.t){var t=t8(i.t);
 function entrer(t,n,p){S(KEY1,JSON.stringify({n:n||'',p:p||'',t:t}));S(KEY,'1');try{location.reload()}catch(e){}}
 var tel=document.getElementById('g-tel'),go=document.getElementById('g-go'),tel2=document.getElementById('g-tel2'),cin=document.getElementById('g-code'),
  deja=document.getElementById('g-deja'),nom=document.getElementById('g-nom'),pre=document.getElementById('g-pre');
+if(Date.now()<Date.parse('2026-12-28T08:00:00+01:00')){var card=document.getElementById('gform'),bn=document.createElement('div');
+ bn.innerHTML='<b style="display:block;font-size:17px">🎁 Promotion : une semaine gratuite !</b>Inscris-toi maintenant et profite de tout CML gratuitement : Shema, Croix, Côte d’Ivoire et PMU.';
+ bn.style.cssText='background:#1f9d55;color:#fff;border-radius:14px;padding:12px 14px;margin:2px 0 14px;font:15px/1.4 system-ui,sans-serif;text-align:center';
+ var sub=card&&card.querySelector('.gsub');if(sub)sub.after(bn);else if(card)card.prepend(bn)}
 if(deja){deja.textContent='🔑 Déjà inscrit ? Connexion avec mon numéro';deja.style.setProperty('display','block','important');deja.style.setProperty('margin','4px 0 14px');var lb0=document.querySelector('label[for="g-nom"]');if(lb0)lb0.parentNode.insertBefore(deja,lb0)}
 function aide(el,ok){var id=el.id+'-ok',p=document.getElementById(id);if(!p){p=document.createElement('p');p.id=id;p.style.cssText='margin:6px 0 0;font-weight:700;color:#1f9d55';el.closest('.fld').after(p)}
  p.textContent=ok?'✅ Numéro reconnu : appuie sur le bouton pour entrer, sans code.':''}
