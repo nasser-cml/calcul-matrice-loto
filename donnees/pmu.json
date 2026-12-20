@@ -206,9 +206,26 @@
      2,
      8
     ]
+   },
+   {
+    "s": "Cotes PMU (favoris)",
+    "l": [
+     14,
+     3,
+     7,
+     12,
+     8,
+     15,
+     17,
+     11
+    ]
    }
   ],
-  "tocard": null,
+  "tocard": {
+   "n": 12,
+   "nom": "KISS ME AGAIN",
+   "txt": "Tocard choisi automatiquement : cote 12.0/1 et bonne musique (1a1a3aDa3a(25))."
+  },
   "source": "PMU + presse"
  },
  "resultats": [
