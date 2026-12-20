@@ -211,20 +211,20 @@
     "s": "Cotes PMU (favoris)",
     "l": [
      14,
-     3,
-     7,
      12,
-     8,
+     7,
+     3,
      15,
-     17,
-     11
+     16,
+     2,
+     17
     ]
    }
   ],
   "tocard": {
-   "n": 12,
-   "nom": "KISS ME AGAIN",
-   "txt": "Tocard choisi automatiquement : cote 12.0/1 et bonne musique (1a1a3aDa3a(25))."
+   "n": 2,
+   "nom": "DOMENIK JET",
+   "txt": "Tocard choisi automatiquement : cote 15.0/1 et bonne musique (4a4a4a1a1a2a4a)."
   },
   "source": "PMU + presse"
  },
