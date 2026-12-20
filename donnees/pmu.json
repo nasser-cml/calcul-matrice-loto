@@ -1,228 +1,347 @@
 {
  "prochaine": {
-  "iso": "2026-12-20",
-  "course": "VINCENNES – PRIX DE BRIARE",
+  "iso": "2026-12-21",
+  "course": "DEAUVILLE – PRIX DU MONT SAINT-MICHEL",
   "info": [
-   "Réunion 1 · Course 4",
-   "16 partants",
-   "Attelé · 2700 m",
-   "Allocation 59 000 €",
-   "Départ 15h15 (heure du Niger)"
+   "Réunion 1 · Course 1",
+   "15 partants",
+   "Plat · 2500 m",
+   "Allocation 50 900 €",
+   "Départ 13h55 (heure du Niger)"
   ],
-  "fermeture": "Fermeture des kiosques PMU Niger : dimanche 20/12 vers 15h10",
-  "nonPartant": "2, 13",
+  "fermeture": "Fermeture des kiosques PMU Niger : lundi 21/12 vers 13h50",
+  "nonPartant": "4",
   "chevaux": [
    {
     "n": 1,
-    "nom": "SAVASTANO",
-    "perf": "7a1a3a4a8aAa",
-    "dr": "F. LAGADEUC"
+    "nom": "KLIFF BERE",
+    "perf": "4p6p7p6p1p4p4p1p8p",
+    "dr": "J.MOUTARD"
+   },
+   {
+    "n": 2,
+    "nom": "CASSIUS",
+    "perf": "5p5p5p4p0p1p6p3p(25)3p",
+    "dr": "T.TRULLIER"
    },
    {
     "n": 3,
-    "nom": "MAX OCCAGNES",
-    "perf": "2a3a7a0a0a0a1a1aDa9a",
-    "dr": "B. ROCHARD"
-   },
-   {
-    "n": 4,
-    "nom": "EXPRESS D'ARC",
-    "perf": "6a4m7a3a5aDaDa9a1a6a",
-    "dr": "D. BONNE"
+    "nom": "QUIET KING",
+    "perf": "2p7p6p0p6p2p2p(25)3p1p",
+    "dr": "T.BACHELOT"
    },
    {
     "n": 5,
-    "nom": "KINGEN MEARAS",
-    "perf": "1a6a3a3a3a2a",
-    "dr": "CH. MARTENS"
+    "nom": "LE LAVANDOU",
+    "perf": "7p3p8p9p7p8p6p(25)2p2p",
+    "dr": "O.ANDIGNE"
    },
    {
     "n": 6,
-    "nom": "KAXIG IN",
-    "perf": "5a7a6a6a3a8a",
-    "dr": "F. OUVRIE"
+    "nom": "BONNIE MOON",
+    "perf": "3p0p6p(25)3p4p2p7p5p1p",
+    "dr": "H.BESNIER"
    },
    {
     "n": 7,
-    "nom": "KHEO VIVANCIERE",
-    "perf": "1a4a1a0a8a1a3a1a2a0a",
-    "dr": "M. MOTTIER"
+    "nom": "CENTRICAL",
+    "perf": "4p1p3p6p2p1p1p7p2p0p",
+    "dr": "E.CORALLO"
    },
    {
     "n": 8,
-    "nom": "KRYSTAL PIYA",
-    "perf": "6a7a4a4aDa8a4aDa3a1a",
-    "dr": "D. THOMAIN"
+    "nom": "MISTER GATZ",
+    "perf": "0p5p0p1p7p7p6p2p4p0p",
+    "dr": "S.PASQUIER"
    },
    {
     "n": 9,
-    "nom": "CAMERON",
-    "perf": "5a6aDa1m2m2m7a5m6a2a",
-    "dr": "G. GELORMINI"
+    "nom": "ZAHYANA",
+    "perf": "0p7p1p2p5p(25)1p4p7p8p",
+    "dr": "C.LECOEUVRE"
    },
    {
     "n": 10,
-    "nom": "KOALA BLUE",
-    "perf": "Da1a0a0a0a2a2a0a7a1a",
-    "dr": "A. ABRIVARD"
+    "nom": "SPANISH BREEZE CEN",
+    "perf": "2p6p3p7p3p(25)6p1p4p1p",
+    "dr": "A.LEMAITRE"
    },
    {
     "n": 11,
-    "nom": "ZOOM DIAMANT",
-    "perf": "DaDa2aDa1a6a",
-    "dr": "B. GOOP"
+    "nom": "CARDINAL POINT",
+    "perf": "5p0p2p0p9p1p2p2p(25)2p",
+    "dr": "M.FAVRIAUX"
    },
    {
     "n": 12,
-    "nom": "KISS ME AGAIN",
-    "perf": "1a1a3aDa3a(25)1a2a9a1a",
-    "dr": "P.Y. VERVA"
+    "nom": "ROULETTE",
+    "perf": "1p7p1p3p1p1p5p6p9p0p",
+    "dr": "D.PROVOST"
+   },
+   {
+    "n": 13,
+    "nom": "AGADOR",
+    "perf": "6p2p0p5p6p6p4p1p0p8p",
+    "dr": "M.VELON"
    },
    {
     "n": 14,
-    "nom": "KARMA POWER",
-    "perf": "5a0a4a4a(25)1a0a0a1a1a",
-    "dr": "E. RAFFIN"
+    "nom": "TAMYZ",
+    "perf": "2p6p1p0p2p7p7p3p(25)2p",
+    "dr": "A.MADAMET"
    },
    {
     "n": 15,
-    "nom": "KEVIN PRINCE",
-    "perf": "1a2a2a1a0aDa3a1a1a1a",
-    "dr": "M. ABRIVARD"
+    "nom": "ONKEL VOLLI",
+    "perf": "2p5p2p1p5p5p3p5p8p2p",
+    "dr": "A.ORANI"
    },
    {
     "n": 16,
-    "nom": "CALL ME GLEIPNER",
-    "perf": "8a5a4a3a1a3a",
-    "dr": "P.PH. PLOQUIN"
-   },
-   {
-    "n": 17,
-    "nom": "KAISER",
-    "perf": "3a6aDa9a6a3a2a1a7a1a",
-    "dr": "F. NIVARD"
-   },
-   {
-    "n": 18,
-    "nom": "KNOCKONWOOD",
-    "perf": "DaDa8a4a1aDaDaDa5a6a",
-    "dr": "R. LAMY"
+    "nom": "STARAC",
+    "perf": "1p3p1p5p5p5p9p9p4p0p",
+    "dr": "F.VERON"
    }
   ],
-  "inter": [
-   {
-    "s": "Turfoo",
-    "l": [
-     14,
-     11,
-     13,
-     12,
-     16,
-     17,
-     4,
-     1
-    ]
-   },
-   {
-    "s": "ZEturf",
-    "l": [
-     14,
-     3,
-     7,
-     12,
-     15,
-     2,
-     17,
-     8
-    ]
-   },
-   {
-    "s": "Canalturf.com",
-    "l": [
-     14,
-     12,
-     7,
-     3,
-     17,
-     2,
-     10,
-     15
-    ]
-   },
-   {
-    "s": "Turfomania",
-    "l": [
-     12,
-     2,
-     3,
-     1,
-     14,
-     16,
-     8,
-     7
-    ]
-   },
-   {
-    "s": "Equidia",
-    "l": [
-     14,
-     16,
-     3,
-     7,
-     12,
-     8,
-     2,
-     17
-    ]
-   },
-   {
-    "s": "RDJ",
-    "l": [
-     14,
-     7,
-     3,
-     12,
-     1,
-     2,
-     17,
-     16
-    ]
-   },
-   {
-    "s": "Genybet",
-    "l": [
-     14,
-     12,
-     11,
-     13,
-     16,
-     7,
-     2,
-     8
-    ]
-   },
-   {
-    "s": "Cotes PMU (favoris)",
-    "l": [
-     14,
-     12,
-     7,
-     3,
-     15,
-     16,
-     17,
-     8
-    ]
-   }
-  ],
-  "tocard": {
-   "n": 11,
-   "nom": "ZOOM DIAMANT",
-   "txt": "Tocard choisi automatiquement : cote 23.0/1 et bonne musique (DaDa2aDa1a6a)."
-  },
-  "source": "PMU + presse"
+  "inter": [],
+  "tocard": null,
+  "source": "PMU"
  },
  "resultats": [
+  {
+   "iso": "2026-12-20",
+   "course": "VINCENNES – PRIX DE BRIARE",
+   "info": "R1-C4 · 16 partants",
+   "arr": [
+    {
+     "n": 7,
+     "nom": "KHEO VIVANCIERE"
+    },
+    {
+     "n": 8,
+     "nom": "KRYSTAL PIYA"
+    },
+    {
+     "n": 14,
+     "nom": "KARMA POWER"
+    },
+    {
+     "n": 16,
+     "nom": "CALL ME GLEIPNER"
+    },
+    {
+     "n": 1,
+     "nom": "SAVASTANO"
+    }
+   ],
+   "np": "2, 13",
+   "rap": [
+    {
+     "l": "Simple Gagnant (pour 1 €)",
+     "m": "9,00 €"
+    },
+    {
+     "l": "Tiercé Ordre (pour 1 €)",
+     "m": "255,20 €"
+    },
+    {
+     "l": "Tiercé Désordre (pour 1 €)",
+     "m": "38,70 €"
+    },
+    {
+     "l": "Tiercé 1 NP (pour 1 €)",
+     "m": "18,00 €"
+    },
+    {
+     "l": "Quarté+ Ordre (pour 1 €)",
+     "m": "1048,30 €"
+    },
+    {
+     "l": "Quarté+ Désordre (pour 1 €)",
+     "m": "55,60 €"
+    },
+    {
+     "l": "Bonus (pour 1 €)",
+     "m": "7,20 €"
+    },
+    {
+     "l": "Quinté+ Ordre (pour 1 €)",
+     "m": "20802,40 €"
+    }
+   ],
+   "noms": [
+    {
+     "n": 1,
+     "nom": "SAVASTANO"
+    },
+    {
+     "n": 3,
+     "nom": "MAX OCCAGNES"
+    },
+    {
+     "n": 4,
+     "nom": "EXPRESS D'ARC"
+    },
+    {
+     "n": 5,
+     "nom": "KINGEN MEARAS"
+    },
+    {
+     "n": 6,
+     "nom": "KAXIG IN"
+    },
+    {
+     "n": 7,
+     "nom": "KHEO VIVANCIERE"
+    },
+    {
+     "n": 8,
+     "nom": "KRYSTAL PIYA"
+    },
+    {
+     "n": 9,
+     "nom": "CAMERON"
+    },
+    {
+     "n": 10,
+     "nom": "KOALA BLUE"
+    },
+    {
+     "n": 11,
+     "nom": "ZOOM DIAMANT"
+    },
+    {
+     "n": 12,
+     "nom": "KISS ME AGAIN"
+    },
+    {
+     "n": 14,
+     "nom": "KARMA POWER"
+    },
+    {
+     "n": 15,
+     "nom": "KEVIN PRINCE"
+    },
+    {
+     "n": 16,
+     "nom": "CALL ME GLEIPNER"
+    },
+    {
+     "n": 17,
+     "nom": "KAISER"
+    },
+    {
+     "n": 18,
+     "nom": "KNOCKONWOOD"
+    }
+   ],
+   "inter": [
+    {
+     "s": "Turfoo",
+     "l": [
+      14,
+      11,
+      13,
+      12,
+      16,
+      17,
+      4,
+      1
+     ]
+    },
+    {
+     "s": "ZEturf",
+     "l": [
+      14,
+      3,
+      7,
+      12,
+      15,
+      2,
+      17,
+      8
+     ]
+    },
+    {
+     "s": "Canalturf.com",
+     "l": [
+      14,
+      12,
+      7,
+      3,
+      17,
+      2,
+      10,
+      15
+     ]
+    },
+    {
+     "s": "Turfomania",
+     "l": [
+      12,
+      2,
+      3,
+      1,
+      14,
+      16,
+      8,
+      7
+     ]
+    },
+    {
+     "s": "Equidia",
+     "l": [
+      14,
+      16,
+      3,
+      7,
+      12,
+      8,
+      2,
+      17
+     ]
+    },
+    {
+     "s": "RDJ",
+     "l": [
+      14,
+      7,
+      3,
+      12,
+      1,
+      2,
+      17,
+      16
+     ]
+    },
+    {
+     "s": "Genybet",
+     "l": [
+      14,
+      12,
+      11,
+      13,
+      16,
+      7,
+      2,
+      8
+     ]
+    },
+    {
+     "s": "Cotes PMU (favoris)",
+     "l": [
+      14,
+      12,
+      7,
+      3,
+      15,
+      16,
+      17,
+      8
+     ]
+    }
+   ]
+  },
   {
    "iso": "2026-12-19",
    "course": "VINCENNES – PRIX D'EVRECY",
