@@ -4,25 +4,19 @@
   "course": "VINCENNES – PRIX DE BRIARE",
   "info": [
    "Réunion 1 · Course 4",
-   "17 partants",
+   "16 partants",
    "Attelé · 2700 m",
    "Allocation 59 000 €",
    "Départ 15h15 (heure du Niger)"
   ],
   "fermeture": "Fermeture des kiosques PMU Niger : dimanche 20/12 vers 15h10",
-  "nonPartant": "13",
+  "nonPartant": "2, 13",
   "chevaux": [
    {
     "n": 1,
     "nom": "SAVASTANO",
     "perf": "7a1a3a4a8aAa",
     "dr": "F. LAGADEUC"
-   },
-   {
-    "n": 2,
-    "nom": "DOMENIK JET",
-    "perf": "4a4a4a1a1a2a4a1a1a1a",
-    "dr": "A. COLLETTE"
    },
    {
     "n": 3,
@@ -216,15 +210,15 @@
      3,
      15,
      16,
-     2,
-     17
+     17,
+     8
     ]
    }
   ],
   "tocard": {
-   "n": 2,
-   "nom": "DOMENIK JET",
-   "txt": "Tocard choisi automatiquement : cote 15.0/1 et bonne musique (4a4a4a1a1a2a4a)."
+   "n": 11,
+   "nom": "ZOOM DIAMANT",
+   "txt": "Tocard choisi automatiquement : cote 23.0/1 et bonne musique (DaDa2aDa1a6a)."
   },
   "source": "PMU + presse"
  },
