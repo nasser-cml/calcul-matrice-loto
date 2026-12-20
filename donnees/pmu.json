@@ -4,13 +4,13 @@
   "course": "DEAUVILLE – PRIX DU MONT SAINT-MICHEL",
   "info": [
    "Réunion 1 · Course 1",
-   "15 partants",
+   "14 partants",
    "Plat · 2500 m",
    "Allocation 50 900 €",
    "Départ 13h55 (heure du Niger)"
   ],
   "fermeture": "Fermeture des kiosques PMU Niger : lundi 21/12 vers 13h50",
-  "nonPartant": "4",
+  "nonPartant": "4, 15",
   "chevaux": [
    {
     "n": 1,
@@ -89,12 +89,6 @@
     "nom": "TAMYZ",
     "perf": "2p6p1p0p2p7p7p3p(25)2p",
     "dr": "A.MADAMET"
-   },
-   {
-    "n": 15,
-    "nom": "ONKEL VOLLI",
-    "perf": "2p5p2p1p5p5p3p5p8p2p",
-    "dr": "A.ORANI"
    },
    {
     "n": 16,
