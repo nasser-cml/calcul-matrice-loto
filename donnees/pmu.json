@@ -97,8 +97,26 @@
     "dr": "F.VERON"
    }
   ],
-  "inter": [],
-  "tocard": null,
+  "inter": [
+   {
+    "s": "Cotes PMU (favoris)",
+    "l": [
+     3,
+     14,
+     10,
+     16,
+     8,
+     12,
+     1,
+     2
+    ]
+   }
+  ],
+  "tocard": {
+   "n": 12,
+   "nom": "ROULETTE",
+   "txt": "Tocard choisi automatiquement : cote 15.0/1 et bonne musique (1p7p1p3p1p1p5p)."
+  },
   "source": "PMU"
  },
  "resultats": [
