@@ -13,6 +13,7 @@ head = ('<script>try{window.__ACC=JSON.parse(localStorage.getItem("cml_acces")||
         'try{window.__RES=JSON.parse(localStorage.getItem("cml_res")||"null")}catch(e){window.__RES=null}'
         'try{window.__PMU=JSON.parse(localStorage.getItem("cml_pmu")||"null")}catch(e){window.__PMU=null}'
         'try{window.__PROG=JSON.parse(localStorage.getItem("cml_prog")||"null")}catch(e){window.__PROG=null}'
+        'try{window.__PROGG=JSON.parse(localStorage.getItem("cml_progg")||"[]")}catch(e){window.__PROGG=[]}'
         'try{if(localStorage.getItem("shema_ok_v2")!=="1"&&!/[?&]reinit/.test(location.search)){var m=document.cookie.match(/(?:^|; )cml_id=([^;]+)/);'
         'if(m){var o=JSON.parse(decodeURIComponent(m[1]));if(o&&o.t){localStorage.setItem("shema_info_v2",JSON.stringify(o));localStorage.setItem("shema_ok_v2","1");localStorage.setItem("cml_installe","1")}}}}catch(e){}</script>')
 head += ('<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
@@ -64,6 +65,10 @@ import navigation
 s = navigation.appliquer(s)
 import chevalier
 s = chevalier.appliquer(s)
+# Programme officiel LONANI récupéré par le robot : ajouté au menu « Programme officiel PMU »
+_i = s.find('  var PROGS=['); _j = s.find('];', _i) + 2
+assert _i > 0
+s = s[:_j] + "(window.__PROGG||[]).forEach(function(g){if(g&&g.iso&&g.pages&&g.pages.length&&!PROGS.some(function(x){return x.d===g.iso}))PROGS.unshift({d:g.iso,t:g.t,p:g.pages,pdf:g.pdf})});" + s[_j:]
 # accès
 i = s.find('var OUV={'); assert i >= 0, 'OUV introuvable'
 j = s.find('}', i) + 1; assert s[j] == ';'

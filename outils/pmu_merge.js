@@ -1,4 +1,4 @@
-(function(p,g){if(!p&&!g)return;try{
+(function(p,g){if(!p&&!g&&!(window.__PROGG||[]).length)return;try{
 var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],JOURS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 function lab(iso){var d=new Date(iso+'T12:00:00Z');return JOURS[d.getUTCDay()]+' '+d.getUTCDate()+' '+MOIS[d.getUTCMonth()]+' '+d.getUTCFullYear()}
 var auj=new Date(Date.now()+36e5).toISOString().slice(0,10);
@@ -15,6 +15,7 @@ var q=p.prochaine;if(q&&q.iso&&q.iso>=auj&&q.chevaux&&q.chevaux.length){
   var sc={};PMU.inter.forEach(function(x){x.l.forEach(function(n,i){sc[n]=(sc[n]||0)+(8-i)})});
   var o=Object.keys(sc).map(Number).sort(function(a,b){return sc[b]-sc[a]||a-b});PMU.defaut={base:o.slice(0,1),fav:o.slice(1,4),out:o.slice(4,8),autre:o.slice(8,11)}}
  PMU.tocard=q.tocard&&q.tocard.n?{n:Number(q.tocard.n),nom:q.tocard.nom||'',dr:'',en:'',txt:q.tocard.txt||'',s:q.tocard.s||(q.source?'Calcul automatique':'Nasser'),u:''}:null}}
-if(g&&g.iso&&g.pages&&g.pages.length&&lab(g.iso)===PMU.date)PMU.niger={jour:PMU.date,titre:g.titre||'Programme officiel LONANI',jackpot:g.jackpot||'',pages:g.pages};
+if(!(g&&g.iso&&lab(g.iso)===PMU.date)){var gg=(window.__PROGG||[]).filter(function(x){return lab(x.iso)===PMU.date})[0];if(gg&&!(PMU.niger&&PMU.niger.jour===PMU.date))g={iso:gg.iso,titre:'Programme officiel LONANI',jackpot:'',pages:gg.pages,pdf:gg.pdf}}
+if(g&&g.iso&&g.pages&&g.pages.length&&lab(g.iso)===PMU.date)PMU.niger={jour:PMU.date,titre:g.titre||'Programme officiel LONANI',jackpot:g.jackpot||'',pages:g.pages,pdf:g.pdf||''};
 }catch(e){}})(window.__PMU,window.__PROG);
 try{window.__PMUG=PMU}catch(e){}

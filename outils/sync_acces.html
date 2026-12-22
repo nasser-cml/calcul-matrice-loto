@@ -5,8 +5,9 @@ function lire(doc){return fetch('https://firestore.googleapis.com/v1/projects/'+
  .then(function(r){return r.ok?r.json():null}).then(function(d){return d&&d.fields?d.fields:null}).catch(function(){return null})}
 function garder(cle,val){var n=JSON.stringify(val),o=null;try{o=localStorage.getItem(cle);localStorage.setItem(cle,n)}catch(e){}return o!==n}
 var pmuGit=fetch('https://raw.githubusercontent.com/nasser-cml/calcul-matrice-loto/main/donnees/pmu.json?t='+Math.floor(Date.now()/300000)).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
+var progGit=fetch('https://raw.githubusercontent.com/nasser-cml/calcul-matrice-loto/main/donnees/programme.json?t='+Math.floor(Date.now()/300000)).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
 var ciGit=fetch('https://raw.githubusercontent.com/nasser-cml/calcul-matrice-loto/main/donnees/ci.json?t='+Math.floor(Date.now()/300000)).then(function(r){return r.ok?r.json():[]}).catch(function(){return[]});
-Promise.all([lire('acces'),lire('resultats'),lire('pmu'),lire('programme'),ciGit,pmuGit]).then(function(r){var ch=false,f,g=r[3],cg=Array.isArray(r[4])?r[4].map(String):[];
+Promise.all([lire('acces'),lire('resultats'),lire('pmu'),lire('programme'),ciGit,pmuGit,progGit]).then(function(r){var ch=false,f,g=r[3],cg=Array.isArray(r[4])?r[4].map(String):[];
  if(f=r[0])ch=garder('cml_acces',{ouv:v(f.ouv)||{},inscrits:(v(f.inscrits)||[]).map(Number),bloques:(v(f.bloques)||[]).map(String)})||ch;
  f=r[1]||{};if(r[1]||cg.length)ch=garder('cml_res',{niger:(v(f.niger)||[]).filter(function(e){return e&&e.d&&e.n&&e.n.length===5}),ci:(v(f.ci)||[]).map(String).concat(cg)})||ch;
  var fp=r[2]?{prochaine:v(r[2].prochaine),resultats:v(r[2].resultats)||[]}:{prochaine:null,resultats:[]},gp=r[5]&&typeof r[5]==='object'?r[5]:{};
@@ -19,5 +20,6 @@ Promise.all([lire('acces'),lire('resultats'),lire('pmu'),lire('programme'),ciGit
    gm.pages=L.map(function(x){return x?v(x.img):null}).filter(Boolean);if(gm.pages.length){try{localStorage.setItem('cml_prog',JSON.stringify(gm))}catch(e){}return true}return false})
   :Promise.resolve(!gm&&pv?(function(){try{localStorage.removeItem('cml_prog')}catch(e){}return true})():false);
  return suite.then(function(c2){ch=ch||c2;
+ if(Array.isArray(r[6]))ch=garder('cml_progg',r[6].map(function(x){return {iso:x.iso,t:x.t,pdf:'https://raw.githubusercontent.com/nasser-cml/calcul-matrice-loto/main/'+x.pdf,pages:(x.pages||[]).map(function(u){return 'https://raw.githubusercontent.com/nasser-cml/calcul-matrice-loto/main/'+u})}}))||ch;
  if(ch&&Date.now()-T0<8000){try{if(sessionStorage.getItem('cml_rl'))return;sessionStorage.setItem('cml_rl','1')}catch(e){return}location.reload()}
 })})})();</script>
