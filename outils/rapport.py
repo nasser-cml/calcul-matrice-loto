@@ -42,8 +42,7 @@ RAPPORT = r"""
             pro='Tiercé '+Q.slice(0,3).join('-')+' · Quarté+ '+Q.slice(0,4).join('-')+' · Quinté+ '+Q.join('-');
           if(G.length){var bon=G.map(function(g){return g[0]});
             out.pmu.push({t:m.t,n:m.n,niv:3,poids:Math.max.apply(null,G.map(function(g){return g[1]})),pari:bon,b:ok.sort(function(x,y){return arr.indexOf(x)-arr.indexOf(y)}),src:bon.join(' + '),p:Q,pro:pro,lieu:lieu})}
-          else if(ok.length>=2)out.pmu.push({t:m.t,n:m.n,niv:ok.length>=3?3:2,poids:ok.length>=3?2:1,b:ok.sort(function(x,y){return arr.indexOf(x)-arr.indexOf(y)}),src:ok.length+' chevaux à l’arrivée',p:Q,pro:pro,lieu:lieu});
-          if(window.__chevJ){var J=window.__chevJ(res.inter,L,part,npP,m.t);if(J&&arr.slice(0,3).indexOf(J.lance)>=0)out.pmu.push({t:m.t,n:m.n,niv:1,poids:0,b:[J.lance],src:'La Lance du Chevalier',p:[J.lance],lieu:'dans *La Lance du Chevalier* (menu PMU, arrivé '+(arr.indexOf(J.lance)+1)+'e)'})}})}
+          })}
       return out};
 """
 

@@ -74,13 +74,20 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
  </div>
 
  <div class="c" id="gagnants">
-  <b>🏆 Gagnants du jour</b>
-  <p class="t">Calcul automatique à l’ouverture de l’admin. PMU : Tiercé, Quarté+ et Quinté+ en ordre, désordre et bonus. Loto Niger, Côte d’Ivoire et PMU · Nap1 (1 boule : Shema, Croix, Top Boule, La Lance) · Nap2 (2 boules sur 5) · Nap3 (3 boules sur 5).</p>
+  <b>🏆 Gagnants Loto du jour</b>
+  <p class="t">Calcul automatique à l’ouverture de l’admin. Loto Niger et Loto Côte d’Ivoire · Nap1 = 1 boule (Shema, Croix, Top Boule) · Nap2 = 2 boules · Nap3 = 3 boules dans l’arrivée.</p>
   <input id="gj-d" type="date">
-  <button class="g" id="gj-b">Calculer les gagnants</button>
+  <button class="g" id="gj-b">Calculer les gagnants (Loto et PMU)</button>
   <div id="gj-s" class="t" style="margin-top:8px"></div>
   <div id="gj-r"></div>
   <iframe id="gj-f" title="calcul" style="display:none"></iframe>
+ </div>
+
+ <div class="c" id="gagnants-pmu">
+  <b>🏇 Gagnants PMU du jour</b>
+  <p class="t">Pronostic PMU du jour de chaque membre comparé à l’arrivée du Quinté · Tiercé = 3 chevaux · Quarté+ = 4 chevaux · Quinté+ = 5 chevaux, dans l’ordre ou le désordre (et les bonus).</p>
+  <div id="gp-s" class="t" style="margin-top:8px">Le calcul se fait avec celui du Loto, au-dessus.</div>
+  <div id="gp-r"></div>
  </div>
 
  <div class="c" id="stats">
@@ -356,7 +363,7 @@ function gjJour(iso){return JS[new Date(iso+'T12:00:00Z').getUTCDay()]+' '+fr(is
 function gjArr(sec,x,info){if(sec==='niger')return info?info.n.join(' - '):'';if(sec==='ci')return (x.tir||[]).join(' - ');return info?info.arr.join(' - '):''}
 function gjFel(x,sec,iso,info){var pr=(x.n||'').trim().split(/\s+/)[0]||'',d=gjJour(iso),jeu;
   if(sec==='niger')jeu='au *Loto Niger* du '+d+(info&&info.t?' (N° '+info.t+')':'');else if(sec==='ci')jeu='au *Loto Côte d’Ivoire*, tirage *'+x.src+'* du '+d;else jeu='au *PMU* du '+d+(info&&info.c?' ('+info.c+')':'');
-  var ti=x.pari?x.pari.map(function(p){return '*'+p+'*'}).join(' et ')+(x.pari.length>1?' gagnés ':' gagné '):'*Nap'+x.niv+' validé* ';
+  var ti=sec==='pmu'?x.pari.map(function(p){return '*'+p+'*'}).join(' et ')+(x.pari.length>1?' gagnés ':' gagné '):'*Nap'+x.niv+' validé* ';
   var L=['🎉 *Félicitations '+pr+' !*','','✅ '+ti+jeu,'',
     (sec==='pmu'?'🏁 *Arrivée :* ':'🎯 *Arrivée du jour :* ')+gjArr(sec,x,info),
     (sec==='pmu'?'🐎 *Chevaux gagnants :* ':'🎱 *Boules gagnantes :* ')+x.b.join(' - '),
@@ -368,7 +375,7 @@ function gjCopier(txt,btn){var ok=function(){var o=btn.textContent;btn.textConte
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,function(){prompt('Copie ce texte :',txt)});else prompt('Copie ce texte :',txt)}
 var GJR=null;
 $('gj-b').onclick=function(){var iso=$('gj-d').value||jour(0);if(!TOUS.length){$('gj-s').textContent='Liste des membres pas encore chargée.';return}
-  $('gj-s').textContent='Calcul en cours… (quelques secondes)';GJ.pmu=0;$('gj-r').innerHTML='';var f=$('gj-f');
+  $('gj-s').textContent='Calcul en cours… (quelques secondes)';GJ.pmu=0;$('gj-r').innerHTML='';$('gp-r').innerHTML='';$('gp-s').textContent='Calcul en cours…';var f=$('gj-f');
   if(!GJ.ok){GJ.ok=true;GJ.last=Date.now();f.src='/?compte=96508580'}
   var t0=Date.now(),go=function(){if(!gjPret()){if(Date.now()-t0>40000){$('gj-s').textContent='L’application ne répond pas. Réessaie.';return}return setTimeout(go,700)}
     var promo=iso<'2026-12-28',M=TOUS.filter(function(m){return m.tel&&!m.bloque}).map(function(m){return {t:m.tel,n:m.nom||'',v:promo||(m.vip&&m.vip>=iso)}}),R;
@@ -381,21 +388,25 @@ $('gj-b').onclick=function(){var iso=$('gj-d').value||jour(0);if(!TOUS.length){$
       w.__PMU={prochaine:loc.prochaine||g.prochaine,resultats:rs}}catch(e){}
     try{R=f.contentWindow.__cmlRapport(M,iso)}catch(e){$('gj-s').textContent='Erreur de calcul : '+e.message;return}
     var h='',tot=0,SEC=[['niger','🇳🇪 Loto Niger'],['ci','🇨🇮 Loto Côte d’Ivoire'],['pmu','🏇 PMU Quinté+']];
-    GJR={iso:iso,R:R,txt:[]};var MSG=[];
-    SEC.forEach(function(s){var L=(R[s[0]]||[]).slice().sort(function(a,b){return (b.poids||0)-(a.poids||0)||b.niv-a.niv||(a.n||'').localeCompare(b.n||'')}),inf=R.info[s[0]];
-      var tete=s[0]==='niger'?(inf?' · '+inf.n.join('-')+(inf.t?' · N° '+inf.t:''):' · résultat pas encore disponible'):s[0]==='ci'?(inf?' · '+inf+' tirages':' · aucun tirage pour ce jour'):(inf?' · arrivée '+inf.arr.join('-')+(inf.ok?'':' · pronostic du jour introuvable'):' · arrivée pas encore disponible');
-      h+='<div class="gjh">'+s[1]+' ('+L.length+')<span class="t" style="font-weight:600">'+tete+'</span></div>';tot+=L.length;
-      GJR.txt.push(s[1]+' ('+L.length+')'+tete);
-      if(!L.length){h+='<div class="t">Aucun gagnant.</div>';return}
-      h+='<div class="c" style="padding:6px 12px">'+L.map(function(x){var m=gjFel(x,s[0],iso,inf),k=MSG.push(m)-1;
-        GJR.txt.push((x.pari?x.pari.join(' + '):'Nap'+x.niv)+' · '+(x.n||'Sans nom')+' · '+x.t+' · '+x.b.join('-')+' · '+x.src);
-        return '<div class="m" style="flex-wrap:wrap"><div style="flex:1;min-width:170px"><span class="nv nv'+x.niv+'">'+(x.pari?'🏆 '+esc(x.pari.join(' + ')):'Nap'+x.niv)+'</span><span class="n">'+esc(x.n||'Sans nom')+'</span><div class="t">'+x.t.replace(/(\d\d)(?=\d)/g,'$1 ')+' · '+x.b.join(' - ')+' · '+esc(x.src)+'</div></div>'+
+    var MSG=[];
+    function ligne(x,sec,inf){var m=gjFel(x,sec,iso,inf),k=MSG.push(m)-1,bad=sec==='pmu'?'🏆 '+esc(x.pari.join(' + ')):'Nap'+x.niv;
+      return '<div class="m" style="flex-wrap:wrap"><div style="flex:1;min-width:170px"><span class="nv nv'+(sec==='pmu'?3:x.niv)+'">'+bad+'</span><span class="n">'+esc(x.n||'Sans nom')+'</span><div class="t">'+x.t.replace(/(\d\d)(?=\d)/g,'$1 ')+' · '+x.b.join(' - ')+(sec==='pmu'?'':' · '+esc(x.src))+'</div></div>'+
         '<div style="display:flex;gap:6px"><a class="bt2" style="margin:0;padding:10px;min-width:96px;background:#1f9d55" target="_blank" rel="noopener" href="'+gjWa(x.t,m)+'">🎉 Féliciter</a>'+
-        '<button type="button" class="bt2 gjc" data-k="'+k+'" style="margin:0;padding:10px;background:#2b3a55">📋</button></div></div>'}).join('')+'</div>'});
-    h+='<button type="button" class="g" id="gj-all" style="margin-top:12px">📋 Copier tout le rapport (pour Claude)</button>';
-    $('gj-r').innerHTML=h;
-    [].forEach.call(document.querySelectorAll('#gj-r .gjc'),function(b){b.onclick=function(){gjCopier(MSG[+b.dataset.k],b)}});
-    $('gj-all').onclick=function(){gjCopier('Rapport gagnants du '+fr(iso)+' ('+tot+' gagnants, '+M.length+' membres)\n\n'+GJR.txt.join('\n'),this)};$('gj-s').textContent=tot+' gagnant'+(tot>1?'s':'')+' le '+fr(iso)+' sur '+M.length+' membres.'};
+        '<button type="button" class="bt2 gjc" data-k="'+k+'" style="margin:0;padding:10px;background:#2b3a55">📋</button></div></div>'}
+    function bloc(sec,titre,txt){var L=(R[sec]||[]).slice().sort(function(a,b){return (b.poids||0)-(a.poids||0)||b.niv-a.niv||(a.n||'').localeCompare(b.n||'')}),inf=R.info[sec],h='';
+      var tete=sec==='niger'?(inf?' · '+inf.n.join('-')+(inf.t?' · N° '+inf.t:''):' · résultat pas encore disponible'):sec==='ci'?(inf?' · '+inf+' tirages':' · aucun tirage pour ce jour'):(inf?' · arrivée '+inf.arr.join('-')+(inf.c?' · '+inf.c:'')+(inf.ok?'':' · pronostic du jour introuvable'):' · arrivée pas encore disponible');
+      h+='<div class="gjh">'+titre+' ('+L.length+')<span class="t" style="font-weight:600">'+tete+'</span></div>';txt.push(titre+' ('+L.length+')'+tete);
+      if(!L.length)return h+'<div class="t">Aucun gagnant.</div>';
+      L.forEach(function(x){txt.push((sec==='pmu'?x.pari.join(' + '):'Nap'+x.niv)+' · '+(x.n||'Sans nom')+' · '+x.t+' · '+x.b.join('-')+(sec==='pmu'?'':' · '+x.src))});
+      return h+'<div class="c" style="padding:6px 12px">'+L.map(function(x){return ligne(x,sec,inf)}).join('')+'</div>'}
+    var TL=[],TP=[],hl=bloc('niger','🇳🇪 Loto Niger',TL)+bloc('ci','🇨🇮 Loto Côte d’Ivoire',TL),hp=bloc('pmu','🏇 PMU Quinté+',TP);
+    var nl=(R.niger||[]).length+(R.ci||[]).length,np=(R.pmu||[]).length,ent='Rapport gagnants du '+fr(iso)+' ('+M.length+' membres)\n\n';
+    $('gj-r').innerHTML=hl+'<button type="button" class="g" id="gj-all" style="margin-top:12px">📋 Copier le rapport Loto (pour Claude)</button>';
+    $('gp-r').innerHTML=hp+'<button type="button" class="g" id="gp-all" style="margin-top:12px">📋 Copier le rapport PMU (pour Claude)</button>';
+    $('gj-s').textContent=nl+' gagnant'+(nl>1?'s':'')+' Loto le '+fr(iso)+' sur '+M.length+' membres.';
+    $('gp-s').textContent=np+' gagnant'+(np>1?'s':'')+' PMU le '+fr(iso)+' sur '+M.length+' membres.';
+    [].forEach.call(document.querySelectorAll('#gj-r .gjc,#gp-r .gjc'),function(b){b.onclick=function(){gjCopier(MSG[+b.dataset.k],b)}});
+    $('gj-all').onclick=function(){gjCopier(ent+TL.join('\n'),this)};$('gp-all').onclick=function(){gjCopier(ent+TP.join('\n'),this)}};
   setTimeout(go,GJ.last&&Date.now()-GJ.last<1000?2500:200)};
 
 function trouver(t){for(var i=0;i<TOUS.length;i++)if(TOUS[i].tel===t)return TOUS[i]}
