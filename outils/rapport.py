@@ -32,15 +32,15 @@ RAPPORT = r"""
         function dans(L,M){return L.every(function(n){return M.indexOf(n)>=0})}
         function egal(A,B){return A.length===B.length&&A.every(function(n,i){return B[i]===n})}
         function paris(Q){var G=[],T=Q.slice(0,3),Q4=Q.slice(0,4);
-          if(egal(Q,arr))G.push(['Quinté+ ordre',10]);else if(dans(arr,Q))G.push(['Quinté+ désordre',9]);else if(dans(arr.slice(0,4),Q))G.push(['Quinté+ bonus 4',7]);else if(dans(arr.slice(0,3),Q))G.push(['Quinté+ bonus 3',5]);
-          if(egal(Q4,arr.slice(0,4)))G.push(['Quarté+ ordre',8]);else if(dans(arr.slice(0,4),Q4))G.push(['Quarté+ désordre',6]);else if(dans(arr.slice(0,3),Q4))G.push(['Quarté+ bonus 3',4]);
-          if(egal(T,arr.slice(0,3)))G.push(['Tiercé ordre',6]);else if(dans(arr.slice(0,3),T))G.push(['Tiercé désordre',4]);
+          if(egal(Q,arr))G.push(['Quinté+ ordre',100]);else if(dans(arr,Q))G.push(['Quinté+ désordre',70]);else if(dans(arr.slice(0,4),Q))G.push(['Quinté+ bonus 4',40]);else if(dans(arr.slice(0,3),Q))G.push(['Quinté+ bonus 3',30]);
+          if(egal(Q4,arr.slice(0,4)))G.push(['Quarté+ ordre',90]);else if(dans(arr.slice(0,4),Q4))G.push(['Quarté+ désordre',60]);else if(dans(arr.slice(0,3),Q4))G.push(['Quarté+ bonus 3',20]);
+          if(egal(T,arr.slice(0,3)))G.push(['Tiercé ordre',80]);else if(dans(arr.slice(0,3),T))G.push(['Tiercé désordre',50]);
           return G}
         M.forEach(function(m){var r=prng('PMUSPL|'+m.t+'|'+L),O=O0.slice();part.forEach(function(n){if(O.indexOf(n)<0)O.push(n)});O=O.filter(function(n){return npP.indexOf(n)<0});
           var Q=O.slice(0,9);for(var k=Q.length-1;k>0;k--){var j=Math.floor(r()*(k+1)),z=Q[k];Q[k]=Q[j];Q[j]=z}Q=Q.slice(0,5);
           var G=paris(Q),ok=Q.filter(function(n){return arr.indexOf(n)>=0}),lieu='dans le *Pronostic PMU du jour* (2e page d’accueil)',
             pro='Tiercé '+Q.slice(0,3).join('-')+' · Quarté+ '+Q.slice(0,4).join('-')+' · Quinté+ '+Q.join('-');
-          if(G.length){var bon=G.map(function(g){return g[0]});
+          if(G.length){G.sort(function(a,b){return b[1]-a[1]});var bon=G.map(function(g){return g[0]});
             out.pmu.push({t:m.t,n:m.n,niv:3,poids:Math.max.apply(null,G.map(function(g){return g[1]})),pari:bon,b:ok.sort(function(x,y){return arr.indexOf(x)-arr.indexOf(y)}),src:bon.join(' + '),p:Q,pro:pro,lieu:lieu})}
           })}
       return out};
