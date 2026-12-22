@@ -223,21 +223,21 @@
    {
     "s": "Cotes PMU (favoris)",
     "l": [
-     16,
      2,
+     16,
+     5,
      9,
      8,
-     7,
      3,
-     5,
+     7,
      13
     ]
    }
   ],
   "tocard": {
-   "n": 3,
-   "nom": "IN LOVE REGLISSE",
-   "txt": "Tocard choisi automatiquement : cote 12.0/1 et bonne musique (8m3a2a5a1a5a5m)."
+   "n": 13,
+   "nom": "IMAGE D'ATALANTE",
+   "txt": "Tocard choisi automatiquement : cote 30.0/1 et bonne musique (0a5a6a4a6a2a3a)."
   },
   "source": "PMU + presse"
  },
