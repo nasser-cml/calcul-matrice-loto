@@ -368,10 +368,17 @@ function gjCopier(txt,btn){var ok=function(){var o=btn.textContent;btn.textConte
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,function(){prompt('Copie ce texte :',txt)});else prompt('Copie ce texte :',txt)}
 var GJR=null;
 $('gj-b').onclick=function(){var iso=$('gj-d').value||jour(0);if(!TOUS.length){$('gj-s').textContent='Liste des membres pas encore chargée.';return}
-  $('gj-s').textContent='Calcul en cours… (quelques secondes)';$('gj-r').innerHTML='';var f=$('gj-f');
+  $('gj-s').textContent='Calcul en cours… (quelques secondes)';GJ.pmu=0;$('gj-r').innerHTML='';var f=$('gj-f');
   if(!GJ.ok){GJ.ok=true;GJ.last=Date.now();f.src='/?compte=96508580'}
   var t0=Date.now(),go=function(){if(!gjPret()){if(Date.now()-t0>40000){$('gj-s').textContent='L’application ne répond pas. Réessaie.';return}return setTimeout(go,700)}
     var promo=iso<'2026-12-28',M=TOUS.filter(function(m){return m.tel&&!m.bloque}).map(function(m){return {t:m.tel,n:m.nom||'',v:promo||(m.vip&&m.vip>=iso)}}),R;
+    if(!GJ.pmu){$('gj-s').textContent='Lecture des résultats PMU…';GJ.pmu=1;
+      fetch('https://raw.githubusercontent.com/nasser-cml/calcul-matrice-loto/main/donnees/pmu.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})
+        .then(function(g){GJ.pmuG=g||{};GJ.pmu=2;go()});return}
+    if(GJ.pmu===1)return setTimeout(go,300);
+    try{var w=f.contentWindow,loc=w.__PMU||{},g=GJ.pmuG||{},vu={},rs=[],gi={};(g.resultats||[]).forEach(function(x){gi[x.iso]=x});
+      (loc.resultats||[]).concat(g.resultats||[]).forEach(function(x){if(!x||!x.iso||vu[x.iso])return;vu[x.iso]=1;var y=gi[x.iso];if(y&&y!==x&&y.chev&&!x.chev){x=JSON.parse(JSON.stringify(x));x.inter=y.inter;x.chev=y.chev;x.npPro=y.npPro}rs.push(x)});
+      w.__PMU={prochaine:loc.prochaine||g.prochaine,resultats:rs}}catch(e){}
     try{R=f.contentWindow.__cmlRapport(M,iso)}catch(e){$('gj-s').textContent='Erreur de calcul : '+e.message;return}
     var h='',tot=0,SEC=[['niger','🇳🇪 Loto Niger'],['ci','🇨🇮 Loto Côte d’Ivoire'],['pmu','🏇 PMU Quinté+']];
     GJR={iso:iso,R:R,txt:[]};var MSG=[];
@@ -382,7 +389,7 @@ $('gj-b').onclick=function(){var iso=$('gj-d').value||jour(0);if(!TOUS.length){$
       if(!L.length){h+='<div class="t">Aucun gagnant.</div>';return}
       h+='<div class="c" style="padding:6px 12px">'+L.map(function(x){var m=gjFel(x,s[0],iso,inf),k=MSG.push(m)-1;
         GJR.txt.push((x.pari?x.pari.join(' + '):'Nap'+x.niv)+' · '+(x.n||'Sans nom')+' · '+x.t+' · '+x.b.join('-')+' · '+x.src);
-        return '<div class="m" style="flex-wrap:wrap"><div style="flex:1;min-width:170px"><span class="nv nv'+x.niv+'">Nap'+x.niv+'</span><span class="n">'+esc(x.n||'Sans nom')+'</span><div class="t">'+x.t.replace(/(\d\d)(?=\d)/g,'$1 ')+' · '+x.b.join(' - ')+' · '+esc(x.src)+'</div></div>'+
+        return '<div class="m" style="flex-wrap:wrap"><div style="flex:1;min-width:170px"><span class="nv nv'+x.niv+'">'+(x.pari?'🏆 '+esc(x.pari.join(' + ')):'Nap'+x.niv)+'</span><span class="n">'+esc(x.n||'Sans nom')+'</span><div class="t">'+x.t.replace(/(\d\d)(?=\d)/g,'$1 ')+' · '+x.b.join(' - ')+' · '+esc(x.src)+'</div></div>'+
         '<div style="display:flex;gap:6px"><a class="bt2" style="margin:0;padding:10px;min-width:96px;background:#1f9d55" target="_blank" rel="noopener" href="'+gjWa(x.t,m)+'">🎉 Féliciter</a>'+
         '<button type="button" class="bt2 gjc" data-k="'+k+'" style="margin:0;padding:10px;background:#2b3a55">📋</button></div></div>'}).join('')+'</div>'});
     h+='<button type="button" class="g" id="gj-all" style="margin-top:12px">📋 Copier tout le rapport (pour Claude)</button>';
