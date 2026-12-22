@@ -1,4 +1,4 @@
-<!doctype html><html><head><script>try{window.__ACC=JSON.parse(localStorage.getItem("cml_acces")||"null")}catch(e){window.__ACC=null}try{window.__RES=JSON.parse(localStorage.getItem("cml_res")||"null")}catch(e){window.__RES=null}try{window.__PMU=JSON.parse(localStorage.getItem("cml_pmu")||"null")}catch(e){window.__PMU=null}try{window.__PROG=JSON.parse(localStorage.getItem("cml_prog")||"null")}catch(e){window.__PROG=null}try{if(localStorage.getItem("shema_ok_v2")!=="1"&&!/[?&]reinit/.test(location.search)){var m=document.cookie.match(/(?:^|; )cml_id=([^;]+)/);if(m){var o=JSON.parse(decodeURIComponent(m[1]));if(o&&o.t){localStorage.setItem("shema_info_v2",JSON.stringify(o));localStorage.setItem("shema_ok_v2","1");localStorage.setItem("cml_installe","1")}}}}catch(e){}</script><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/icon-192.png"><meta name="theme-color" content="#0d3b66"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CML"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script>(function(){var m=location.search.match(/[?&]compte=(\d{8})/);if(!m)return;try{if(localStorage.getItem("cml_admin")==="1"){var t=m[1],nm=t==="96508580"?["Boubacar","Nasser"]:(t==="92323792"?["Test","Nasser"]:["",""]);localStorage.setItem("shema_info_v2",JSON.stringify({n:nm[0],p:nm[1],t:t}));localStorage.setItem("shema_ok_v2","1");localStorage.setItem("cml_installe","1");document.cookie="cml_id=;max-age=0;path=/"}}catch(e){}location.replace(location.pathname)})();</script><script>if(/[?&]reinit/.test(location.search)){try{localStorage.clear();sessionStorage.clear();document.cookie="cml_id=;max-age=0;path=/"}catch(e){}location.replace(location.pathname)}</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><script>try{window.__ACC=JSON.parse(localStorage.getItem("cml_acces")||"null")}catch(e){window.__ACC=null}try{window.__RES=JSON.parse(localStorage.getItem("cml_res")||"null")}catch(e){window.__RES=null}try{window.__PMU=JSON.parse(localStorage.getItem("cml_pmu")||"null")}catch(e){window.__PMU=null}try{window.__PROG=JSON.parse(localStorage.getItem("cml_prog")||"null")}catch(e){window.__PROG=null}try{if(localStorage.getItem("shema_ok_v2")!=="1"&&!/[?&]reinit/.test(location.search)){var m=document.cookie.match(/(?:^|; )cml_id=([^;]+)/);if(m){var o=JSON.parse(decodeURIComponent(m[1]));if(o&&o.t){localStorage.setItem("shema_info_v2",JSON.stringify(o));localStorage.setItem("shema_ok_v2","1");localStorage.setItem("cml_installe","1")}}}}catch(e){}</script><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/icon-192.png"><meta name="theme-color" content="#0d3b66"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CML"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script>(function(){var m=location.search.match(/[?&]compte=(\d{8})/);if(!m)return;try{if(localStorage.getItem("cml_admin")==="1"){var t=m[1],nm=t==="96508580"?["Boubacar","Nasser"]:(t==="92323792"?["Test","Nasser"]:["",""]);localStorage.setItem("shema_info_v2",JSON.stringify({n:nm[0],p:nm[1],t:t}));localStorage.setItem("shema_ok_v2","1");localStorage.setItem("cml_installe","1");document.cookie="cml_id=;max-age=0;path=/"}}catch(e){}location.replace(location.pathname)})();</script><script>if(/[?&]reinit/.test(location.search)){try{localStorage.clear();sessionStorage.clear();document.cookie="cml_id=;max-age=0;path=/"}catch(e){}location.replace(location.pathname)}</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>.an-cp{display:block;width:100%;margin:6px 0 12px;border:0;border-radius:12px;padding:13px;background:#1f9d55;color:#fff;font:800 15px/1.2 system-ui,sans-serif;cursor:pointer}</style></head><body>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -3868,9 +3868,14 @@ if(g&&g.iso&&g.pages&&g.pages.length&&lab(g.iso)===PMU.date)PMU.niger={jour:PMU.
     function P(n){return (n<10?'0':'')+n}
     function dt(s){var q=s.split('-');return q[2]+'/'+q[1]+'/'+q[0].slice(2)}
     function dob(s){var q=s.split('-');return new Date(+q[0],+q[1]-1,+q[2])}
-    var DN=R.map(function(r){var d=dob(r.d);return {d:r.d,l:NOMS[d.getDay()],j:JN[d.getDay()],n:r.n}});
+    var DN=R.map(function(r){var d=dob(r.d);return {d:r.d,l:NOMS[d.getDay()],j:JN[d.getDay()],n:r.n,t:r.t}});
     var DC=[];(typeof RCI!=='undefined'?RCI:[]).forEach(function(r){r.t.slice().sort(function(a,b){return a[2]<b[2]?1:-1}).forEach(function(x){DC.push({d:r.d,l:x[0]+' '+x[2],nm:x[0],h:x[2],j:JN[dob(r.d).getDay()],n:x[1]})})});
-    var S={c:'ne',t:'top5',per:'all',f:'',q:''};
+    var S={c:'ne',t:'top5',per:'all',f:'',q:'',lm:'jm',lv:String(new Date().getDate())};var TXT='';
+    var SIG='*Calcul Matrice Loto - Nasser*';
+    function pays(){return S.c==='ne'?'Loto Niger':'Côte d’Ivoire'}
+    function filtreTxt(){return (S.f?' · '+(S.c==='ne'?S.f:S.f.replace(/^h/,'')):'')+(S.per==='all'?'':' · '+S.per+' mois')}
+    function bCopie(){return '<button type="button" class="an-cp" id="an-cp">📋 Copier la liste pour WhatsApp</button>'}
+
     window.anaPays=function(){return S.c};
     var FLN='<svg viewBox="0 0 30 20"><rect width="30" height="7" fill="#f77f00"/><rect y="6.6" width="30" height="7" fill="#fff"/><rect y="13.3" width="30" height="7" fill="#0db02b"/><circle cx="15" cy="10" r="2.6" fill="#e05206"/></svg>';
     var FLC='<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#f77f00"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#009e60"/></svg>';
@@ -3898,11 +3903,13 @@ if(g&&g.iso&&g.pages&&g.pages.length&&lab(g.iso)===PMU.date)PMU.niger={jour:PMU.
       L.slice(0,15).forEach(function(x,i){h+=ligne(i+1,P(x.v),x.c+' fois','sur '+D.length+' tirages',100*x.c/mx)});
       h+='</div><h3 class="an-h" style="margin-top:14px">🧊 Les 10 boules qui sortent le moins</h3><div class="an-l">';
       L.slice(-10).reverse().forEach(function(x,i){h+=ligne(i+1,P(x.v),x.c+' fois','sur '+D.length+' tirages',100*x.c/mx,true)});
-      return h+'</div>'}
+      TXT=SIG+'\n🔥 *Fréquences '+pays()+'*'+filtreTxt()+'\n'+D.length+' tirages analysés\n\n*Les 15 boules qui sortent le plus*\n'+L.slice(0,15).map(function(x,i){return (i+1)+'. '+P(x.v)+' : '+x.c+' fois'}).join('\n')+'\n\n*Les 10 boules qui sortent le moins*\n'+L.slice(-10).reverse().map(function(x,i){return (i+1)+'. '+P(x.v)+' : '+x.c+' fois'}).join('\n');
+      return bCopie()+h+'</div>'}
     function vRet(){var D=base(),L=retards(D).sort(function(a,b){return b.k-a.k||a.v-b.v}),mx=L[0]?L[0].k:1;
       var h='<p class="an-i">Boules absentes depuis le plus de tirages'+(S.f?' ('+S.f+')':'')+'</p><h3 class="an-h">⏳ Les 20 boules les plus en retard</h3><div class="an-l">';
       L.slice(0,20).forEach(function(x,i){h+=ligne(i+1,P(x.v),x.k+' tirages sans sortir',x.d?'Dernière sortie : '+dt(x.d.d)+' · '+x.d.l:'Jamais sortie',100*x.k/mx,true)});
-      return h+'</div>'}
+      TXT=SIG+'\n⏳ *Retards '+pays()+'*'+(S.f?' · '+(S.c==='ne'?S.f:S.f.replace(/^h/,'')):'')+'\n\n*Les 20 boules les plus en retard*\n'+L.slice(0,20).map(function(x,i){return (i+1)+'. '+P(x.v)+' : '+x.k+' tirages sans sortir'+(x.d?' (dernière : '+dt(x.d.d)+')':'')}).join('\n');
+      return bCopie()+h+'</div>'}
     function vMes(){
       var h='<p class="an-i">Écris jusqu’à 5 boules pour voir leur historique</p><form class="an-q" id="an-qf"><input id="an-qi" inputmode="numeric" placeholder="Ex : 66 19 04" value="'+S.q+'"><button type="submit">Voir</button></form>';
       var Q=S.q.split(/\D+/).map(Number).filter(function(v){return v>=1&&v<=90});Q=Q.filter(function(v,i){return Q.indexOf(v)===i}).slice(0,5);
@@ -3941,14 +3948,25 @@ if(g&&g.iso&&g.pages&&g.pages.length&&lab(g.iso)===PMU.date)PMU.niger={jour:PMU.
       return '<p class="an-i">📅 Pour le tirage du '+jw+' '+dm+' '+d.toLocaleDateString('fr-FR',{month:'long'})+'</p>'+
         carte('Tous les '+jw+'s'+nom,D.filter(function(x){return x.j===jw}))+
         carte('Tous les '+dm+(dm===1?'ᵉʳ':'')+' du mois',D.filter(function(x){return +x.d.slice(8,10)===dm}))}
-    var TABS=[['top5','📅 Top 5 du jour'],['freq','🔥 Fréquences'],['ret','⏳ Retards'],['mes','🔎 Mes numéros'],['cpl','🤝 Couples Nap2'],['term','🔚 Terminaisons']];
+    function vListe(){var D=base(),JS=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'],opts='';
+      if(S.lm==='jm'){for(var k=1;k<=31;k++)opts+=opt(String(k),'Le '+k+(k===1?'ᵉʳ':'')+' de chaque mois',S.lv)}else JS.forEach(function(j){opts+=opt(j,'Chaque '+j,S.lv)});
+      var h='<p class="an-i">Tous les tirages d’un même jour, à copier et coller sur WhatsApp</p><div class="an-f"><select id="an-lm">'+opt('jm','Jour du mois',S.lm)+opt('js','Jour de la semaine',S.lm)+'</select><select id="an-lv">'+opts+'</select></div>';
+      var L=D.filter(function(x){return S.lm==='jm'?+x.d.slice(8,10)===+S.lv:x.j===S.lv});
+      var tit=S.lm==='jm'?'Tous les '+S.lv+(S.lv==='1'?'ᵉʳ':'')+' du mois':'Tous les '+S.lv+'s';
+      function lig(x){return dt(x.d)+' · '+(S.c==='ne'?x.l+(x.t?' N° '+x.t:''):x.l)+' : '+x.n.map(P).join(' - ')}
+      TXT=SIG+'\n📋 *'+tit+' · '+pays()+'*'+(S.f?' · '+(S.c==='ne'?S.f:S.f.replace(/^h/,'')):'')+'\n'+L.length+' tirage'+(L.length>1?'s':'')+'\n\n'+L.map(lig).join('\n');
+      h+='<h3 class="an-h">📋 '+tit+' · '+L.length+' tirage'+(L.length>1?'s':'')+'</h3>';
+      if(!L.length)return h+'<p class="an-i">Aucun tirage pour ce choix.</p>';
+      h+=bCopie()+'<div class="an-l">'+L.map(function(x){return '<div class="an-r" style="display:block;padding:9px 12px"><b style="color:#f4c542">'+dt(x.d)+' · '+(S.c==='ne'?x.l+(x.t?' · N° '+x.t:''):x.l)+'</b><div style="margin-top:4px;font-weight:800;letter-spacing:.5px">'+x.n.map(P).join(' - ')+'</div></div>'}).join('')+'</div>';
+      return h}
+    var TABS=[['top5','📅 Top 5 du jour'],['liste','📋 Liste par date'],['freq','🔥 Fréquences'],['ret','⏳ Retards'],['mes','🔎 Mes numéros'],['cpl','🤝 Couples Nap2'],['term','🔚 Terminaisons']];
     function rendre(){
       var D=S.c==='ne'?DN:DC,der=D[0];
       var h='<div class="an-c"><button type="button" data-c="ne" class="'+(S.c==='ne'?'on':'')+'">'+FLN+'Loto Niger</button><button type="button" data-c="ci" class="'+(S.c==='ci'?'on':'')+'">'+FLC+'Côte d’Ivoire</button></div>'+
         '<div class="an-t">'+TABS.map(function(t){return '<button type="button" data-t="'+t[0]+'" class="'+(S.t===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>'+
         (S.t==='top5'?'':S.t==='ret'?filtres().replace(/<select id="an-per">[\s\S]*?<\/select>/,''):filtres())+
         (der?'<p class="an-i">Dernier tirage : '+dt(der.d)+' · '+der.l+' · '+der.n.map(P).join(' - ')+'</p>':'');
-      h+=S.t==='top5'?vTop5():S.t==='freq'?vFreq():S.t==='ret'?vRet():S.t==='mes'?vMes():S.t==='cpl'?vCouples():vTerm();
+      TXT='';h+=S.t==='liste'?vListe():S.t==='top5'?vTop5():S.t==='freq'?vFreq():S.t==='ret'?vRet():S.t==='mes'?vMes():S.t==='cpl'?vCouples():vTerm();
       h+='<p class="an-d">Analyse calculée automatiquement sur les résultats officiels, mise à jour à chaque tirage.<br>Les tirages passés ne garantissent pas les prochains résultats. Jouez avec modération 🍀</p>';
       box.innerHTML=h;
       box.querySelectorAll('.an-c button').forEach(function(b){b.onclick=function(){S.c=b.getAttribute('data-c');S.f='';rendre()}});
@@ -3956,6 +3974,11 @@ if(g&&g.iso&&g.pages&&g.pages.length&&lab(g.iso)===PMU.date)PMU.niger={jour:PMU.
       var pe=document.getElementById('an-per');if(pe)pe.onchange=function(){S.per=pe.value;rendre()};
       var fi=document.getElementById('an-fi');if(fi)fi.onchange=function(){S.f=fi.value;rendre()};
       var qf=document.getElementById('an-qf');if(qf)qf.onsubmit=function(e){e.preventDefault();S.q=document.getElementById('an-qi').value;rendre()};
+      var lm=document.getElementById('an-lm');if(lm)lm.onchange=function(){S.lm=lm.value;S.lv=S.lm==='jm'?String(new Date().getDate()):['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][new Date().getDay()];rendre()};
+      var lv=document.getElementById('an-lv');if(lv)lv.onchange=function(){S.lv=lv.value;rendre()};
+      var cp=document.getElementById('an-cp');if(cp)cp.onclick=function(){var t=TXT,ok=function(){cp.textContent='✅ Copié ! Colle-le dans WhatsApp';setTimeout(function(){cp.textContent='📋 Copier la liste pour WhatsApp'},2500)};
+        if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()});
+        else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}};
     }
     rendre();
   })();

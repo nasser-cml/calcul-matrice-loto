@@ -56,6 +56,10 @@ _a = s.find('function lireClaude(f){')
 _b = s.find('function lirePhoto(){', _a)
 assert _a > 0 and _b > _a, 'lecture du ticket introuvable'
 s = s[:_a] + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lecture_ticket.js'), encoding='utf8').read().strip() + '\n    ' + s[_b:]
+# Analyse : boutons Copier et onglet « Liste par date »
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import analyse_listes
+s = analyse_listes.appliquer(s)
 # accès
 i = s.find('var OUV={'); assert i >= 0, 'OUV introuvable'
 j = s.find('}', i) + 1; assert s[j] == ';'
