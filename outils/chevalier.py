@@ -13,8 +13,8 @@ JS = r'''<script>(function(){
     return Object.keys(sc).map(Number).filter(function(n){return np.indexOf(n)<0}).sort(function(a,b){return sc[b]-sc[a]||a-b})}
   function melange(L,r){L=L.slice();for(var k=L.length-1;k>0;k--){var j=Math.floor(r()*(k+1)),t=L[k];L[k]=L[j];L[j]=t}return L}
   // Tirage du journal pour un membre et une course
-  function journal(inter,cle,partants,np){
-    var r=rng('CHEVALIER|'+tel()+'|'+cle),C=classement(inter,np);
+  function journal(inter,cle,partants,np,tt){
+    var r=rng('CHEVALIER|'+(tt||tel())+'|'+cle),C=classement(inter,np);
     partants.forEach(function(n){if(C.indexOf(n)<0&&np.indexOf(n)<0)C.push(n)});
     var tete=melange(C.slice(0,5),r),mil=melange(C.slice(5,10),r),bas=melange(C.slice(10),r);
     var O=tete.concat(mil,bas),pris={};function prendre(L){for(var i=0;i<L.length;i++)if(!pris[L[i]]){pris[L[i]]=1;return L[i]}return null}
@@ -23,6 +23,7 @@ JS = r'''<script>(function(){
       atout=prendre(mil.concat(bas,tete)),inatt=[prendre(bas.concat(mil)),prendre(bas.concat(mil))];
     var sel=melange(C.slice(0,9),r).slice(0,8),chf=[1+Math.floor(r()*9),1+Math.floor(r()*9)],blason=String(100+Math.floor(r()*900));
     return {piliers:piliers,lance:lance,assoc:assoc,joker:joker,outsider:outsider,suivre:suivre,atout:atout,inatt:inatt,sel:sel,chf:chf,blason:blason}}
+  window.__chevJ=journal;
   var MOTS=['En forme','Régulier','Bien placé','À reprendre','Surprise','Attention','Pour une place','Revient bien','Logique','Sérieux client','Peut créer la surprise','Belle limite'];
 __RENDU__
   rendre();setTimeout(rendre,4000);

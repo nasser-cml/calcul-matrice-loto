@@ -65,6 +65,8 @@ import navigation
 s = navigation.appliquer(s)
 import chevalier
 s = chevalier.appliquer(s)
+import rapport
+s = rapport.appliquer(s)
 # Programme officiel LONANI récupéré par le robot : ajouté au menu « Programme officiel PMU »
 _i = s.find('  var PROGS=['); _j = s.find('];', _i) + 2
 assert _i > 0

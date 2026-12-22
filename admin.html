@@ -16,6 +16,8 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
 .act{display:flex;flex-direction:column;gap:6px;min-width:118px}.act button{padding:8px;font-size:13px}
 .src{display:flex;flex-direction:column;gap:6px}.src b{margin-top:10px}.src a{display:block;padding:11px 12px;border-radius:10px;background:#1d3a5c;color:#9fd0ff;text-decoration:none;font-weight:600}
 .bt2{display:block;margin-top:8px;padding:13px;border-radius:10px;background:#2f80ed;color:#fff;text-align:center;font-weight:700;text-decoration:none}
+.nv{display:inline-block;font:900 12px system-ui;border-radius:8px;padding:2px 7px;margin-right:4px;color:#111}.nv1{background:#7ec8ff}.nv2{background:#3ddc84}.nv3{background:#ffd84a}
+.gjh{margin:14px 0 4px;font:900 16px system-ui;color:#ffd27a}
 #msg{min-height:20px;color:#ffd27a;margin:6px 0;position:sticky;top:0;z-index:5;background:#0d1b2a;padding:6px 4px;border-radius:8px}#msg:empty{padding:0}.hide{display:none!important}
 </style></head><body><div class="w">
 <h1>Espace admin · Calcul Matrice Loto</h1>
@@ -69,6 +71,16 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
   <div id="vi" class="t" style="margin:2px 0 8px"></div>
   <button class="g" id="bv30">Ouvrir 30 jours VIP</button>
   <a id="vwa" class="hide" target="_blank" rel="noopener" style="display:block;margin-top:10px;padding:13px;border-radius:10px;background:#1f9d55;color:#fff;text-align:center;font-weight:700;text-decoration:none">📲 Prévenir le membre sur WhatsApp</a>
+ </div>
+
+ <div class="c" id="gagnants">
+  <b>🏆 Gagnants du jour</b>
+  <p class="t">Loto Niger, Côte d’Ivoire et PMU · Nap1 (1 boule : Shema, Croix, Top Boule, La Lance) · Nap2 (2 boules sur 5) · Nap3 (3 boules sur 5).</p>
+  <input id="gj-d" type="date">
+  <button class="g" id="gj-b">Calculer les gagnants</button>
+  <div id="gj-s" class="t" style="margin-top:8px"></div>
+  <div id="gj-r"></div>
+  <iframe id="gj-f" title="calcul" style="display:none"></iframe>
  </div>
 
  <div class="c" id="stats">
@@ -198,7 +210,7 @@ $('bl').onclick=function(){msg('Connexion…');auth.signInWithEmailAndPassword($
 $('bo').onclick=function(){try{localStorage.removeItem('cml_admin')}catch(e){}auth.signOut()};
 $('bcpt').onclick=function(){var x=$('cpt').value.replace(/\D/g,'').slice(-8);if(x.length!==8){msg('Le numéro doit avoir 8 chiffres.');return}location.href='/?compte='+x};
 auth.onAuthStateChanged(function(u){$('login').classList.toggle('hide',!!u);$('app').classList.toggle('hide',!u);
- if(u){try{localStorage.setItem('cml_admin','1')}catch(e){}$('who').textContent='Connecté : '+u.email;$('nd').value=$('cd').value=$('rd').value=$('pd').value=$('gd').value=jour(0);majSrc();charger();chargerRes();chargerPmu();chargerProg();chargerStats();if(location.hash)setTimeout(function(){var e=document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView({behavior:'smooth'})},800)}});
+ if(u){try{localStorage.setItem('cml_admin','1')}catch(e){}$('who').textContent='Connecté : '+u.email;$('nd').value=$('cd').value=$('rd').value=$('pd').value=$('gd').value=$('gj-d').value=jour(0);majSrc();charger();chargerRes();chargerPmu();chargerProg();chargerStats();if(location.hash)setTimeout(function(){var e=document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView({behavior:'smooth'})},800)}});
 
 function charger(){msg('Chargement…');
  Promise.all([ACC.get(),MB.get()]).then(function(r){
@@ -334,6 +346,28 @@ $('bv30').onclick=function(){var x=$('vt').value.replace(/\D/g,'').slice(-8);if(
  var m=trouver(x)||{},fin=fr(jour(30));$('vi').textContent='Enregistrement…';ouvrir30(x,{inscrit:true,tel:x,nom:m.nom||''}).then(function(ok){if(ok===false){$('vi').textContent=$('msg').textContent;return}vInfo();
   var pr=(m.nom||'').split(' ')[0]||'';$('vwa').href='https://wa.me/227'+x+'?text='+encodeURIComponent('👋 Bonjour '+pr+',\n\n⭐ *Ton accès VIP Calcul Matrice Loto et PMU est activé*\n📅 Valable jusqu’au *'+fin+'*.\n\n🔑 Ton code d’accès : *'+codeInscr(x)+'*\nhttps://calcul-matrice-loto.pages.dev\n\n🙏 Merci pour ta confiance.\n🍀 Bonne chance, à bientôt.\n*Équipe Calcul Matrice Loto*');
   $('vwa').classList.remove('hide')})};
+
+var GJ={ok:false,last:0};
+function gjPret(){var f=$('gj-f'),w=f.contentWindow;return w&&w.__cmlRapport&&Date.now()-GJ.last>3500}
+$('gj-f').addEventListener('load',function(){GJ.last=Date.now()});
+function gjFel(x,sec,iso,info){var pr=(x.n||'').trim().split(/\s+/)[0]||'',d=fr(iso),lig;
+  if(sec==='niger')lig='au *Loto Niger* du '+d+(info&&info.t?' (N° '+info.t+')':'');else if(sec==='ci')lig='au *Loto Côte d’Ivoire* ('+x.src+') du '+d;else lig='au *PMU Quinté+* du '+d;
+  return '🎉 *Félicitations '+pr+' !*\n\n✅ *Nap'+x.niv+' validé* '+lig+'\n🎱 '+(x.niv===1?'Ta boule : ':'Tes boules : ')+x.b.join(' - ')+'\n📌 '+(sec==='ci'?'Ta paire Côte d’Ivoire':x.src)+'\n\n🍀 Bonne chance pour la suite, à bientôt.\n*Équipe Calcul Matrice Loto*'}
+$('gj-b').onclick=function(){var iso=$('gj-d').value||jour(0);if(!TOUS.length){$('gj-s').textContent='Liste des membres pas encore chargée.';return}
+  $('gj-s').textContent='Calcul en cours… (quelques secondes)';$('gj-r').innerHTML='';var f=$('gj-f');
+  if(!GJ.ok){GJ.ok=true;GJ.last=Date.now();f.src='/?compte=96508580'}
+  var t0=Date.now(),go=function(){if(!gjPret()){if(Date.now()-t0>40000){$('gj-s').textContent='L’application ne répond pas. Réessaie.';return}return setTimeout(go,700)}
+    var promo=iso<'2026-12-28',M=TOUS.filter(function(m){return m.tel&&!m.bloque}).map(function(m){return {t:m.tel,n:m.nom||'',v:promo||(m.vip&&m.vip>=iso)}}),R;
+    try{R=f.contentWindow.__cmlRapport(M,iso)}catch(e){$('gj-s').textContent='Erreur de calcul : '+e.message;return}
+    var h='',tot=0,SEC=[['niger','🇳🇪 Loto Niger'],['ci','🇨🇮 Loto Côte d’Ivoire'],['pmu','🏇 PMU Quinté+']];
+    SEC.forEach(function(s){var L=(R[s[0]]||[]).slice().sort(function(a,b){return b.niv-a.niv||(a.n||'').localeCompare(b.n||'')}),inf=R.info[s[0]];
+      var tete=s[0]==='niger'?(inf?' · '+inf.n.join('-')+(inf.t?' · N° '+inf.t:''):' · résultat pas encore disponible'):s[0]==='ci'?(inf?' · '+inf+' tirages':' · aucun tirage pour ce jour'):(inf?' · arrivée '+inf.arr.join('-'):' · arrivée pas encore disponible');
+      h+='<div class="gjh">'+s[1]+' ('+L.length+')<span class="t" style="font-weight:600">'+tete+'</span></div>';tot+=L.length;
+      if(!L.length){h+='<div class="t">Aucun gagnant.</div>';return}
+      h+='<div class="c" style="padding:6px 12px">'+L.map(function(x){return '<div class="m"><div><span class="nv nv'+x.niv+'">Nap'+x.niv+'</span><span class="n">'+esc(x.n||'Sans nom')+'</span><div class="t">'+x.t.replace(/(\d\d)(?=\d)/g,'$1 ')+' · '+x.b.join(' - ')+' · '+esc(x.src)+'</div></div>'+
+        '<a class="bt2" style="margin:0;padding:10px;min-width:96px;background:#1f9d55" target="_blank" rel="noopener" href="https://wa.me/227'+x.t+'?text='+encodeURIComponent(gjFel(x,s[0],iso,inf))+'">🎉 Féliciter</a></div>'}).join('')+'</div>'});
+    $('gj-r').innerHTML=h;$('gj-s').textContent=tot+' gagnant'+(tot>1?'s':'')+' le '+fr(iso)+' sur '+M.length+' membres.'};
+  setTimeout(go,GJ.last&&Date.now()-GJ.last<1000?2500:200)};
 
 function trouver(t){for(var i=0;i<TOUS.length;i++)if(TOUS[i].tel===t)return TOUS[i]}
 function maj(t,chg,acc){msg('Enregistrement…');var b=db.batch();b.set(MB.doc(t),chg,{merge:true});acc.maj=FV.serverTimestamp();b.set(ACC,acc,{merge:true});
