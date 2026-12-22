@@ -25,7 +25,7 @@ def appliquer(s):
         "      function li(t,L){return '<div style=\"display:flex;align-items:center;justify-content:space-between;gap:6px;margin:6px 0\"><b style=\"color:#f4c542;font:800 15px system-ui;min-width:64px;text-align:left\">'+t+'</b><span>'+bl(L)+'</span></div>'}\n"
         "      return '<div class=\"t5-c\" style=\"margin-top:12px;border-color:#2bc15f\"><div class=\"t5-h\">🏇 Pronostic PMU du jour</div><div class=\"t5-n\" style=\"font-size:15px\">'+(P.course||'Quinté+')+'</div><div class=\"t5-d\">'+(P.date||'')+'</div>'+\n"
         "        li('Tiercé',Q.slice(0,3))+li('Quarté+',Q.slice(0,4))+li('Quinté+',Q)+'<div class=\"t5-s\">🧮 Sélection Calcul Matrice Loto · à jouer au PMU Niger</div></div>'}\n"
-        "    function montrer(rester){")
+        "    window.__pmuSplash=pmuSplash;function montrer(rester){")
     rep("'<div class=\"sk\">Touchez pour continuer</div>';\n      // ---- Nap2 validé",
         "pmuSplash()+'<div class=\"sk\">Touchez pour continuer</div>';x.style.overflowY='auto';x.style.justifyContent='flex-start';x.style.paddingTop='18px';x.style.paddingBottom='60px';\n      // ---- Nap2 validé")
     # ---- Menu en 4 parties ----

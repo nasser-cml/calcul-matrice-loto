@@ -18,15 +18,32 @@ RAPPORT = r"""
         var NA=window.__CINAPS||[],CIC=[];for(var q=0;q<NA.length-1;q++)CIC.push([NA[q],NA[q+1]]);if(!CIC.length)CIC=[[85,22],[22,33],[33,84],[84,26],[26,87],[87,38],[38,29]];var DM=window.__CIMAJ;
         M.forEach(function(m){var pc=vI&&window.__ciPaireWE?window.__ciPaireWE(m.t,vI):CIC[hashStr('CI-DISP|'+(DM?DM.d+DM.x[2]:'')+'|'+m.t)()%CIC.length];if(!pc)return;
           RC.t.forEach(function(t){if(t[1].indexOf(pc[0])>=0&&t[1].indexOf(pc[1])>=0)out.ci.push({t:m.t,n:m.n,niv:2,b:[pc[0],pc[1]],src:t[0]+' '+t[2],tir:t[1],p:[pc[0],pc[1]],lieu:'dans la *paire Côte d’Ivoire du jour* (menu LOTO, Loto Côte d’Ivoire)'})})})}
-      // ---- PMU Quinté+ ----
-      var P=window.__PMUG||{},L=lab(iso),res=(P.resultats||[]).filter(function(r){return r.date===L})[0],H=P.hier,dm=iso.slice(8,10)+'/'+iso.slice(5,7);
-      if(res&&H&&H.inter&&H.inter.length&&String(H.date||'').indexOf(dm)===0){var arr=res.arr.map(function(x){return +x[0]}),np=(String(res.np||'').match(/\d+/g)||[]).map(Number);
-        out.info.pmu={arr:arr,c:res.course};var sc={};H.inter.forEach(function(x){x.l.forEach(function(n,k){sc[n]=(sc[n]||0)+(8-k)})});
-        var O0=Object.keys(sc).map(Number).sort(function(a,b){return sc[b]-sc[a]||a-b}).slice(0,11),part=Object.keys(H.noms||{}).map(Number).sort(function(a,b){return a-b});
-        M.forEach(function(m){var r=prng('PMUSPL|'+m.t+'|'+L),O=O0.slice();part.forEach(function(n){if(O.indexOf(n)<0)O.push(n)});O=O.filter(function(n){return np.indexOf(n)<0});
+      // ---- PMU : Tiercé, Quarté+, Quinté+ (ordre, désordre, bonus) du Pronostic PMU du jour + La Lance du Chevalier ----
+      var RAW=((window.__PMU||{}).resultats||[]).filter(function(r){return r.iso===iso&&r.arr&&r.arr.length>=5})[0],P=window.__PMUG||{},L=lab(iso);
+      var res=RAW?{arr:RAW.arr.map(function(x){return +x.n}),course:RAW.course,np:RAW.np,inter:RAW.inter,chev:RAW.chev,npPro:RAW.npPro,noms:RAW.noms}:null;
+      if(!res){var r0=(P.resultats||[]).filter(function(r){return r.date===L})[0];if(r0)res={arr:r0.arr.map(function(x){return +x[0]}),course:r0.course,np:r0.np}}
+      if(res&&!(res.inter&&res.inter.length)){var H=P.hier,dm=iso.slice(8,10)+'/'+iso.slice(5,7);
+        if(H&&H.inter&&H.inter.length&&String(H.date||'').indexOf(dm)>=0){res.inter=H.inter;res.chev=Object.keys(H.noms||{}).map(Number).sort(function(a,b){return a-b})}}
+      if(res){var arr=res.arr.slice(0,5);out.info.pmu={arr:arr,c:res.course,ok:!!(res.inter&&res.inter.length)}}
+      if(res&&res.inter&&res.inter.length){
+        var sc={};res.inter.forEach(function(x){x.l.forEach(function(n,k){n=+n;sc[n]=(sc[n]||0)+(8-k)})});
+        var O0=Object.keys(sc).map(Number).sort(function(a,b){return sc[b]-sc[a]||a-b}).slice(0,11),part=(res.chev&&res.chev.length?res.chev:(res.noms||[]).map(function(x){return +x.n})).map(Number);
+        var npP=(String(res.npPro||res.np||'').match(/\d+/g)||[]).map(Number);
+        function dans(L,M){return L.every(function(n){return M.indexOf(n)>=0})}
+        function egal(A,B){return A.length===B.length&&A.every(function(n,i){return B[i]===n})}
+        function paris(Q){var G=[],T=Q.slice(0,3),Q4=Q.slice(0,4);
+          if(egal(Q,arr))G.push(['Quinté+ ordre',10]);else if(dans(arr,Q))G.push(['Quinté+ désordre',9]);else if(dans(arr.slice(0,4),Q))G.push(['Quinté+ bonus 4',7]);else if(dans(arr.slice(0,3),Q))G.push(['Quinté+ bonus 3',5]);
+          if(egal(Q4,arr.slice(0,4)))G.push(['Quarté+ ordre',8]);else if(dans(arr.slice(0,4),Q4))G.push(['Quarté+ désordre',6]);else if(dans(arr.slice(0,3),Q4))G.push(['Quarté+ bonus 3',4]);
+          if(egal(T,arr.slice(0,3)))G.push(['Tiercé ordre',6]);else if(dans(arr.slice(0,3),T))G.push(['Tiercé désordre',4]);
+          return G}
+        M.forEach(function(m){var r=prng('PMUSPL|'+m.t+'|'+L),O=O0.slice();part.forEach(function(n){if(O.indexOf(n)<0)O.push(n)});O=O.filter(function(n){return npP.indexOf(n)<0});
           var Q=O.slice(0,9);for(var k=Q.length-1;k>0;k--){var j=Math.floor(r()*(k+1)),z=Q[k];Q[k]=Q[j];Q[j]=z}Q=Q.slice(0,5);
-          var ok=Q.filter(function(n){return arr.indexOf(n)>=0});if(ok.length>=2)out.pmu.push({t:m.t,n:m.n,niv:ok.length>=3?3:2,b:ok,src:'Pronostic PMU du jour',p:Q,lieu:'dans le *Pronostic PMU du jour* (2e page d’accueil, Quinté+)'});
-          if(window.__chevJ){var J=window.__chevJ(H.inter,H.date,part,[],m.t);if(J&&arr.slice(0,3).indexOf(J.lance)>=0)out.pmu.push({t:m.t,n:m.n,niv:1,b:[J.lance],src:'La Lance du Chevalier',p:[J.lance],lieu:'dans *La Lance du Chevalier* (menu PMU, arrivé '+(arr.indexOf(J.lance)+1)+'e)'})}})}
+          var G=paris(Q),ok=Q.filter(function(n){return arr.indexOf(n)>=0}),lieu='dans le *Pronostic PMU du jour* (2e page d’accueil)',
+            pro='Tiercé '+Q.slice(0,3).join('-')+' · Quarté+ '+Q.slice(0,4).join('-')+' · Quinté+ '+Q.join('-');
+          if(G.length){var bon=G.map(function(g){return g[0]});
+            out.pmu.push({t:m.t,n:m.n,niv:3,poids:Math.max.apply(null,G.map(function(g){return g[1]})),pari:bon,b:ok.sort(function(x,y){return arr.indexOf(x)-arr.indexOf(y)}),src:bon.join(' + '),p:Q,pro:pro,lieu:lieu})}
+          else if(ok.length>=2)out.pmu.push({t:m.t,n:m.n,niv:ok.length>=3?3:2,poids:ok.length>=3?2:1,b:ok.sort(function(x,y){return arr.indexOf(x)-arr.indexOf(y)}),src:ok.length+' chevaux à l’arrivée',p:Q,pro:pro,lieu:lieu});
+          if(window.__chevJ){var J=window.__chevJ(res.inter,L,part,npP,m.t);if(J&&arr.slice(0,3).indexOf(J.lance)>=0)out.pmu.push({t:m.t,n:m.n,niv:1,poids:0,b:[J.lance],src:'La Lance du Chevalier',p:[J.lance],lieu:'dans *La Lance du Chevalier* (menu PMU, arrivé '+(arr.indexOf(J.lance)+1)+'e)'})}})}
       return out};
 """
 

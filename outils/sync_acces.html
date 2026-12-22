@@ -12,7 +12,8 @@ Promise.all([lire('acces'),lire('resultats'),lire('pmu'),lire('programme'),ciGit
  f=r[1]||{};if(r[1]||cg.length)ch=garder('cml_res',{niger:(v(f.niger)||[]).filter(function(e){return e&&e.d&&e.n&&e.n.length===5}),ci:(v(f.ci)||[]).map(String).concat(cg)})||ch;
  var fp=r[2]?{prochaine:v(r[2].prochaine),resultats:v(r[2].resultats)||[]}:{prochaine:null,resultats:[]},gp=r[5]&&typeof r[5]==='object'?r[5]:{};
  if(r[2]||gp.prochaine||(gp.resultats||[]).length){var pq=fp.prochaine&&fp.prochaine.iso&&(!gp.prochaine||fp.prochaine.iso>=gp.prochaine.iso)?fp.prochaine:(gp.prochaine||fp.prochaine),vu={},rs=[];
-  (fp.resultats||[]).concat(gp.resultats||[]).forEach(function(x){if(x&&x.iso&&!vu[x.iso]){vu[x.iso]=1;rs.push(x)}});
+  var gi={};(gp.resultats||[]).forEach(function(x){if(x&&x.iso)gi[x.iso]=x});
+  (fp.resultats||[]).concat(gp.resultats||[]).forEach(function(x){if(x&&x.iso&&!vu[x.iso]){vu[x.iso]=1;var y=gi[x.iso];if(y&&y!==x&&y.chev&&!x.chev){x=JSON.parse(JSON.stringify(x));x.inter=y.inter;x.chev=y.chev;x.npPro=y.npPro}rs.push(x)}});
   ch=garder('cml_pmu',{prochaine:pq,resultats:rs})||ch}
  var pv=null;try{pv=JSON.parse(localStorage.getItem('cml_prog')||'null')}catch(e){}
  var gm=g?{iso:v(g.iso),titre:v(g.titre),jackpot:v(g.jackpot),n:v(g.n)||0,v:String(v(g.v)||'')}:null;

@@ -121,6 +121,18 @@ def arrivee(d):
             'info': f"R{r}-C{k} · {len(ch)} partants", 'arr': [{'n': int(n), 'nom': noms.get(int(n), '')} for n in arr],
             'np': ', '.join(np_) or 'Aucun', 'rap': rap[:8], 'noms': [{'n': x['n'], 'nom': x['nom']} for x in ch]}
 
+JOURS = os.path.join(os.path.dirname(FICHIER), 'pmu_jours')
+
+def lire_jour(iso):
+    try: return json.load(open(os.path.join(JOURS, iso + '.json'), encoding='utf-8'))
+    except Exception: return None
+
+def ecrire_jour(pro):
+    # pronostic du jour tel que l'application l'affiche (presse + partants + non-partants), gardé pour le rapport des gagnants
+    os.makedirs(JOURS, exist_ok=True)
+    json.dump({'iso': pro['iso'], 'inter': pro['inter'], 'chev': [int(c['n']) for c in pro['chevaux']], 'npPro': pro.get('nonPartant') or 'Aucun'},
+              open(os.path.join(JOURS, pro['iso'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+
 def main():
     now = datetime.datetime.utcnow() + datetime.timedelta(hours=1)
     auj = now.date()
@@ -135,6 +147,9 @@ def main():
             if a:
                 anc = data.get('prochaine') or {}
                 if anc.get('iso') == a['iso'] and anc.get('inter'): a['inter'] = anc['inter']
+                sn = lire_jour(a['iso'])
+                if sn:
+                    a['inter'] = sn['inter']; a['chev'] = sn['chev']; a['npPro'] = sn['npPro']
                 res[a['iso']] = a; print('Arrivée', a['iso'], [x['n'] for x in a['arr']])
         except Exception as e:
             print('Arrivée illisible', d, e)
@@ -146,8 +161,14 @@ def main():
         except Exception as e:
             print('Programme illisible', d, e)
         if pro: break
+    if pro and pro.get('inter') and pro.get('chevaux'):
+        ecrire_jour(pro)
     if pro:
         data['prochaine'] = pro; print('Prochaine', pro['iso'], pro['course'], len(pro['chevaux']), 'partants,', len(pro['inter']), 'pronostics')
+    for r in res.values():  # compléter avec le pronostic du jour gardé
+        sn = lire_jour(r['iso'])
+        if sn and not r.get('chev'):
+            r['inter'] = sn['inter']; r['chev'] = sn['chev']; r['npPro'] = sn['npPro']
     data['resultats'] = sorted(res.values(), key=lambda r: r['iso'], reverse=True)[:10]
     if json.dumps(data, sort_keys=True) != av:
         os.makedirs(os.path.dirname(FICHIER), exist_ok=True)
