@@ -1398,29 +1398,51 @@ html body nav.menu.cartes.ios:not([data-v=home])>*>.tx{font-size:13px!important;
 </section>
 <section class="panel card" id="p-chev" hidden aria-label="Le Chevalier"><div id="chev"></div></section>
 <style>
-#chev{--o:#e0b43a;--b:#0f2a55;font-family:system-ui,-apple-system,Roboto,sans-serif;color:#10213f}
-#chev .jr{background:#fdf8ec;border:3px solid var(--b);border-radius:14px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-#chev .hd{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:3px solid var(--b);padding-bottom:8px}
-#chev .tt{font:900 34px/1 Georgia,serif;color:var(--b);letter-spacing:1px}#chev .tt small{display:block;font:700 12px system-ui;color:#7a5a10;letter-spacing:0;margin-top:3px}
-#chev .pb{text-align:center}#chev .pb b{display:block;font:800 11px system-ui;color:#7a5a10}
-#chev .pb span{display:inline-flex!important;width:40px!important;height:40px!important;margin:2px!important;align-items:center!important;justify-content:center!important;border:2.5px solid var(--b)!important;border-radius:8px!important;font:900 22px system-ui!important;background:#fff!important;color:var(--b)!important;opacity:1!important;-webkit-text-fill-color:var(--b)!important}#chev .pb>div{white-space:nowrap}
-#chev .dt{grid-column:1/-1;background:var(--b);color:#fff;border-radius:8px;padding:5px 10px;font:800 13px system-ui;text-align:center}
-#chev .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-#chev .bx{border:2px solid var(--b);border-radius:10px;padding:8px;background:#fff}
-#chev .h{font:900 15px Georgia,serif;color:var(--b);margin:0 0 6px;text-transform:uppercase;letter-spacing:.5px}
-#chev .n{display:inline-flex;min-width:42px;height:42px;padding:0 4px;margin:2px;align-items:center;justify-content:center;border:2.5px solid var(--b);border-radius:9px;font:900 22px system-ui;background:#fff;color:var(--b);box-shadow:2px 2px 0 var(--o)}
-#chev .n.o{background:var(--o);color:#1a1200;border-color:#1a1200}
-#chev .lc{display:flex;align-items:center;justify-content:center;gap:10px}#chev .lc .ar{font:900 26px system-ui;color:var(--o)}
-#chev .pc{font:800 12px system-ui;color:#7a5a10;text-align:center;margin-top:2px}
-#chev ol{margin:0;padding-left:0;list-style:none}#chev li{display:flex;gap:6px;align-items:baseline;border-bottom:1px dashed #c9b98a;padding:4px 0;font:700 13px system-ui}
-#chev li b{min-width:22px;color:var(--b);font:900 15px system-ui}#chev li i{font-style:normal;color:#7a5a10;font-size:11px;margin-left:auto;text-align:right}
-#chev .bn{background:var(--b);color:#fff;border-radius:10px;padding:8px;margin-top:8px;text-align:center}#chev .bn .h{color:var(--o)}
-#chev .bn .nm{font:900 22px Georgia,serif}
-#chev .hr{margin-top:8px;border:2px dashed var(--b);border-radius:10px;padding:8px;font:700 13px system-ui}#chev .ok{color:#1c7a34}#chev .ko{color:#8a5a00}
-#chev .ft{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}#chev .ft span{flex:1;text-align:center;background:var(--b);color:var(--o);font:900 11px Georgia,serif;border-radius:6px;padding:4px;letter-spacing:1px}
+#chev{font-family:system-ui,-apple-system,Roboto,sans-serif}
+#chev .cvw{width:100%;overflow:hidden;border-radius:16px}
+#chev .cv{width:600px;transform-origin:0 0;position:relative;box-sizing:border-box;padding:12px;color:#0b1f4d;
+ background:radial-gradient(ellipse at 70% 0%,#6fb7ff 0,#2a6fd6 30%,transparent 55%),linear-gradient(180deg,#1c58c2 0%,#0d3a8f 45%,#0a2a6e 100%)}
+#chev .cv:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px);pointer-events:none}
+#chev .gd{border:3px solid #f1c24a;box-shadow:0 0 0 2px #7a5200 inset,0 4px 10px rgba(0,0,0,.35)}
+#chev .top{display:grid;grid-template-columns:1fr 150px;gap:10px;position:relative}
+#chev .tit{position:relative;background:linear-gradient(180deg,#123a8a,#0a2460);border-radius:22px;padding:14px 10px 10px 70px;text-align:center}
+#chev .fl{position:absolute;left:10px;top:12px;width:54px;height:36px;border-radius:4px;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+#chev .cr{position:absolute;left:52%;top:-16px;font-size:30px}
+#chev .t1{font:900 44px/1 "Arial Black",Impact,system-ui;letter-spacing:1px;background:linear-gradient(180deg,#fff7c2 0%,#ffd84a 45%,#d99a0b 55%,#ffe37a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px #5a3a00;filter:drop-shadow(0 3px 0 #3a2500)}
+#chev .t2{margin-top:6px;font:800 italic 14px system-ui;color:#fff;background:#0a1d4d;border-radius:12px;padding:3px 10px;display:inline-block}
+#chev .rb{grid-column:1/-1;margin:2px 18px 0;background:linear-gradient(180deg,#e32b2b,#a80f0f);border:3px solid #f1c24a;border-radius:8px;color:#fff;text-align:center;font:900 italic 17px/1.25 system-ui;padding:5px 16px;clip-path:polygon(3% 0,97% 0,100% 50%,97% 100%,3% 100%,0 50%)}
+#chev .rb b{color:#ffe14d}
+#chev .cvpb{background:linear-gradient(180deg,#123a8a,#0a2460);border-radius:22px;padding:8px;text-align:center}
+#chev .cvpb p{margin:0 0 4px;font:900 italic 17px system-ui;color:#ffd84a}
+#chev .bl{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#eef3ff 45%,#c9d6f2 100%);border:3px solid #0b2a6a;box-shadow:0 3px 6px rgba(0,0,0,.45),inset 0 -3px 5px rgba(0,0,0,.12);color:#0b1f4d;font:900 30px/1 system-ui;vertical-align:middle}
+#chev .b60{width:60px;height:60px}#chev .b52{width:52px;height:52px;font-size:26px}#chev .b46{width:44px;height:44px;font-size:22px}#chev .b80{width:80px;height:80px;font-size:44px}
+#chev .mid{display:grid;grid-template-columns:132px 134px 1fr 104px;gap:8px;margin-top:10px;position:relative}
+#chev .bx{background:linear-gradient(180deg,#f5f8ff,#dfe8fb);border-radius:14px;overflow:hidden}
+#chev .hd{background:linear-gradient(180deg,#123a8a,#0a2460);color:#fff;font:900 15px system-ui;text-transform:uppercase;padding:6px 8px;display:flex;align-items:center;gap:6px}
+#chev .in{padding:8px;text-align:center}
+#chev .lnc{display:grid;grid-template-columns:56px 1fr;align-items:center;gap:2px;padding:8px 2px}
+#chev .lnc .rs{display:flex;flex-direction:column;gap:5px;align-items:center}
+#chev .tg{display:inline-block;margin-top:4px;background:linear-gradient(180deg,#e32b2b,#a80f0f);color:#fff;font:900 italic 12px system-ui;border-radius:10px;padding:2px 8px;border:2px solid #f1c24a}
+#chev .ar{color:#d61f1f;font:900 18px system-ui;line-height:1}
+#chev .sl{list-style:none;margin:0;padding:4px 6px}#chev .sl li{display:grid;grid-template-columns:22px 1fr auto;gap:4px;align-items:center;border-bottom:1px solid #c5d2ee;padding:3px 0;font:800 11px/1.15 system-ui;text-transform:uppercase;color:#0b1f4d}
+#chev .sl li b{font:900 16px system-ui}#chev .sl li i{font:800 italic 10.5px/1.1 system-ui;color:#d61f1f;text-transform:none;text-align:right;max-width:70px}
+#chev .sh{margin:6px auto;width:86px;height:96px;background:linear-gradient(180deg,#fff7c2,#f1c24a 60%,#b77d00);clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%);display:flex;align-items:center;justify-content:center;font:900 30px system-ui;color:#0b1f4d;padding-bottom:16px;box-sizing:border-box}
+#chev .bot{display:grid;grid-template-columns:200px 1fr;gap:8px;margin-top:10px;align-items:stretch}
+#chev .ina .r{display:grid;grid-template-columns:30px 1fr;gap:6px;align-items:center;padding:2px 4px;font:900 italic 15px system-ui;color:#0b1f4d;text-align:left}
+#chev .ina .r b{font:900 20px system-ui;font-style:normal;text-align:center}
+#chev .at{position:relative;background:linear-gradient(180deg,#123a8a,#0a2460);border-radius:16px;padding:8px 10px 10px 78px;display:flex;flex-direction:column;justify-content:center}
+#chev .at .kn{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:58px;line-height:1;color:#f1c24a;filter:drop-shadow(0 2px 0 #5a3a00)}
+#chev .at p{margin:0 0 6px;font:900 italic 18px system-ui;color:#ffd84a;text-align:center}
+#chev .at .v{background:linear-gradient(180deg,#fff7c2,#ffd84a 50%,#e0a514);border-radius:30px;padding:8px;text-align:center;font:900 italic 22px system-ui;color:#0b1f4d}
+#chev .hi{margin-top:10px;background:linear-gradient(180deg,#123a8a,#0a2460);border-radius:14px;padding:8px 12px;color:#fff;font:800 italic 15px/1.45 system-ui}
+#chev .hi .ok{color:#7dff9a}#chev .hi .ko{color:#ffd27a}
+#chev .ft{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#chev .ft div{background:linear-gradient(180deg,#123a8a,#0a2460);border-radius:14px;padding:8px 10px;font:900 italic 17px system-ui;color:#ffd84a;text-align:center}
+#chev .sg{position:absolute;right:16px;bottom:2px;font:900 italic 20px Georgia,serif;color:#fff;text-shadow:0 2px 3px #000}
 #chev .cp{display:block;width:100%;margin-top:10px;border:0;border-radius:12px;padding:14px;background:#1f9d55;color:#fff;font:800 16px system-ui;cursor:pointer}
 #chev .av{font:600 12px/1.4 system-ui;color:#cfe0f2;text-align:center;margin-top:8px}
 </style>
+
 <section id="p-shema" hidden aria-label="Shema du jour"></section>
 <section class="panel card" id="p-boule" hidden aria-labelledby="boule-t">
   <h2 id="boule-t">TOP BOULE DU JOUR</h2>
@@ -4996,34 +5018,44 @@ body.ci-mode #poster .medal.c .flag::after{display:none}
     var P=window.__PMUG;if(!P||!P.chevaux||P.chevaux.length<6){box.innerHTML='<p style="color:#fff;text-align:center">Le Chevalier du jour arrive dès que le programme du Quinté+ est publié.</p>';return}
     var np=(String(P.nonPartant||'').match(/\d+/g)||[]).map(Number),noms={};P.chevaux.forEach(function(c){noms[+c.n]=String(c.nom||'').toUpperCase()});
     var J=journal(P.inter,P.date,P.chevaux.map(function(c){return +c.n}),np),rm=rng('CHEVMOTS|'+tel()+'|'+P.date);
-    function N(n,o){return '<span class="n'+(o?' o':'')+'">'+n+'</span>'}
-    function nm(n){return noms[n]?n+' '+noms[n].charAt(0)+noms[n].slice(1).toLowerCase():String(n)}
-    var h='<div class="jr"><div class="hd"><div class="tt">LE CHEVALIER<small>Le journal du Quinté+ · Calcul Matrice Loto</small></div>'+
-      '<div class="pb"><b>Porte-bonheur</b><div>'+J.chf.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div></div>'+
-      '<div class="dt">'+P.date+(P.course?' · '+P.course:'')+'</div></div>'+
-      '<div class="g2"><div class="bx"><p class="h">⚔️ Les Piliers</p>'+J.piliers.map(function(n){return N(n,1)}).join('')+
-        '<p class="h" style="margin-top:10px">🎯 L’Outsider</p>'+N(J.outsider)+'</div>'+
-      '<div class="bx"><p class="h">🐎 La Lance</p><div class="lc"><div>'+N(J.lance,1)+'<div class="pc">100%</div></div><div class="ar">➜</div><div>'+J.assoc.map(function(n){return N(n)}).join('<br>')+'</div></div>'+
-        '<div style="margin-top:8px;text-align:center">'+N(J.joker)+'<div class="pc">Le Joker · 90%</div></div></div></div>'+
-      '<div class="g2"><div class="bx"><p class="h">📜 La Sélection</p><ol>'+J.sel.map(function(n){return '<li><b>'+n+'</b>'+(noms[n]||'')+'<i>'+MOTS[Math.floor(rm()*MOTS.length)]+'</i></li>'}).join('')+'</ol></div>'+
-      '<div><div class="bx" style="text-align:center"><p class="h">🛡️ Le Blason</p><span class="n" style="min-width:90px">'+J.blason+'</span></div>'+
-        '<div class="bx" style="margin-top:8px;text-align:center"><p class="h">👀 À suivre</p>'+'<div style="white-space:nowrap">'+J.suivre.map(function(n){return N(n)}).join('')+'</div>'+'</div>'+
-        '<div class="bx" style="margin-top:8px"><p class="h">⚡ Les Inattendus</p>'+J.inatt.map(function(n){return '<div style="font:800 14px Georgia,serif;margin:3px 0">'+nm(n)+'</div>'}).join('')+'</div></div></div>'+
-      '<div class="bn"><p class="h">♞ L’Atout du Chevalier</p><div class="nm">'+nm(J.atout)+'</div></div>';
+    function B(n,c){return '<span class="bl '+(c||'b52')+'">'+n+'</span>'}
+    function cap(x){x=String(x||'').toLowerCase();return x.charAt(0).toUpperCase()+x.slice(1)}
+    var crs=String(P.course||'').split(/\s+[–-]\s+/),hip=crs[0]||'',prix=crs.slice(1).join(' – ');
+    var fer=(String(P.fermeture||'').match(/(\d{1,2})\s*h\s*(\d{2})/)||[]),ferm=fer[1]?fer[1]+'h'+fer[2]:'';
+    var FL='<svg class="fl" viewBox="0 0 30 20"><rect width="30" height="7" fill="#f77f00"/><rect y="6.6" width="30" height="7" fill="#fff"/><rect y="13.3" width="30" height="7" fill="#0db02b"/><circle cx="15" cy="10" r="2.6" fill="#e05206"/></svg>';
+    var h='<div class="cvw"><div class="cv" id="cv">'+
+      '<div class="top"><div class="tit gd">'+FL+'<span class="cr">👑</span><div class="t1">LE CHEVALIER</div><div class="t2">Le journal du Quinté+ · Calcul Matrice Loto</div></div>'+
+        '<div class="cvpb gd"><p>Porte-bonheur</p>'+J.chf.map(function(x){return B(x,'b60')}).join(' ')+'</div>'+
+        '<div class="rb">'+P.date+(hip?' · <b>'+hip+'</b>':'')+(prix?'<br>'+cap(prix):'')+'</div></div>'+
+      '<div class="mid">'+
+        '<div><div class="bx gd"><div class="hd">🏆 Les Piliers</div><div class="in">'+J.piliers.map(function(n){return B(n,'b52')}).join(' ')+'</div></div>'+
+          '<div class="bx gd" style="margin-top:8px"><div class="hd">🎯 L’Outsider</div><div class="in">'+B(J.outsider,'b80')+'</div></div></div>'+
+        '<div class="bx gd"><div class="hd" style="justify-content:center">🐎 La Lance</div><div class="lnc"><div style="text-align:center">'+B(J.lance,'b52')+'<span class="tg">100%</span></div>'+
+          '<div class="rs">'+J.assoc.map(function(n){return '<div style="display:flex;align-items:center;gap:3px"><span class="ar">➜</span>'+B(n,'b46')+'</div>'}).join('')+'</div></div>'+
+          '<div class="in" style="padding-top:0">'+B(J.joker,'b52')+'<br><span class="tg">Le Joker · 90%</span></div></div>'+
+        '<div class="bx gd"><div class="hd">🐴 La Sélection</div><ul class="sl">'+J.sel.map(function(n){return '<li><b>'+n+'</b><span>'+(noms[n]||'')+'</span><i>➜ '+MOTS[Math.floor(rm()*MOTS.length)]+'</i></li>'}).join('')+'</ul></div>'+
+        '<div><div class="bx gd"><div class="hd" style="font-size:13px">🛡️ Le Blason</div><div class="sh">'+J.blason+'</div></div>'+
+          '<div class="bx gd" style="margin-top:8px"><div class="hd" style="font-size:13px;background:linear-gradient(180deg,#e32b2b,#a80f0f)">👀 À suivre</div><div class="in">'+J.suivre.map(function(n){return B(n,'b46')}).join(' ')+'</div></div></div>'+
+      '</div>'+
+      '<div class="bot"><div class="bx gd ina"><div class="hd">⚡ Les Inattendus</div><div style="padding:4px">'+J.inatt.map(function(n){return '<div class="r"><b>'+n+'</b>'+cap(noms[n]||'')+'</div>'}).join('')+'</div></div>'+
+        '<div class="at gd"><span class="kn">♞</span><p>L’Atout du Chevalier ⭐</p><div class="v">'+J.atout+' '+cap(noms[J.atout]||'')+'</div></div></div>';
     var H=P.hier;if(H&&H.inter&&H.inter.length&&H.arr&&H.arr.length){var ho=(String(H.date||'').match(/\d{2}\/\d{2}/)||[''])[0],
       JH=journal(H.inter,H.date,Object.keys(H.noms||{}).map(Number),[]),a=H.arr.map(Number);
-      function res(n){return a.indexOf(n)>=0?'<span class="ok">✅ '+n+' arrivé '+(a.indexOf(n)+1)+'ᵉ</span>':'<span class="ko">'+n+' non placé</span>'}
-      h+='<div class="hr"><b>Hier'+(ho?' ('+ho+')':'')+'</b> · arrivée '+a.join('-')+'<br>La Lance 100% : '+res(JH.lance)+' · Le Joker 90% : '+res(JH.joker)+'</div>'}
-    h+='<div class="ft"><span>LE CHEVALIER</span><span>LE CHEVALIER</span><span>LE CHEVALIER</span></div></div>'+
+      var res=function(n){var k=a.indexOf(n);return k>=0?'<span class="ok">✅ '+n+' arrivé '+(k+1)+(k===0?'ᵉʳ':'ᵉ')+'</span>':'<span class="ko">'+n+' non placé</span>'};
+      h+='<div class="hi gd">✅ Hier'+(ho?' ('+ho+')':'')+' : arrivée '+a.join('-')+'<br>La Lance 100% : '+res(JH.lance)+' · Le Joker 90% : '+res(JH.joker)+'</div>'}
+    h+='<div class="ft"><div class="gd">⏰ Fermeture des jeux'+(ferm?' : '+ferm:'')+'</div><div class="gd">⭐ PMU NIGER</div></div><div style="height:22px"></div><span class="sg">Le Chevalier</span></div></div>'+
       '<button type="button" class="cp" id="chev-cp">📋 Copier Le Chevalier pour WhatsApp</button>'+
       '<p class="av">Sélection tirée des pronostics de la presse · Les courses restent incertaines, jouez avec modération 🍀</p>';
     box.innerHTML=h;
+    var cv=document.getElementById('cv'),w=cv.parentNode;var ech=function(){if(!w.clientWidth)return;var k=Math.min(1.6,w.clientWidth/600);cv.style.transform='scale('+k+')';w.style.height=(cv.offsetHeight*k)+'px'};
+    ech();setTimeout(ech,60);window.addEventListener('resize',ech);var bt=document.querySelector('button[aria-controls=p-chev]');if(bt)bt.addEventListener('click',function(){setTimeout(ech,30);setTimeout(ech,300)});
     var txt='*LE CHEVALIER*\n*Calcul Matrice Loto - Nasser*\n🏇 '+P.date+(P.course?' · '+P.course:'')+'\n\n⚔️ *Les Piliers :* '+J.piliers.join(' - ')+
       '\n🐎 *La Lance 100% :* '+J.lance+' avec '+J.assoc.join(' - ')+'\n🃏 *Le Joker 90% :* '+J.joker+'\n🎯 *L’Outsider :* '+J.outsider+
-      '\n📜 *La Sélection :* '+J.sel.join(' - ')+'\n👀 *À suivre :* '+J.suivre.join(' - ')+'\n⚡ *Les Inattendus :* '+J.inatt.map(nm).join(', ')+
-      '\n♞ *L’Atout :* '+nm(J.atout)+'\n🛡️ *Le Blason :* '+J.blason+'\n🍀 *Chiffres porte-bonheur :* '+J.chf.join(' - ')+'\n\nBonne chance, à bientôt.\n*Équipe Calcul Matrice Loto*';
+      '\n📜 *La Sélection :* '+J.sel.join(' - ')+'\n👀 *À suivre :* '+J.suivre.join(' - ')+'\n⚡ *Les Inattendus :* '+J.inatt.map(function(n){return n+' '+cap(noms[n]||'')}).join(', ')+
+      '\n♞ *L’Atout :* '+J.atout+' '+cap(noms[J.atout]||'')+'\n🛡️ *Le Blason :* '+J.blason+'\n🍀 *Porte-bonheur :* '+J.chf.join(' - ')+(ferm?'\n⏰ *Fermeture des jeux :* '+ferm:'')+'\n\nBonne chance, à bientôt.\n*Équipe Calcul Matrice Loto*';
     document.getElementById('chev-cp').onclick=function(){var b=this,ok=function(){b.textContent='✅ Copié ! Colle-le dans WhatsApp';setTimeout(function(){b.textContent='📋 Copier Le Chevalier pour WhatsApp'},2500)};
       if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,function(){});else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}t.remove()}}}
+
   rendre();setTimeout(rendre,4000);
 })();</script><script src="firebase-config.js"></script><script>(function(){var T0=Date.now(),C=window.FIREBASE_CONFIG;if(!C||!window.fetch)return;
 function v(x){if(!x)return null;if('stringValue'in x)return x.stringValue;if('integerValue'in x)return Number(x.integerValue);if('doubleValue'in x)return x.doubleValue;
