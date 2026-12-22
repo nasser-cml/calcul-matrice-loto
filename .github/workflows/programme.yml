@@ -1,0 +1,28 @@
+name: Programme PMU LONANI
+on:
+  schedule:
+    - cron: '20 7,10,15,19 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: resultats
+  cancel-in-progress: false
+jobs:
+  programme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -qq poppler-utils >/dev/null
+      - run: python3 outils/programme_lonani.py
+      - name: Enregistrer
+        run: |
+          if [ -n "$(git status --porcelain donnees)" ]; then
+            git config user.name "CML résultats"
+            git config user.email "actions@users.noreply.github.com"
+            git add -A donnees
+            git commit -m "[CF-Pages-Skip] Programme PMU LONANI"
+            git pull --rebase -q origin main || true
+            git push -q origin HEAD:main
+          fi
