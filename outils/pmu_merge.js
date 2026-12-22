@@ -17,3 +17,4 @@ var q=p.prochaine;if(q&&q.iso&&q.iso>=auj&&q.chevaux&&q.chevaux.length){
  PMU.tocard=q.tocard&&q.tocard.n?{n:Number(q.tocard.n),nom:q.tocard.nom||'',dr:'',en:'',txt:q.tocard.txt||'',s:q.tocard.s||(q.source?'Calcul automatique':'Nasser'),u:''}:null}}
 if(g&&g.iso&&g.pages&&g.pages.length&&lab(g.iso)===PMU.date)PMU.niger={jour:PMU.date,titre:g.titre||'Programme officiel LONANI',jackpot:g.jackpot||'',pages:g.pages};
 }catch(e){}})(window.__PMU,window.__PROG);
+try{window.__PMUG=PMU}catch(e){}

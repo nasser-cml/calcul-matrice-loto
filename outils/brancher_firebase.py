@@ -60,6 +60,8 @@ s = s[:_a] + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lect
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import analyse_listes
 s = analyse_listes.appliquer(s)
+import navigation
+s = navigation.appliquer(s)
 # accès
 i = s.find('var OUV={'); assert i >= 0, 'OUV introuvable'
 j = s.find('}', i) + 1; assert s[j] == ';'
