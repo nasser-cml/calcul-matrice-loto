@@ -50,6 +50,12 @@ for a, b in [
      'Écris ton numéro WhatsApp et le code à 4 chiffres envoyé par Nasser sur WhatsApp.')]:
     assert s.count(a) == 1, 'texte introuvable : ' + a[:40]
     s = s.replace(a, b)
+
+# Lecture de la photo du ticket : gratuite dans le téléphone (ZXing + Tesseract), au lieu de Claude
+_a = s.find('function lireClaude(f){')
+_b = s.find('function lirePhoto(){', _a)
+assert _a > 0 and _b > _a, 'lecture du ticket introuvable'
+s = s[:_a] + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lecture_ticket.js'), encoding='utf8').read().strip() + '\n    ' + s[_b:]
 # accès
 i = s.find('var OUV={'); assert i >= 0, 'OUV introuvable'
 j = s.find('}', i) + 1; assert s[j] == ';'
