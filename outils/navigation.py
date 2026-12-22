@@ -53,6 +53,26 @@ def appliquer(s):
            "nav.menu.cartes.ios .gb4[data-g=divers]>.ic{background:linear-gradient(180deg,#5b6cff,#1d2a8a)!important}")
     i = s.find('</head>')
     s = s[:i] + '<style>' + css + '</style>' + s[i:]
+
+    # ---- Page d'accueil 1 sur Android : tout visible sans défiler (arrivée + Top 5) ----
+    css2 = ("html body #splash.bv{justify-content:flex-start!important;gap:8px!important;padding:14px 12px 18px!important;overflow-y:auto!important}"
+            "html body #splash.bv>.sl,html body #splash.bv>.st,html body #splash.bv>.bvd{display:none!important}"
+            "html body #splash.bv>.bvA{font-size:17px!important;margin:0!important}"
+            "html body #splash.bv>.bvh{font-size:21px!important;margin:0!important}"
+            "html body #splash.bv>.bvV{font-size:16px!important;margin:0!important}"
+            "html body #splash.bv>.bvV2{font-size:13px!important;margin:0!important}"
+            "html body #splash.bv>.bvf{height:46px!important;overflow:visible!important;margin:2px 0!important}"
+            "html body #splash.bv>.bvf>*{transform:scale(.44)!important;transform-origin:top center!important}"
+            "html body #splash.bv>.bvm{font-size:15px!important;margin:0 8px!important}"
+            "html body #splash.bv>.t5-c{padding:10px 8px!important;flex:0 0 auto!important}"
+            "html body #splash.bv .t5-h{font-size:17px!important}html body #splash.bv .t5-n{font-size:15px!important;margin-top:2px!important}"
+            "html body #splash.bv .t5-d{font-size:12px!important;margin:1px 0 6px!important}html body #splash.bv .t5-s{margin-top:6px!important}"
+            "html body #splash.bv .t5-b{width:48px!important;height:48px!important;font-size:20px!important}"
+            "html body #splash.bv .t5-b.ar{width:52px!important;height:52px!important}"
+            "html body #splash.bv>.sk{position:static!important;order:99;margin-top:2px!important;flex:0 0 auto!important}"
+            "@media (max-height:700px){html body #splash.bv>.bvf{display:none!important}html body #splash.bv>.bvm{display:none!important}}")
+    i = s.find('</head>')
+    s = s[:i] + '<style>' + css2 + '</style>' + s[i:]
     rep("if(window.MENU_ORDRE&&MENU_ORDRE.length){ORD=MENU_ORDRE.slice();appliquer(ORD)}",
         "window.MENU_ORDRE=['g-loto','g-pmu','p-elo','g-divers'];try{if(!localStorage.getItem('nav4_ok')){localStorage.removeItem('shema_menu_ordre');localStorage.setItem('nav4_ok','1')}}catch(e){}\n    if(window.MENU_ORDRE&&MENU_ORDRE.length){ORD=MENU_ORDRE.slice();appliquer(ORD)}")
     return s
