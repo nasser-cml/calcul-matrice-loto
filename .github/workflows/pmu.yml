@@ -2,6 +2,7 @@ name: PMU Quinté
 on:
   schedule:
     - cron: '15 6,9,12,15,18,20 * * *'
+    - cron: '40 13,14,16 * * *'
   workflow_dispatch:
 permissions:
   contents: write
