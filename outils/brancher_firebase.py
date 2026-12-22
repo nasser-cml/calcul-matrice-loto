@@ -94,6 +94,10 @@ s = s[:j] + ('<script>(function(a){if(!a||!a.ci||!a.ci.length)return;var s=windo
              's.split(";").forEach(function(e){var p=e.split("~");k[p[0]+"~"+p[1]]=1});'
              'a.ci.forEach(function(e){var p=e.split("~");if(p.length>=3&&!k[p[0]+"~"+p[1]]){s+=(s?";":"")+e;k[p[0]+"~"+p[1]]=1}});'
              'window.RCI_MAJ=s})(window.__RES)</script>') + s[j:]
+# Pronostic Côte d'Ivoire : les numéros Machine (x[3]) comptent comme sortis, comme les tirages MAC
+_o = "x[1].concat(CIMAC[r.d+'~'+x[0]+' '+x[2]]||CIMAC[r.d+'~'+x[0]]||[])"
+assert s.count(_o) == 2, 'calcul des Nap CI introuvable'
+s = s.replace(_o, "x[1].concat(x[3]||[],CIMAC[r.d+'~'+x[0]+' '+x[2]]||CIMAC[r.d+'~'+x[0]]||[])")
 # PMU publié depuis l'admin
 i = s.find('  var PMU={'); assert i >= 0, 'PMU introuvable'
 j = s.find('    vip:true\n  };', i); assert j >= 0, 'fin du bloc PMU introuvable'
