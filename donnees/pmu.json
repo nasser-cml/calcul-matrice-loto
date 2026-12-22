@@ -1,247 +1,384 @@
 {
  "prochaine": {
-  "iso": "2026-12-22",
-  "course": "VINCENNES – PRIX DE LA TREMBLADE",
+  "iso": "2026-12-23",
+  "course": "DEAUVILLE – PRIX DE LA SUISSE NORMANDE",
   "info": [
    "Réunion 1 · Course 1",
-   "17 partants",
-   "Attelé · 2850 m",
-   "Allocation 68 000 €",
+   "15 partants",
+   "Plat · 1300 m",
+   "Allocation 50 900 €",
    "Départ 13h55 (heure du Niger)"
   ],
-  "fermeture": "Fermeture des kiosques PMU Niger : mardi 22/12 vers 13h50",
-  "nonPartant": "Aucun",
+  "fermeture": "Fermeture des kiosques PMU Niger : o 23/12 vers 13h50",
+  "nonPartant": "8",
   "chevaux": [
    {
     "n": 1,
-    "nom": "IN LOVE DE JIEL",
-    "perf": "0a0a5a0a(25)8m0a7a1a7a",
-    "dr": "G. GELORMINI"
+    "nom": "SWEET CHOP",
+    "perf": "5p2p6p8p3p2p4p4p2p",
+    "dr": "T.BACHELOT"
    },
    {
     "n": 2,
-    "nom": "JERZINHO SPORT",
-    "perf": "6a3aDa0a7a3aDa4aDa2a",
-    "dr": "D. THOMAIN"
+    "nom": "WEEKEN",
+    "perf": "3p1p2p8p3p6p9p5p1p",
+    "dr": "M.PROTTI"
    },
    {
     "n": 3,
-    "nom": "IN LOVE REGLISSE",
-    "perf": "8m3a2a5a1a5a5m0m5a0a",
-    "dr": "B. ROCHARD"
+    "nom": "TISSIMO",
+    "perf": "6p5p1p0p6p7p(25)2p1p2p",
+    "dr": "S.PASQUIER"
    },
    {
     "n": 4,
-    "nom": "JALIMEDE",
-    "perf": "6aDa5a5a3aDa4aDa3a0a",
-    "dr": "M. VERVA"
+    "nom": "FELIX AUX ORMES",
+    "perf": "0p9p5p0p0p2p7p5p1p2p",
+    "dr": "H.JOURNIAC"
    },
    {
     "n": 5,
-    "nom": "IVOIRE DAIRPET",
-    "perf": "2a0aDa4a9a5a0aDa8a1a",
-    "dr": "P.Y. VERVA"
+    "nom": "TALENTUOSO",
+    "perf": "0p0p1p6p4p3p9p3p2p3p",
+    "dr": "P.REMOUE"
    },
    {
     "n": 6,
-    "nom": "ISERIA GRIFF",
-    "perf": "9a3a0a6a7a3a8a7a5a9a",
-    "dr": "R. HUE"
+    "nom": "SAINT SAENS",
+    "perf": "2p1p3p7p0p0p7p3p3p1p",
+    "dr": "M.VELON"
    },
    {
     "n": 7,
-    "nom": "IDOLE ELDE",
-    "perf": "4a2a4a9a2a1a1a3a4a1a",
-    "dr": "M. MOTTIER"
-   },
-   {
-    "n": 8,
-    "nom": "JIBI DU FRUITIER",
-    "perf": "3a2a8a7a8a6a6a4a3a2a",
-    "dr": "P.PH. PLOQUIN"
+    "nom": "FIRE REBEL",
+    "perf": "4p3p8p0p8p0p8p6p7p6p",
+    "dr": "F.LEFEBVRE"
    },
    {
     "n": 9,
-    "nom": "IMPERATRICE VITELA",
-    "perf": "0a0a4a7a4a1a6a3a6a2a",
-    "dr": "E. RAFFIN"
+    "nom": "OMICRONE",
+    "perf": "8p8p5p0p3p5p9p8p0p9p",
+    "dr": "A.HAMELIN"
    },
    {
     "n": 10,
-    "nom": "IF I TELL YOU",
-    "perf": "9a6a0a0a3a9a0a0m3a2a",
-    "dr": "M. ABRIVARD"
+    "nom": "ZAKOSHA",
+    "perf": "7p7p3p7p4p2p6p8p0p1p",
+    "dr": "R.MANGIONE"
    },
    {
     "n": 11,
-    "nom": "IDOLE DE MEAT",
-    "perf": "8a8a0a6a4aDa7a3a9a2a",
-    "dr": "F. GUINHUT"
+    "nom": "WADI",
+    "perf": "4p7p6p6p6p(25)1p3p",
+    "dr": "A.MADAMET"
    },
    {
     "n": 12,
-    "nom": "HERCULE DE LEAU",
-    "perf": "0a0a0a0a8a3a9a0a(25)0a",
-    "dr": "R. CONGARD"
+    "nom": "NOFIX",
+    "perf": "1p2p3p0p0p7p9p9p0p",
+    "dr": "L.ROUSSEL"
    },
    {
     "n": 13,
-    "nom": "IMAGE D'ATALANTE",
-    "perf": "0a5a6a4a6a2a3a2a2a8a",
-    "dr": "A. COLLETTE"
+    "nom": "ROYALWOOD",
+    "perf": "0p0p0p0p4p7p0p0p8p6p",
+    "dr": "A.MOLINS"
    },
    {
     "n": 14,
-    "nom": "HOLD UP RANAIS",
-    "perf": "2a3aDa0a5a5a9m6a9a0a",
-    "dr": "X. BOVAY"
+    "nom": "PAINTELLO",
+    "perf": "0p3p0p0p0p0p2p1p(25)9p",
+    "dr": "L.BOISSEAU"
    },
    {
     "n": 15,
-    "nom": "GENERAL DU NORD",
-    "perf": "0a0a4a7a0a7a6a2a0a0a",
-    "dr": "D. BONNE"
+    "nom": "CITY BABE",
+    "perf": "2p1p5p8p1p2p3p7p9p8p",
+    "dr": "T.TRULLIER"
    },
    {
     "n": 16,
-    "nom": "JOYEUX DU LANDRET",
-    "perf": "3a4a1a3a1a4a2a2a5a2a",
-    "dr": "B. ROBIN"
-   },
-   {
-    "n": 17,
-    "nom": "HYDROMEL",
-    "perf": "6a7a4a0a7a6a6a2a8a2a",
-    "dr": "F. OUVRIE"
+    "nom": "TIZIAN",
+    "perf": "7p3p1p8p3p6p0p3p5p2p",
+    "dr": "H.LEBOUC"
    }
   ],
-  "inter": [
-   {
-    "s": "Zone-Turf.fr",
-    "l": [
-     16,
-     2,
-     3,
-     7,
-     8,
-     4,
-     9,
-     1
-    ]
-   },
-   {
-    "s": "Turfoo",
-    "l": [
-     16,
-     14,
-     17,
-     7,
-     8,
-     2,
-     3,
-     5
-    ]
-   },
-   {
-    "s": "ZEturf",
-    "l": [
-     2,
-     7,
-     16,
-     5,
-     3,
-     9,
-     8,
-     13
-    ]
-   },
-   {
-    "s": "Turfomania",
-    "l": [
-     16,
-     8,
-     2,
-     3,
-     5,
-     7,
-     9,
-     13
-    ]
-   },
-   {
-    "s": "Ouest-France",
-    "l": [
-     2,
-     16,
-     5,
-     8,
-     9,
-     3,
-     7,
-     13
-    ]
-   },
-   {
-    "s": "Equidia",
-    "l": [
-     2,
-     9,
-     7,
-     5,
-     8,
-     16,
-     13,
-     3
-    ]
-   },
-   {
-    "s": "RDJ",
-    "l": [
-     9,
-     5,
-     2,
-     7,
-     16,
-     3,
-     8,
-     13
-    ]
-   },
-   {
-    "s": "Genybet",
-    "l": [
-     2,
-     16,
-     5,
-     7,
-     8,
-     3,
-     9,
-     13
-    ]
-   },
-   {
-    "s": "Cotes PMU (favoris)",
-    "l": [
-     2,
-     16,
-     5,
-     9,
-     8,
-     3,
-     7,
-     13
-    ]
-   }
-  ],
-  "tocard": {
-   "n": 13,
-   "nom": "IMAGE D'ATALANTE",
-   "txt": "Tocard choisi automatiquement : cote 30.0/1 et bonne musique (0a5a6a4a6a2a3a)."
-  },
-  "source": "PMU + presse"
+  "inter": [],
+  "tocard": null,
+  "source": "PMU"
  },
  "resultats": [
+  {
+   "iso": "2026-12-22",
+   "course": "VINCENNES – PRIX DE LA TREMBLADE",
+   "info": "R1-C1 · 17 partants",
+   "arr": [
+    {
+     "n": 14,
+     "nom": "HOLD UP RANAIS"
+    },
+    {
+     "n": 2,
+     "nom": "JERZINHO SPORT"
+    },
+    {
+     "n": 3,
+     "nom": "IN LOVE REGLISSE"
+    },
+    {
+     "n": 9,
+     "nom": "IMPERATRICE VITELA"
+    },
+    {
+     "n": 1,
+     "nom": "IN LOVE DE JIEL"
+    }
+   ],
+   "np": "Aucun",
+   "rap": [
+    {
+     "l": "Simple Gagnant (pour 1 €)",
+     "m": "49,10 €"
+    },
+    {
+     "l": "Tiercé Ordre (pour 1 €)",
+     "m": "1439,00 €"
+    },
+    {
+     "l": "Tiercé Désordre (pour 1 €)",
+     "m": "209,00 €"
+    },
+    {
+     "l": "Quarté+ Ordre (pour 1 €)",
+     "m": "2848,40 €"
+    },
+    {
+     "l": "Quarté+ Désordre (pour 1 €)",
+     "m": "200,70 €"
+    },
+    {
+     "l": "Bonus (pour 1 €)",
+     "m": "28,80 €"
+    },
+    {
+     "l": "Quinté+ Ordre (pour 1 €)",
+     "m": "147694,70 €"
+    },
+    {
+     "l": "Quinté+ Désordre (pour 1 €)",
+     "m": "1880,40 €"
+    }
+   ],
+   "noms": [
+    {
+     "n": 1,
+     "nom": "IN LOVE DE JIEL"
+    },
+    {
+     "n": 2,
+     "nom": "JERZINHO SPORT"
+    },
+    {
+     "n": 3,
+     "nom": "IN LOVE REGLISSE"
+    },
+    {
+     "n": 4,
+     "nom": "JALIMEDE"
+    },
+    {
+     "n": 5,
+     "nom": "IVOIRE DAIRPET"
+    },
+    {
+     "n": 6,
+     "nom": "ISERIA GRIFF"
+    },
+    {
+     "n": 7,
+     "nom": "IDOLE ELDE"
+    },
+    {
+     "n": 8,
+     "nom": "JIBI DU FRUITIER"
+    },
+    {
+     "n": 9,
+     "nom": "IMPERATRICE VITELA"
+    },
+    {
+     "n": 10,
+     "nom": "IF I TELL YOU"
+    },
+    {
+     "n": 11,
+     "nom": "IDOLE DE MEAT"
+    },
+    {
+     "n": 12,
+     "nom": "HERCULE DE LEAU"
+    },
+    {
+     "n": 13,
+     "nom": "IMAGE D'ATALANTE"
+    },
+    {
+     "n": 14,
+     "nom": "HOLD UP RANAIS"
+    },
+    {
+     "n": 15,
+     "nom": "GENERAL DU NORD"
+    },
+    {
+     "n": 16,
+     "nom": "JOYEUX DU LANDRET"
+    },
+    {
+     "n": 17,
+     "nom": "HYDROMEL"
+    }
+   ],
+   "inter": [
+    {
+     "s": "Zone-Turf.fr",
+     "l": [
+      16,
+      2,
+      3,
+      7,
+      8,
+      4,
+      9,
+      1
+     ]
+    },
+    {
+     "s": "Turfoo",
+     "l": [
+      16,
+      14,
+      17,
+      7,
+      8,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "s": "ZEturf",
+     "l": [
+      2,
+      7,
+      16,
+      5,
+      3,
+      9,
+      8,
+      13
+     ]
+    },
+    {
+     "s": "Turfomania",
+     "l": [
+      16,
+      8,
+      2,
+      3,
+      5,
+      7,
+      9,
+      13
+     ]
+    },
+    {
+     "s": "Ouest-France",
+     "l": [
+      2,
+      16,
+      5,
+      8,
+      9,
+      3,
+      7,
+      13
+     ]
+    },
+    {
+     "s": "Equidia",
+     "l": [
+      2,
+      9,
+      7,
+      5,
+      8,
+      16,
+      13,
+      3
+     ]
+    },
+    {
+     "s": "RDJ",
+     "l": [
+      9,
+      5,
+      2,
+      7,
+      16,
+      3,
+      8,
+      13
+     ]
+    },
+    {
+     "s": "Genybet",
+     "l": [
+      2,
+      16,
+      5,
+      7,
+      8,
+      3,
+      9,
+      13
+     ]
+    },
+    {
+     "s": "Cotes PMU (favoris)",
+     "l": [
+      2,
+      16,
+      5,
+      9,
+      8,
+      3,
+      7,
+      13
+     ]
+    }
+   ],
+   "chev": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "npPro": "Aucun"
+  },
   {
    "iso": "2026-12-21",
    "course": "DEAUVILLE – PRIX DU MONT SAINT-MICHEL",
