@@ -29,17 +29,26 @@ jobs:
         run: |
           if [ ! -f gradlew ]; then gradle wrapper --gradle-version 8.9; fi
 
-      - name: Clé de signature (secrets GitHub)
+      - name: Clé de signature permanente (chiffrée avec le secret CML_KEY_PASS)
         env:
-          KS: ${{ secrets.CML_KEYSTORE_B64 }}
+          CML_KEY_PASS: ${{ secrets.CML_KEY_PASS }}
         run: |
-          if [ -n "$KS" ]; then
-            echo "$KS" | base64 -d > "$RUNNER_TEMP/cml.jks"
-            echo "CML_KEYSTORE=$RUNNER_TEMP/cml.jks" >> "$GITHUB_ENV"
-            echo "Clé CML utilisée"
-          else
-            echo "::warning::Pas de secret CML_KEYSTORE_B64 : APK signé avec une clé temporaire"
+          if [ -z "$CML_KEY_PASS" ]; then
+            echo "::warning::Pas de secret CML_KEY_PASS : APK signé avec une clé temporaire"
+            exit 0
           fi
+          F=android/signature/cml.jks.enc
+          if [ ! -f "$F" ]; then
+            mkdir -p android/signature
+            keytool -genkeypair -keystore "$RUNNER_TEMP/cml.jks" -alias cml -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$CML_KEY_PASS" -keypass "$CML_KEY_PASS" -dname "CN=Calcul Matrice Loto, O=CML, C=NE"
+            openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in "$RUNNER_TEMP/cml.jks" -out "$F" -pass env:CML_KEY_PASS
+            echo "NOUVELLE_CLE=1" >> "$GITHUB_ENV"
+            echo "Nouvelle clé permanente créée et chiffrée"
+          else
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in "$F" -out "$RUNNER_TEMP/cml.jks" -pass env:CML_KEY_PASS
+          fi
+          echo "CML_KEYSTORE=$RUNNER_TEMP/cml.jks" >> "$GITHUB_ENV"
 
       - name: Fabriquer l'APK
         working-directory: android
@@ -63,6 +72,7 @@ jobs:
           git config user.name "Robot CML"
           git config user.email "robot-cml@users.noreply.github.com"
           git add telecharger/CML.apk telecharger/CML-android-studio.zip android/gradlew android/gradlew.bat android/gradle
+          [ -f android/signature/cml.jks.enc ] && git add android/signature/cml.jks.enc
           git commit -m "Application Android : nouvelle version de l'APK" || exit 0
           for i in 1 2 3; do git pull --rebase origin main && git push origin main && break; sleep 5; done
 

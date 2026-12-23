@@ -14,7 +14,7 @@ android {
         versionName '1.0'
     }
 
-    // Clé de signature : fournie par les secrets GitHub CML_KEYSTORE_B64 et CML_KEY_PASS (jamais dans le dépôt)
+    // Clé de signature : signature/cml.jks.enc déchiffrée par GitHub avec le secret CML_KEY_PASS
     def cle = System.getenv('CML_KEYSTORE')
     signingConfigs {
         if (cle) {

@@ -19,4 +19,4 @@ Toute mise à jour du site arrive donc dans l'application sans nouvelle version.
 À chaque modification de ce dossier, GitHub fabrique l'APK (`.github/workflows/android.yml`) et le publie sur
 https://calcul-matrice-loto.pages.dev/telecharger/CML.apk
 
-Clé de signature : secrets GitHub `CML_KEYSTORE_B64` et `CML_KEY_PASS` (jamais dans le dépôt).
+Clé de signature : `android/signature/cml.jks.enc`, chiffrée (AES-256) avec le secret GitHub `CML_KEY_PASS`. Sans ce mot de passe, la clé est illisible. Garde-le précieusement : il faut le même pour toutes les mises à jour.
