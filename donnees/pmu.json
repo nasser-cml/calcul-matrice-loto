@@ -7,9 +7,9 @@
    "15 partants",
    "Plat · 1300 m",
    "Allocation 50 900 €",
-   "Départ 13h55 (heure du Niger)"
+   "Départ 13h57 (heure du Niger)"
   ],
-  "fermeture": "Fermeture des kiosques PMU Niger : o 23/12 vers 13h50",
+  "fermeture": "Fermeture des kiosques PMU Niger : o 23/12 vers 13h52",
   "nonPartant": "8",
   "chevaux": [
    {
@@ -107,21 +107,21 @@
    {
     "s": "Cotes PMU (favoris)",
     "l": [
-     7,
      12,
+     7,
      3,
-     6,
      1,
+     6,
+     2,
      9,
-     15,
-     2
+     15
     ]
    }
   ],
   "tocard": {
-   "n": 15,
-   "nom": "CITY BABE",
-   "txt": "Tocard choisi automatiquement : cote 12.0/1 et bonne musique (2p1p5p8p1p2p3p)."
+   "n": 2,
+   "nom": "WEEKEN",
+   "txt": "Tocard choisi automatiquement : cote 12.0/1 et bonne musique (3p1p2p8p3p6p9p)."
   },
   "source": "PMU"
  },
