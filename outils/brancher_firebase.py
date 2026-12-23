@@ -110,5 +110,10 @@ con = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'connexion.h
 adm = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'raccourcis_admin.html'), encoding='utf8').read().strip()
 inst = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'installer.html'), encoding='utf8').read().strip()
 s = s[:i] + '<script src="firebase-config.js"></script>' + sync + vis + con + adm + inst + s[i:]
+# Liens WhatsApp : wa.me abîme les emojis sur certains téléphones, api.whatsapp.com/send les garde
+import re as _re
+s = _re.sub(r"https://wa\.me/(\d+)\?text=", r"https://api.whatsapp.com/send?phone=\1&text=", s)
+s = s.replace("https://wa.me/?text=", "https://api.whatsapp.com/send?text=")
+s = _re.sub(r"https://wa\.me/(\d+)(?=[\"'])", r"https://api.whatsapp.com/send?phone=\1", s)
 open(dst, 'w', encoding='utf8').write(s)
 print('ok', len(s))

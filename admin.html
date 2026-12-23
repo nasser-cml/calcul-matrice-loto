@@ -352,7 +352,7 @@ function vInfo(){var x=$('vt').value.replace(/\D/g,'').slice(-8),m=x.length===8?
 $('vt').addEventListener('input',vInfo);
 $('bv30').onclick=function(){var x=$('vt').value.replace(/\D/g,'').slice(-8);if(x.length!==8){msg('Le numéro doit avoir 8 chiffres.');return}
  var m=trouver(x)||{},fin=fr(jour(30));$('vi').textContent='Enregistrement…';ouvrir30(x,{inscrit:true,tel:x,nom:m.nom||''}).then(function(ok){if(ok===false){$('vi').textContent=$('msg').textContent;return}vInfo();
-  var pr=(m.nom||'').split(' ')[0]||'';$('vwa').href='https://wa.me/227'+x+'?text='+encodeURIComponent('👋 Bonjour '+pr+',\n\n⭐ *Ton accès VIP Calcul Matrice Loto et PMU est activé*\n📅 Valable jusqu’au *'+fin+'*.\n\n🔑 Ton code d’accès : *'+codeInscr(x)+'*\nhttps://calcul-matrice-loto.pages.dev\n\n🙏 Merci pour ta confiance.\n🍀 Bonne chance, à bientôt.\n*Équipe Calcul Matrice Loto*');
+  var pr=(m.nom||'').split(' ')[0]||'';$('vwa').href='https://api.whatsapp.com/send?phone=227'+x+'&text='+encodeURIComponent('👋 Bonjour '+pr+',\n\n⭐ *Ton accès VIP Calcul Matrice Loto et PMU est activé*\n📅 Valable jusqu’au *'+fin+'*.\n\n🔑 Ton code d’accès : *'+codeInscr(x)+'*\nhttps://calcul-matrice-loto.pages.dev\n\n🙏 Merci pour ta confiance.\n🍀 Bonne chance, à bientôt.\n*Équipe Calcul Matrice Loto*');
   $('vwa').classList.remove('hide')})};
 
 var GJ={ok:false,last:0};
@@ -426,7 +426,7 @@ $('ba').onclick=function(){var t=$('at').value.replace(/\D/g,'').slice(-8),nom=$
  var ex={nom:nom||(trouver(t)||{}).nom||'',inscrit:true,tel:t};
  $('ar').textContent='Enregistrement…';(($('ap').checked)?ouvrir30(t,ex):inscrire(t,ex)).then(function(ok){if(ok===false){$('ar').textContent=$('msg').textContent;return}
   $('ar').innerHTML='<b>'+esc(ex.nom)+'</b> '+t+' · code d’inscription <b>'+codeInscr(t)+'</b>'+($('ap').checked?' · VIP jusqu’au '+fr(jour(30)):'');
-  var pay=$('ap').checked;$('awa').href='https://wa.me/227'+t+'?text='+encodeURIComponent(bienvenue(t,ex.nom,pay));$('awa').classList.remove('hide');
+  var pay=$('ap').checked;$('awa').href='https://api.whatsapp.com/send?phone=227'+t+'&text='+encodeURIComponent(bienvenue(t,ex.nom,pay));$('awa').classList.remove('hide');
   $('an').value='';$('at').value='';$('amsg').value='';$('ap').checked=false})};
 
 function b64(x){var r=atob(x),u=new Uint8Array(r.length);for(var i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u}
