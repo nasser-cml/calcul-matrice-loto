@@ -5242,6 +5242,8 @@ M.addEventListener('click',function(e){if(e.target===M)M.style.display='none';va
 #cml-gate .bt{display:block;width:100%;max-width:380px;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:800;cursor:pointer;margin:0 auto 12px;text-decoration:none}
 #cml-gate .ok{background:#1f9d55;color:#fff}#cml-gate .sec{background:transparent;color:#cfe0f2;border:1px solid #4a7aa8;font-size:15px;font-weight:600;padding:12px}
 #cml-gate ol{text-align:left;max-width:400px;margin:0 auto 18px;padding-left:22px;color:#fff}#cml-gate li{margin:8px 0}
+#cml-gate .apk{background:#f4c542;color:#0d3b66;font-size:19px}
+#cml-gate .petit{font-size:13px;color:#9fbad6;margin-top:-4px}
 #cml-gate .etat{min-height:22px;color:#ffd27a;margin-bottom:10px}
 </style>
 <div id="cml-gate" role="dialog" aria-label="Installer l’application CML">
@@ -5273,7 +5275,21 @@ function manuel(){var L=ios?['Ouvrez ce lien dans <b>Safari</b>.','Appuyez sur <
 function pret(){ecran('<div class="etat" id="cml-g-e"></div><button class="bt ok" id="cml-g-ok">📲 Installer l’application</button>');
  document.getElementById('cml-g-ok').onclick=function(){if(!dp){manuel();return}dp.prompt();dp.userChoice.then(function(c){
   if(c&&c.outcome==='accepted')finInstalle();else{document.getElementById('cml-g-e').textContent='L’installation est nécessaire pour continuer.'}dp=null}).catch(manuel)}}
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;pret()});
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;if(ios)pret()});
 window.addEventListener('appinstalled',finInstalle);
-pret();setTimeout(function(){if(!dp)manuel()},3500);
+function raccourci(){pret();setTimeout(function(){if(!dp)manuel()},2500)}
+function apkEtapes(){ecran('<p><b>Le téléchargement de CML.apk a commencé.</b></p><ol>'+
+  '<li>Ouvrez le fichier <b>CML.apk</b> (notification de téléchargement ou dossier Téléchargements).</li>'+
+  '<li>Si Android le demande, appuyez sur <b>Paramètres</b> et autorisez <b>Chrome</b> à installer des applications, puis revenez.</li>'+
+  '<li>Appuyez sur <b>Installer</b>, puis <b>Ouvrir</b>.</li>'+
+  '<li>Dans l’application, connectez-vous avec votre numéro WhatsApp.</li></ol>'+
+  '<a class="bt apk" href="/telecharger/CML.apk" download="CML.apk">📥 Télécharger à nouveau</a>'+
+  '<button class="bt sec" id="cml-g-fait2">C’est fait, j’ai installé l’application</button>');
+ document.getElementById('cml-g-fait2').onclick=function(){fait();finInstalle()}}
+function android(){ecran('<a class="bt apk" id="cml-g-apk" href="/telecharger/CML.apk" download="CML.apk">📲 Télécharger l’application Android</a>'+
+  '<p class="petit">Application officielle CML · gratuite · 1,5 Mo</p>'+
+  '<button class="bt sec" id="cml-g-rac">Ou ajouter un simple raccourci sur l’écran d’accueil</button>');
+ document.getElementById('cml-g-apk').onclick=function(){setTimeout(apkEtapes,600)};
+ document.getElementById('cml-g-rac').onclick=raccourci}
+if(ios)raccourci();else android();
 })();</script></body></html>
