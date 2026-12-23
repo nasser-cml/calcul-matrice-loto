@@ -66,6 +66,7 @@ public class MainActivity extends Activity {
 
         FrameLayout racine = new FrameLayout(this);
         racine.setBackgroundColor(Color.parseColor("#0d3b66"));
+        racine.setFitsSystemWindows(true); // Android 15 : ne pas passer sous la barre d'état ni sous la barre de navigation
         web = new WebView(this);
         racine.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         barre = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
