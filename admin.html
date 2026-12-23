@@ -54,10 +54,11 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
 
  <div class="c" id="membre">
   <b>📝 Inscrire un membre</b>
-  <p class="t">Colle ici le message « Inscription Shema » reçu sur WhatsApp : les champs se remplissent tout seuls.</p>
+  <p class="t">Colle ici le message « Inscription » ou « Connexion CML » reçu sur WhatsApp : les champs se remplissent tout seuls, et l’admin te dit si la personne est déjà membre.</p>
   <textarea id="amsg" rows="4" placeholder="Inscription Shema&#10;Nom : …&#10;Prénom : …&#10;WhatsApp : …"></textarea>
   <input id="an" placeholder="Nom et prénom">
   <input id="at" inputmode="numeric" placeholder="WhatsApp (8 chiffres)">
+  <div id="ainfo" class="t" style="margin:2px 0 8px;font-weight:700"></div>
   <label class="t"><input id="ap" type="checkbox" style="width:auto;margin-right:6px">A payé (ouvrir 30 jours)</label><br><br>
   <button id="ba">Ajouter</button>
   <div id="ar" class="t" style="margin-top:8px"></div>
@@ -341,6 +342,19 @@ $('st-maj').onclick=chargerStats;setInterval(function(){if(auth.currentUser&&!do
 $('amsg').addEventListener('input',function(){var x=$('amsg').value,g=function(re){var m=x.match(re);return m?m[1].trim():''};
  var nom=g(/(?:^|\n)\s*Nom\s*:\s*(.+)/i),pre=g(/Pr[ée]nom\s*:\s*(.+)/i),tel=g(/WhatsApp\s*:\s*([+\d\s]+)/i).replace(/\D/g,'').slice(-8);
  if(nom||pre)$('an').value=(pre+' '+nom).trim();if(tel)$('at').value=tel;$('awa').classList.add('hide')});
+// Anciens membres de l'application Claude (avant la migration), numéros codés
+var ANCIENS=[1961596052,1723806165,2889959876,3917044535,116693744,3045549107,1882042577,3729763728,4194463074,2559398088,1273233003,999763054,1700786961,3343051406,1495406991,2797848600,565182615,1989549937,3549676369,615112332,3723333864,1847337928,1867229738,2120698636,3078066945,4007107212,2026504300,2391381241,2885682806,240424967,2097503470,3468665905,3962688166,4057896345,1230050317,1067138452,3205029033,497117167,3526390315,301428920,254334217,2706348910,1495488867,32261021,3655361308,1243094170,86691918,3033040764,2883176347,3299486311,3517650974,1673841065,3903605670,1669962910,3077213825,2633396033,1826701791,23257941,4258424784,3988523053,2089314090,585221399,3177081676,3801335225,4210132666,3096406016,3063948783,502743922,3129374994,4147046092,4004659409,404726342,2850185380,3972178360,1883810421,1461947137,3243606200,2171074251,3501084174,3604126254,4253851689,2368490666,268984307,1632494967,1799886400,3412720709,182885748,3194327180,2570452644,2476663205,1481079453,572404950,3603926254,1640195287,1973683334,2503636643,1491796588,3631301531,1242383055,463716575,1680482994,3118641321,3530440632,929774844,3923388487,1635725496,2135731926,1146357859,908838205,2257039072,2889331861,42289537,1140684050,3586831845,1122963128,2841270635,2128826169,2759512644,2030448392,3511439287,880130994,1307631538,601836599,994310160,223746542,1278500933,524313897,570508123,4245346109,4004292363,3421284908,3435864855,3229299792,4092825073,1119359799,1721645350,2366203644,3180735743,1563188233,3494413540,3802244127];
+function ancien(t){return ANCIENS.indexOf(hashStr('INSCRIT|'+t)())>=0}
+function statutMembre(t){var m=trouver(t);if(m)return {m:m,txt:'✅ Déjà membre : '+(m.nom||'sans nom')+(m.vip&&m.vip>=jour(0)?' · VIP jusqu’au '+fr(m.vip):'')+(m.bloque?' · bloqué':'')+'. Pas de nouvelle inscription : envoie-lui juste son code de connexion.'};
+ if(ancien(t))return {a:1,txt:'✅ Ancien membre (inscrit avant la migration). Pas de nouvelle inscription : il sera ajouté à la nouvelle base et recevra son code de connexion.'};
+ return {txt:'🆕 Nouveau membre : il sera inscrit.'}}
+function majStatut(){var t=$('at').value.replace(/\D/g,'').slice(-8);if(t.length!==8){$('ainfo').textContent='';$('ba').textContent='Ajouter';return}
+ var s=statutMembre(t);$('ainfo').textContent=s.txt+' Code : '+codeInscr(t);$('ba').textContent=(s.m||s.a)?'Préparer le code de connexion':'Ajouter'}
+$('at').addEventListener('input',majStatut);$('amsg').addEventListener('input',function(){setTimeout(majStatut,0)});
+function bonRetour(t,nom,vip){var pr=(nom||'').split(' ')[0]||'';
+ return '👋 Bonjour '+pr+',\n\n✅ *Tu es déjà membre de Calcul Matrice Loto et PMU*\n🙏 Pas besoin de nouvelle inscription : ton compte est bien gardé.\n\n🔑 *Ton code de connexion : '+codeInscr(t)+'*\n📲 Ouvre l’application, appuie sur *Déjà inscrit ? Connexion avec mon numéro*, puis écris ton numéro WhatsApp et ce code :\nhttps://calcul-matrice-loto.pages.dev\n'
+  +(vip&&vip>=jour(0)?'\n⭐ *Ton accès VIP est actif jusqu’au '+fr(vip)+'*\n':'')
+  +'\n🍀 Bonne chance, à bientôt.\n*Équipe Calcul Matrice Loto*'}
 function bienvenue(t,nom,paye){var pr=(nom||'').split(' ')[0]||'',fin=fr(jour(30)),promo=Date.now()<Date.parse('2026-12-28T08:00:00+01:00');
  return '👋 Bonjour '+pr+',\n\n🎉 *Bienvenue sur Calcul Matrice Loto et PMU*\n🙏 Merci pour ton inscription, elle est bien enregistrée.\n\n🔑 *Ton code d’accès : '+codeInscr(t)+'*\n📲 Ouvre l’application, écris ton numéro WhatsApp et ce code :\nhttps://calcul-matrice-loto.pages.dev\n'
   +(paye?'\n⭐ *Accès VIP activé jusqu’au '+fin+'*\n':(promo?'\n🎁 *Promotion : une semaine gratuite* pour profiter de tout CML.\n':''))
@@ -423,10 +437,13 @@ $('list').onclick=function(e){var b=e.target.closest('button');if(!b)return;var 
 
 $('ba').onclick=function(){var t=$('at').value.replace(/\D/g,'').slice(-8),nom=$('an').value.trim();
  if(t.length!==8){msg('Le numéro doit avoir 8 chiffres.');return}
+ var st=statutMembre(t);if(st.m&&!$('ap').checked){var mm=st.m;$('ar').innerHTML='<b>'+esc(mm.nom||nom||'')+'</b> '+t+' · déjà membre · code <b>'+codeInscr(t)+'</b>';
+  $('awa').href='https://api.whatsapp.com/send?phone=227'+t+'&text='+encodeURIComponent(bonRetour(t,mm.nom||nom,mm.vip));$('awa').textContent='📲 Envoyer le code de connexion sur WhatsApp';$('awa').classList.remove('hide');
+  $('an').value='';$('at').value='';$('amsg').value='';$('ainfo').textContent='';$('ba').textContent='Ajouter';return}
  var ex={nom:nom||(trouver(t)||{}).nom||'',inscrit:true,tel:t};
  $('ar').textContent='Enregistrement…';(($('ap').checked)?ouvrir30(t,ex):inscrire(t,ex)).then(function(ok){if(ok===false){$('ar').textContent=$('msg').textContent;return}
   $('ar').innerHTML='<b>'+esc(ex.nom)+'</b> '+t+' · code d’inscription <b>'+codeInscr(t)+'</b>'+($('ap').checked?' · VIP jusqu’au '+fr(jour(30)):'');
-  var pay=$('ap').checked;$('awa').href='https://api.whatsapp.com/send?phone=227'+t+'&text='+encodeURIComponent(bienvenue(t,ex.nom,pay));$('awa').classList.remove('hide');
+  var pay=$('ap').checked;$('awa').href='https://api.whatsapp.com/send?phone=227'+t+'&text='+encodeURIComponent(st.a&&!pay?bonRetour(t,ex.nom,''):bienvenue(t,ex.nom,pay));$('awa').textContent=st.a&&!pay?'📲 Envoyer le code de connexion sur WhatsApp':'📲 Envoyer le code sur WhatsApp';$('awa').classList.remove('hide');$('ainfo').textContent='';$('ba').textContent='Ajouter';
   $('an').value='';$('at').value='';$('amsg').value='';$('ap').checked=false})};
 
 function b64(x){var r=atob(x),u=new Uint8Array(r.length);for(var i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u}

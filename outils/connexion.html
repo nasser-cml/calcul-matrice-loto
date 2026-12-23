@@ -24,9 +24,21 @@ if(Date.now()<Date.parse('2026-12-28T08:00:00+01:00')){var card=document.getElem
 if(deja){deja.textContent='🔑 Déjà inscrit ? Connexion avec mon numéro';deja.style.setProperty('display','block','important');deja.style.setProperty('margin','4px 0 14px');var lb0=document.querySelector('label[for="g-nom"]');if(lb0)lb0.parentNode.insertBefore(deja,lb0)}
 function aide(el,ok){var id=el.id+'-ok',p=document.getElementById(id);if(!p){p=document.createElement('p');p.id=id;p.style.cssText='margin:6px 0 0;font-weight:700;color:#1f9d55';el.closest('.fld').after(p)}
  p.textContent=ok?'✅ Numéro reconnu : appuie sur le bouton pour entrer, sans code.':''}
-if(tel&&go){tel.addEventListener('input',function(){verifier(tel.value,function(ok){aide(tel,ok);go.textContent=ok?'Entrer':'Accéder'})});
+function ancien(v){try{return !!(window.__cmlInscrit&&window.__cmlInscrit(v))}catch(e){return false}}
+function msgCnx(t){var n=(nom&&nom.value.trim())||'',p=(pre&&pre.value.trim())||'';
+ return 'https://api.whatsapp.com/send?phone=22796508580&text='+encodeURIComponent('Connexion CML (déjà membre)\nNom : '+n+'\nPrénom : '+p+'\nWhatsApp : +227'+t)}
+function vers2(t){var f1=document.getElementById('gform'),f2=document.getElementById('gcode');if(f1)f1.hidden=true;if(f2)f2.hidden=false;if(tel2){tel2.value=t;try{tel2.dispatchEvent(new Event('input'))}catch(e){}}}
+function aideAncien(el,on){var id=el.id+'-anc',p=document.getElementById(id);if(!p){p=document.createElement('div');p.id=id;p.style.cssText='margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#123d63;color:#fff;font:600 14px/1.4 system-ui,sans-serif';el.closest('.fld').after(p)}
+ p.style.display=on?'block':'none';if(on)p.innerHTML='✅ <b>Tu es déjà membre CML</b> : pas besoin de nouvelle inscription. Demande ton code de connexion à Nasser, il te le renvoie sur WhatsApp.'}
+if(tel&&go){tel.addEventListener('input',function(){var t=t8(tel.value);verifier(tel.value,function(ok){aide(tel,ok);var an=!ok&&t.length===8&&ancien(t);aideAncien(tel,an);
+  go.textContent=ok?'Entrer':(an?'📲 Demander mon code de connexion':'Accéder')})});
+ go.addEventListener('click',function(e){var t=t8(tel.value);if(!window.__VAL[t]&&t.length===8&&ancien(t)){e.preventDefault();e.stopImmediatePropagation();
+  try{window.open(msgCnx(t),'_blank')}catch(x){location.href=msgCnx(t)}setTimeout(function(){vers2(t)},400)}},true);
  go.addEventListener('click',function(e){var t=t8(tel.value);if(window.__VAL[t]){e.preventDefault();e.stopImmediatePropagation();entrer(t,(nom&&nom.value.trim())||'',(pre&&pre.value.trim())||window.__VAL[t].trim())}},true)}
-if(tel2){var maj=function(){verifier(tel2.value,function(ok){aide(tel2,ok);if(cin){var f=cin.closest('.fld');if(f)f.style.display=ok?'none':'';var lb=document.querySelector('label[for="g-code"]');if(lb)lb.style.display=ok?'none':''}})};
+function lienCode(on,t){var a=document.getElementById('g-dem');if(!a){a=document.createElement('a');a.id='g-dem';a.target='_blank';a.rel='noopener';
+  a.style.cssText='display:block;margin:10px 0 4px;padding:13px;border-radius:12px;background:#1f9d55;color:#fff;text-align:center;font:800 16px system-ui,sans-serif;text-decoration:none';
+  a.textContent='📲 Demander mon code de connexion à Nasser';var f=tel2.closest('.fld');if(f)f.after(a)}a.style.display=on?'block':'none';if(on)a.href=msgCnx(t)}
+if(tel2){var maj=function(){var t2=t8(tel2.value);verifier(tel2.value,function(ok){aide(tel2,ok);lienCode(!ok&&t2.length===8,t2);if(cin){var f=cin.closest('.fld');if(f)f.style.display=ok?'none':'';var lb=document.querySelector('label[for="g-code"]');if(lb)lb.style.display=ok?'none':''}})};
  tel2.addEventListener('input',maj);setTimeout(maj,300);
  var f2=document.getElementById('gcode');if(f2)f2.addEventListener('submit',function(e){var t=t8(tel2.value);if(window.__VAL[t]){e.preventDefault();e.stopImmediatePropagation();entrer(t,'',window.__VAL[t].trim())}},true)}
 })();</script>

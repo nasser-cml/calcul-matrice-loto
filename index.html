@@ -4448,7 +4448,7 @@ try{window.__PMUG=PMU}catch(e){}
     // utilisateurs déjà inscrits (numéros enregistrés sous forme codée) : plus besoin du code d'accès
     var INSCRITS=[1961596052,1723806165,2889959876,3917044535,116693744,3045549107,1882042577,3729763728,4194463074,2559398088,1273233003,999763054,1700786961,3343051406,1495406991,2797848600,565182615,1989549937,3549676369,615112332,3723333864,1847337928,1867229738,2120698636,3078066945,4007107212,2026504300,2391381241,2885682806,240424967,2097503470,3468665905,3962688166,4057896345,1230050317,1067138452,3205029033,497117167,3526390315,301428920,254334217,2706348910,1495488867,32261021,3655361308,1243094170,86691918,3033040764,2883176347,3299486311,3517650974,1673841065,3903605670,1669962910,3077213825,2633396033,1826701791,23257941,4258424784,3988523053,2089314090,585221399,3177081676,3801335225,4210132666,3096406016,3063948783,502743922,3129374994,4147046092,4004659409,404726342,2850185380,3972178360,1883810421,1461947137,3243606200,2171074251,3501084174,3604126254,4253851689,2368490666,268984307,1632494967,1799886400,3412720709,182885748,3194327180,2570452644,2476663205,1481079453,572404950,3603926254,1640195287,1973683334,2503636643,1491796588,3631301531,1242383055,463716575,1680482994,3118641321,3530440632,929774844,3923388487,1635725496,2135731926,1146357859,908838205,2257039072,2889331861,42289537,1140684050,3586831845,1122963128,2841270635,2128826169,2759512644,2030448392,3511439287,880130994,1307631538,601836599,994310160,223746542,1278500933,524313897,570508123,4245346109,4004292363,3421284908,3435864855,3229299792,4092825073,1119359799,1721645350,2366203644,3180735743,1563188233,3494413540,3802244127];if(window.__ACC&&window.__ACC.inscrits)INSCRITS=INSCRITS.concat(window.__ACC.inscrits);
     function t8(s){var d=String(s||'').replace(/\D/g,'');if(d.slice(0,2)==='00')d=d.slice(2);return d.slice(-8)}
-    function inscrit(t){var d=t8(t);return d.length===8&&INSCRITS.indexOf(hashStr('INSCRIT|'+d)())>=0}
+    window.__cmlInscrit=inscrit;function inscrit(t){var d=t8(t);return d.length===8&&INSCRITS.indexOf(hashStr('INSCRIT|'+d)())>=0}
     (function(){var i0=null;try{i0=JSON.parse(localStorage.getItem(KEY1)||'null')}catch(e){}
       if(false){try{localStorage.setItem(KEY,'1')}catch(e){}}})();
     function lire(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -5182,9 +5182,21 @@ if(Date.now()<Date.parse('2026-12-28T08:00:00+01:00')){var card=document.getElem
 if(deja){deja.textContent='🔑 Déjà inscrit ? Connexion avec mon numéro';deja.style.setProperty('display','block','important');deja.style.setProperty('margin','4px 0 14px');var lb0=document.querySelector('label[for="g-nom"]');if(lb0)lb0.parentNode.insertBefore(deja,lb0)}
 function aide(el,ok){var id=el.id+'-ok',p=document.getElementById(id);if(!p){p=document.createElement('p');p.id=id;p.style.cssText='margin:6px 0 0;font-weight:700;color:#1f9d55';el.closest('.fld').after(p)}
  p.textContent=ok?'✅ Numéro reconnu : appuie sur le bouton pour entrer, sans code.':''}
-if(tel&&go){tel.addEventListener('input',function(){verifier(tel.value,function(ok){aide(tel,ok);go.textContent=ok?'Entrer':'Accéder'})});
+function ancien(v){try{return !!(window.__cmlInscrit&&window.__cmlInscrit(v))}catch(e){return false}}
+function msgCnx(t){var n=(nom&&nom.value.trim())||'',p=(pre&&pre.value.trim())||'';
+ return 'https://api.whatsapp.com/send?phone=22796508580&text='+encodeURIComponent('Connexion CML (déjà membre)\nNom : '+n+'\nPrénom : '+p+'\nWhatsApp : +227'+t)}
+function vers2(t){var f1=document.getElementById('gform'),f2=document.getElementById('gcode');if(f1)f1.hidden=true;if(f2)f2.hidden=false;if(tel2){tel2.value=t;try{tel2.dispatchEvent(new Event('input'))}catch(e){}}}
+function aideAncien(el,on){var id=el.id+'-anc',p=document.getElementById(id);if(!p){p=document.createElement('div');p.id=id;p.style.cssText='margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#123d63;color:#fff;font:600 14px/1.4 system-ui,sans-serif';el.closest('.fld').after(p)}
+ p.style.display=on?'block':'none';if(on)p.innerHTML='✅ <b>Tu es déjà membre CML</b> : pas besoin de nouvelle inscription. Demande ton code de connexion à Nasser, il te le renvoie sur WhatsApp.'}
+if(tel&&go){tel.addEventListener('input',function(){var t=t8(tel.value);verifier(tel.value,function(ok){aide(tel,ok);var an=!ok&&t.length===8&&ancien(t);aideAncien(tel,an);
+  go.textContent=ok?'Entrer':(an?'📲 Demander mon code de connexion':'Accéder')})});
+ go.addEventListener('click',function(e){var t=t8(tel.value);if(!window.__VAL[t]&&t.length===8&&ancien(t)){e.preventDefault();e.stopImmediatePropagation();
+  try{window.open(msgCnx(t),'_blank')}catch(x){location.href=msgCnx(t)}setTimeout(function(){vers2(t)},400)}},true);
  go.addEventListener('click',function(e){var t=t8(tel.value);if(window.__VAL[t]){e.preventDefault();e.stopImmediatePropagation();entrer(t,(nom&&nom.value.trim())||'',(pre&&pre.value.trim())||window.__VAL[t].trim())}},true)}
-if(tel2){var maj=function(){verifier(tel2.value,function(ok){aide(tel2,ok);if(cin){var f=cin.closest('.fld');if(f)f.style.display=ok?'none':'';var lb=document.querySelector('label[for="g-code"]');if(lb)lb.style.display=ok?'none':''}})};
+function lienCode(on,t){var a=document.getElementById('g-dem');if(!a){a=document.createElement('a');a.id='g-dem';a.target='_blank';a.rel='noopener';
+  a.style.cssText='display:block;margin:10px 0 4px;padding:13px;border-radius:12px;background:#1f9d55;color:#fff;text-align:center;font:800 16px system-ui,sans-serif;text-decoration:none';
+  a.textContent='📲 Demander mon code de connexion à Nasser';var f=tel2.closest('.fld');if(f)f.after(a)}a.style.display=on?'block':'none';if(on)a.href=msgCnx(t)}
+if(tel2){var maj=function(){var t2=t8(tel2.value);verifier(tel2.value,function(ok){aide(tel2,ok);lienCode(!ok&&t2.length===8,t2);if(cin){var f=cin.closest('.fld');if(f)f.style.display=ok?'none':'';var lb=document.querySelector('label[for="g-code"]');if(lb)lb.style.display=ok?'none':''}})};
  tel2.addEventListener('input',maj);setTimeout(maj,300);
  var f2=document.getElementById('gcode');if(f2)f2.addEventListener('submit',function(e){var t=t8(tel2.value);if(window.__VAL[t]){e.preventDefault();e.stopImmediatePropagation();entrer(t,'',window.__VAL[t].trim())}},true)}
 })();</script><style>
