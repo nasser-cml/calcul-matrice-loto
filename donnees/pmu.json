@@ -1,131 +1,276 @@
 {
  "prochaine": {
-  "iso": "2026-12-23",
-  "course": "DEAUVILLE – PRIX DE LA SUISSE NORMANDE",
+  "iso": "2026-12-24",
+  "course": "VINCENNES – PRIX DE PLESSE",
   "info": [
-   "Réunion 1 · Course 1",
-   "15 partants",
-   "Plat · 1300 m",
-   "Allocation 50 900 €",
-   "Départ 13h57 (heure du Niger)"
+   "Réunion 1 · Course 6",
+   "16 partants",
+   "Attelé · 2100 m",
+   "Allocation 56 000 €",
+   "Départ 15h15 (heure du Niger)"
   ],
-  "fermeture": "Fermeture des kiosques PMU Niger : o 23/12 vers 13h52",
-  "nonPartant": "8",
+  "fermeture": "Fermeture des kiosques PMU Niger : m 24/12 vers 15h10",
+  "nonPartant": "Aucun",
   "chevaux": [
    {
     "n": 1,
-    "nom": "SWEET CHOP",
-    "perf": "5p2p6p8p3p2p4p4p2p",
-    "dr": "T.BACHELOT"
+    "nom": "JIQUEL",
+    "perf": "4a4m5a3m6a6a8a3m3a2m",
+    "dr": "P.PH. PLOQUIN"
    },
    {
     "n": 2,
-    "nom": "WEEKEN",
-    "perf": "3p1p2p8p3p6p9p5p1p",
-    "dr": "M.PROTTI"
+    "nom": "JUSTICIA GLAM",
+    "perf": "0a0a1a6a3a5a1a6a8a(25)",
+    "dr": "B. ROCHARD"
    },
    {
     "n": 3,
-    "nom": "TISSIMO",
-    "perf": "6p5p1p0p6p7p(25)2p1p2p",
-    "dr": "S.PASQUIER"
+    "nom": "JOG JELOCA",
+    "perf": "8a4a0a2a1a2a3a2a1a1a",
+    "dr": "J.L.CL. DERSOIR"
    },
    {
     "n": 4,
-    "nom": "FELIX AUX ORMES",
-    "perf": "0p9p5p0p0p2p7p5p1p2p",
-    "dr": "H.JOURNIAC"
+    "nom": "JALNA GIRL",
+    "perf": "2a3a1a5a8a4a2aDaDaDa",
+    "dr": "A. BOURGOIN-TIMBERT"
    },
    {
     "n": 5,
-    "nom": "TALENTUOSO",
-    "perf": "0p0p1p6p4p3p9p3p2p3p",
-    "dr": "P.REMOUE"
+    "nom": "JOHORE",
+    "perf": "3a5a8aDaDa0a3a4a(25)1a",
+    "dr": "P.Y. VERVA"
    },
    {
     "n": 6,
-    "nom": "SAINT SAENS",
-    "perf": "2p1p3p7p0p0p7p3p3p1p",
-    "dr": "M.VELON"
+    "nom": "JAEGER MAN",
+    "perf": "1m1m1m1mDa(25)1m1mDa2a",
+    "dr": "A. ABRIVARD"
    },
    {
     "n": 7,
-    "nom": "FIRE REBEL",
-    "perf": "4p3p8p0p8p0p8p6p7p6p",
-    "dr": "F.LEFEBVRE"
+    "nom": "JORIA MESLOISE",
+    "perf": "8a6a0m3a0a3a2a3a3aDa",
+    "dr": "P. BELLOCHE"
+   },
+   {
+    "n": 8,
+    "nom": "JASPER PIYA",
+    "perf": "7a2a1a0a2a4a4a(25)4a6a",
+    "dr": "D. THOMAIN"
    },
    {
     "n": 9,
-    "nom": "OMICRONE",
-    "perf": "8p8p5p0p3p5p9p8p0p9p",
-    "dr": "A.HAMELIN"
+    "nom": "JOKER D'OCCAGNES",
+    "perf": "7a4a6a6a6a0a8aDa7a3a",
+    "dr": "TH. DROMIGNY"
    },
    {
     "n": 10,
-    "nom": "ZAKOSHA",
-    "perf": "7p7p3p7p4p2p6p8p0p1p",
-    "dr": "R.MANGIONE"
+    "nom": "JEUNE ORANGE COTON",
+    "perf": "1aDaDaDa2a6a7aDaDa1a",
+    "dr": "F. LAGADEUC"
    },
    {
     "n": 11,
-    "nom": "WADI",
-    "perf": "4p7p6p6p6p(25)1p3p",
-    "dr": "A.MADAMET"
+    "nom": "JACINTHE DU BOIRON",
+    "perf": "3a1a6a5a7a5a3a1aDa(25)",
+    "dr": "M. ABRIVARD"
    },
    {
     "n": 12,
-    "nom": "NOFIX",
-    "perf": "1p2p3p0p0p7p9p9p0p",
-    "dr": "L.ROUSSEL"
+    "nom": "JUMBY BAY",
+    "perf": "1a7mDm7a9a2a0a6a4a4a",
+    "dr": "R. LAMY"
    },
    {
     "n": 13,
-    "nom": "ROYALWOOD",
-    "perf": "0p0p0p0p4p7p0p0p8p6p",
-    "dr": "A.MOLINS"
+    "nom": "JAVA DES AUGERIES",
+    "perf": "1a8a0a9a6a4a4a8a8a3a",
+    "dr": "G. GELORMINI"
    },
    {
     "n": 14,
-    "nom": "PAINTELLO",
-    "perf": "0p3p0p0p0p0p2p1p(25)9p",
-    "dr": "L.BOISSEAU"
+    "nom": "JOURNAL INTIME",
+    "perf": "3a0a9a7a4a5a3a4a4a3a",
+    "dr": "A. COLLETTE"
    },
    {
     "n": 15,
-    "nom": "CITY BABE",
-    "perf": "2p1p5p8p1p2p3p7p9p8p",
-    "dr": "T.TRULLIER"
+    "nom": "JADORE D'ISQUES",
+    "perf": "8mDm5a2a0a4a2a2m1a8a",
+    "dr": "J. KOUBICHE"
    },
    {
     "n": 16,
-    "nom": "TIZIAN",
-    "perf": "7p3p1p8p3p6p0p3p5p2p",
-    "dr": "H.LEBOUC"
+    "nom": "JAG LUCAXELO",
+    "perf": "8a0a8a1a4a4a9a1a7a6a",
+    "dr": "E. RAFFIN"
    }
   ],
-  "inter": [
-   {
-    "s": "Cotes PMU (favoris)",
-    "l": [
-     12,
-     7,
-     3,
-     1,
-     6,
-     2,
-     9,
-     15
-    ]
-   }
-  ],
-  "tocard": {
-   "n": 2,
-   "nom": "WEEKEN",
-   "txt": "Tocard choisi automatiquement : cote 12.0/1 et bonne musique (3p1p2p8p3p6p9p)."
-  },
+  "inter": [],
+  "tocard": null,
   "source": "PMU"
  },
  "resultats": [
+  {
+   "iso": "2026-12-23",
+   "course": "DEAUVILLE – PRIX DE LA SUISSE NORMANDE",
+   "info": "R1-C1 · 15 partants",
+   "arr": [
+    {
+     "n": 1,
+     "nom": "SWEET CHOP"
+    },
+    {
+     "n": 9,
+     "nom": "OMICRONE"
+    },
+    {
+     "n": 3,
+     "nom": "TISSIMO"
+    },
+    {
+     "n": 11,
+     "nom": "WADI"
+    },
+    {
+     "n": 14,
+     "nom": "PAINTELLO"
+    }
+   ],
+   "np": "8",
+   "rap": [
+    {
+     "l": "Simple Gagnant (pour 1 €)",
+     "m": "7,90 €"
+    },
+    {
+     "l": "Tiercé Ordre (pour 1 €)",
+     "m": "576,20 €"
+    },
+    {
+     "l": "Tiercé Désordre (pour 1 €)",
+     "m": "89,10 €"
+    },
+    {
+     "l": "Quarté+ Ordre (pour 1 €)",
+     "m": "3503,10 €"
+    },
+    {
+     "l": "Quarté+ Désordre (pour 1 €)",
+     "m": "230,80 €"
+    },
+    {
+     "l": "Bonus (pour 1 €)",
+     "m": "14,00 €"
+    },
+    {
+     "l": "Quinté+ Ordre (pour 1 €)",
+     "m": "170065,91 €"
+    },
+    {
+     "l": "Quinté+ Désordre (pour 1 €)",
+     "m": "2245,10 €"
+    }
+   ],
+   "noms": [
+    {
+     "n": 1,
+     "nom": "SWEET CHOP"
+    },
+    {
+     "n": 2,
+     "nom": "WEEKEN"
+    },
+    {
+     "n": 3,
+     "nom": "TISSIMO"
+    },
+    {
+     "n": 4,
+     "nom": "FELIX AUX ORMES"
+    },
+    {
+     "n": 5,
+     "nom": "TALENTUOSO"
+    },
+    {
+     "n": 6,
+     "nom": "SAINT SAENS"
+    },
+    {
+     "n": 7,
+     "nom": "FIRE REBEL"
+    },
+    {
+     "n": 9,
+     "nom": "OMICRONE"
+    },
+    {
+     "n": 10,
+     "nom": "ZAKOSHA"
+    },
+    {
+     "n": 11,
+     "nom": "WADI"
+    },
+    {
+     "n": 12,
+     "nom": "NOFIX"
+    },
+    {
+     "n": 13,
+     "nom": "ROYALWOOD"
+    },
+    {
+     "n": 14,
+     "nom": "PAINTELLO"
+    },
+    {
+     "n": 15,
+     "nom": "CITY BABE"
+    },
+    {
+     "n": 16,
+     "nom": "TIZIAN"
+    }
+   ],
+   "inter": [
+    {
+     "s": "Cotes PMU (favoris)",
+     "l": [
+      12,
+      7,
+      3,
+      1,
+      6,
+      2,
+      9,
+      15
+     ]
+    }
+   ],
+   "chev": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "npPro": "8"
+  },
   {
    "iso": "2026-12-22",
    "course": "VINCENNES – PRIX DE LA TREMBLADE",
