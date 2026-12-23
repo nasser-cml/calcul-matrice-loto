@@ -25,9 +25,21 @@ def appliquer(s):
         "      function li(t,L){return '<div style=\"display:flex;align-items:center;justify-content:space-between;gap:6px;margin:6px 0\"><b style=\"color:#f4c542;font:800 15px system-ui;min-width:64px;text-align:left\">'+t+'</b><span>'+bl(L)+'</span></div>'}\n"
         "      return '<div class=\"t5-c\" style=\"margin-top:12px;border-color:#2bc15f\"><div class=\"t5-h\">🏇 Pronostic PMU du jour</div><div class=\"t5-n\" style=\"font-size:15px\">'+(P.course||'Quinté+')+'</div><div class=\"t5-d\">'+(P.date||'')+'</div>'+\n"
         "        li('Tiercé',Q.slice(0,3))+li('Quarté+',Q.slice(0,4))+li('Quinté+',Q)+'<div class=\"t5-s\">🧮 Sélection Calcul Matrice Loto · à jouer au PMU Niger</div></div>'}\n"
-        "    window.__pmuSplash=pmuSplash;function montrer(rester){")
+        "    function pmuFete(){try{if(!window.__cmlRapport)return '';var RS=((window.__PMU||{}).resultats||[]).filter(function(r){return r.arr&&r.arr.length>=5&&r.chev}).sort(function(a,b){return a.iso<b.iso?1:-1});\n"
+        "      var r0=RS[0],hier=new Date(Date.now()-864e5).toISOString().slice(0,10);if(!r0||r0.iso<hier)return '';\n"
+        "      var tel=String((window.__APPST||{}).tel||(typeof MONTEL!=='undefined'&&MONTEL)||'');if(!/^\\d{8}$/.test(tel))return '';\n"
+        "      var R=window.__cmlRapport([{t:tel,n:'',v:true}],r0.iso),x=(R.pmu||[]).filter(function(y){return y.pari})[0];if(!x)return '';\n"
+        "      var inf={};try{inf=JSON.parse(localStorage.getItem('shema_info_v2')||'{}')||{}}catch(e){}\n"
+        "      var nomc=[inf.p,inf.n].filter(function(v){return v&&String(v).trim()}).join(' ').replace(/[<>&]/g,'')||'Champion',arr=R.info.pmu.arr,dd=r0.iso.split('-').reverse().slice(0,2).join('/');\n"
+        "      function bo(n,on){return '<span style=\"display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin:2px;border-radius:10px;background:'+(on?'#3fd68a':'#fff')+';color:#0b3d1d;font:900 19px system-ui;box-shadow:'+(on?'0 0 12px #3fd68a':'0 2px 5px rgba(0,0,0,.4)')+'\">'+n+'</span>'}\n"
+        "      var lig=x.pari.map(function(pa){var k=/^Tierc/.test(pa)?3:/^Quart/.test(pa)?4:5;return '<div style=\"margin:8px 0\"><b style=\"color:#f4c542;font:900 16px system-ui\">🏆 '+pa+'</b><div>'+x.p.slice(0,k).map(function(n){return bo(n,arr.indexOf(n)>=0)}).join('')+'</div></div>'}).join('');\n"
+        "      return '<div class=\"t5-c\" style=\"margin-top:12px;border-color:#3fd68a\"><div style=\"font-size:40px;line-height:1\">🎉🏆🎉</div><div class=\"t5-h\" style=\"font-size:24px\">FÉLICITATIONS</div>'+\n"
+        "        '<div class=\"t5-n\" style=\"font-size:20px;color:#fff\">'+nomc+'</div><div class=\"t5-d\">🏇 PMU du '+dd+' · '+(r0.course||'Quinté+')+'</div>'+lig+\n"
+        "        '<div class=\"t5-d\">🏁 Arrivée :</div><div>'+arr.map(function(n){return bo(n,x.p.indexOf(n)>=0)}).join('')+'</div>'+\n"
+        "        '<div class=\"t5-s\">🧮 Pronostic PMU du jour Calcul Matrice Loto</div></div>'}catch(e){return ''}}\n"
+        "    window.__pmuFete=pmuFete;window.__pmuSplash=pmuSplash;function montrer(rester){")
     rep("'<div class=\"sk\">Touchez pour continuer</div>';\n      // ---- Nap2 validé",
-        "pmuSplash()+'<div class=\"sk\">Touchez pour continuer</div>';x.style.overflowY='auto';x.style.justifyContent='flex-start';x.style.paddingTop='18px';x.style.paddingBottom='60px';\n      // ---- Nap2 validé")
+        "pmuSplash()+'<div class=\"sk\">Touchez pour continuer</div>';try{var _pf=pmuFete();if(_pf)x.insertAdjacentHTML('afterbegin',_pf)}catch(e){}x.style.overflowY='auto';x.style.justifyContent='flex-start';x.style.paddingTop='18px';x.style.paddingBottom='60px';\n      // ---- Nap2 validé")
     # ---- Menu en 4 parties ----
     rep('<nav class="menu cartes ios" aria-label="Menu" data-v="home">\n',
         '<nav class="menu cartes ios" aria-label="Menu" data-v="home">\n'
