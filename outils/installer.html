@@ -15,7 +15,7 @@
 </div>
 <script>(function(){
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('/sw.js').catch(function(){})}catch(e){}}
-var st=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+var st=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true||/CMLAndroid/.test(navigator.userAgent);
 function lu(){try{return localStorage.getItem('cml_installe')==='1'}catch(e){return false}}
 function fait(){try{localStorage.setItem('cml_installe','1')}catch(e){}}
 if(st){fait();return}if(lu())return;

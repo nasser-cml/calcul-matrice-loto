@@ -1,0 +1,72 @@
+name: Application Android CML
+
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Wrapper Gradle (pour Android Studio)
+        working-directory: android
+        run: |
+          if [ ! -f gradlew ]; then gradle wrapper --gradle-version 8.9; fi
+
+      - name: Clé de signature (secrets GitHub)
+        env:
+          KS: ${{ secrets.CML_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/cml.jks"
+            echo "CML_KEYSTORE=$RUNNER_TEMP/cml.jks" >> "$GITHUB_ENV"
+            echo "Clé CML utilisée"
+          else
+            echo "::warning::Pas de secret CML_KEYSTORE_B64 : APK signé avec une clé temporaire"
+          fi
+
+      - name: Fabriquer l'APK
+        working-directory: android
+        env:
+          CML_KEY_PASS: ${{ secrets.CML_KEY_PASS }}
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+          mkdir -p ../telecharger
+          cp app/build/outputs/apk/release/app-release.apk ../telecharger/CML.apk
+          ls -la ../telecharger
+
+      - name: Projet Android Studio (zip)
+        run: |
+          rm -rf /tmp/CML-android && cp -r android /tmp/CML-android
+          rm -rf /tmp/CML-android/app/build /tmp/CML-android/.gradle /tmp/CML-android/build
+          cd /tmp && zip -qr "$GITHUB_WORKSPACE/telecharger/CML-android-studio.zip" CML-android
+
+      - name: Publier sur le site (calcul-matrice-loto.pages.dev/telecharger/CML.apk)
+        run: |
+          git config user.name "Robot CML"
+          git config user.email "robot-cml@users.noreply.github.com"
+          git add telecharger/CML.apk telecharger/CML-android-studio.zip android/gradlew android/gradlew.bat android/gradle
+          git commit -m "Application Android : nouvelle version de l'APK" || exit 0
+          for i in 1 2 3; do git pull --rebase origin main && git push origin main && break; sleep 5; done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CML-apk
+          path: telecharger/

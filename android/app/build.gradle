@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ne.cml.calculmatriceloto'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'ne.cml.calculmatriceloto'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // Clé de signature : fournie par les secrets GitHub CML_KEYSTORE_B64 et CML_KEY_PASS (jamais dans le dépôt)
+    def cle = System.getenv('CML_KEYSTORE')
+    signingConfigs {
+        if (cle) {
+            cml {
+                storeFile file(cle)
+                storePassword System.getenv('CML_KEY_PASS')
+                keyAlias 'cml'
+                keyPassword System.getenv('CML_KEY_PASS')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig cle ? signingConfigs.cml : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.13.1'
+}
