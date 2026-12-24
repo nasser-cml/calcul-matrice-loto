@@ -96,6 +96,15 @@ s = s[:j] + ('<script>(function(a){if(!a||!a.ci||!a.ci.length)return;var s=windo
              's.split(";").forEach(function(e){var p=e.split("~");k[p[0]+"~"+p[1]]=1});'
              'a.ci.forEach(function(e){var p=e.split("~");if(p.length>=3&&!k[p[0]+"~"+p[1]]){s+=(s?";":"")+e;k[p[0]+"~"+p[1]]=1}});'
              'window.RCI_MAJ=s})(window.__RES)</script>') + s[j:]
+# Lien personnel de Nasser : ?moi=<clé secrète> ouvre l'application sur son compte (seule l'empreinte SHA-256 de la clé est ici)
+_moi = ("<script>(function(){try{var q=new URLSearchParams(location.search),k=q.get('moi');if(!k||!window.crypto||!crypto.subtle)return;"
+        "document.documentElement.style.visibility='hidden';"
+        "crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)).then(function(b){var h=Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('');"
+        "if(h==='89910c6b65c0a320cfa961883e28b580bfddf21e42aedbf7ac4fcb1acb37050e'){var L=localStorage;L.setItem('shema_ok_v2','1');L.setItem('shema_info_v2',JSON.stringify({n:'Boubacar',p:'Nasser',t:'96508580'}));L.setItem('cml_installe','1');"
+        "try{document.cookie='cml_id='+encodeURIComponent(JSON.stringify({n:'Boubacar',p:'Nasser',t:'96508580'}))+';max-age=31536000;path=/;SameSite=Lax'}catch(e){}}"
+        "location.replace('/')}).catch(function(){location.replace('/')})}catch(e){}})();</script>")
+_h = s.find('<head>')
+s = s[:_h + 6] + _moi + s[_h + 6:]
 # Nasser reconnu automatiquement sur un navigateur où il s'est connecté à l'admin
 _adm = ("<script>(function(){try{var L=localStorage;if(L.getItem('cml_admin')==='1'&&!L.getItem('shema_ok_v2')){"
         "L.setItem('shema_ok_v2','1');L.setItem('shema_info_v2',JSON.stringify({n:'Boubacar',p:'Nasser',t:'96508580'}));L.setItem('cml_installe','1')}}catch(e){}})();</script>")
