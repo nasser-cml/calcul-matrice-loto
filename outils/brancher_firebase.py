@@ -96,6 +96,12 @@ s = s[:j] + ('<script>(function(a){if(!a||!a.ci||!a.ci.length)return;var s=windo
              's.split(";").forEach(function(e){var p=e.split("~");k[p[0]+"~"+p[1]]=1});'
              'a.ci.forEach(function(e){var p=e.split("~");if(p.length>=3&&!k[p[0]+"~"+p[1]]){s+=(s?";":"")+e;k[p[0]+"~"+p[1]]=1}});'
              'window.RCI_MAJ=s})(window.__RES)</script>') + s[j:]
+# Nasser reconnu automatiquement sur un navigateur où il s'est connecté à l'admin
+_adm = ("<script>(function(){try{var L=localStorage;if(L.getItem('cml_admin')==='1'&&!L.getItem('shema_ok_v2')){"
+        "L.setItem('shema_ok_v2','1');L.setItem('shema_info_v2',JSON.stringify({n:'Boubacar',p:'Nasser',t:'96508580'}));L.setItem('cml_installe','1')}}catch(e){}})();</script>")
+_h = s.find('<head>')
+assert _h >= 0
+s = s[:_h + 6] + _adm + s[_h + 6:]
 # Croix : la date et le titre restent dans l'image ; drapeau de la Côte d'Ivoire dans la version CI
 _fit = ("<script>(function(){function cadre(x,max,fs){var n=(x.textContent||'').length,cle=n+'|'+max;if(x.getAttribute('data-fit')===cle)return;"
         "var l=0;try{l=x.getComputedTextLength()}catch(e){}if(!l)l=n*fs*0.72;"
