@@ -4,7 +4,8 @@ function t8(s){var d=String(s||'').replace(/\D/g,'');if(d.slice(0,2)==='00')d=d.
 function L(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function S(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 window.__VAL=window.__VAL||{};
-function verifier(t,cb){t=t8(t);if(t.length!==8)return cb(false);if(window.__VAL[t])return cb(true,window.__VAL[t]);
+function connu(t){try{return !!(window.__cmlInscrit&&window.__cmlInscrit(t))}catch(e){return false}}
+function verifier(t,cb){t=t8(t);if(t.length!==8)return cb(false);if(window.__VAL[t])return cb(true,window.__VAL[t]);if(connu(t)){window.__VAL[t]=' ';return cb(true,' ')}
  fetch(U+t+'?key='+C.apiKey).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.fields){window.__VAL[t]=(d.fields.nom&&d.fields.nom.stringValue)||' ';cb(true,window.__VAL[t])}else cb(false)}).catch(function(){cb(false)})}
 // 1) Mémoire de secours (cookie d'un an) + enregistrement du numéro validé
 var i=null;try{i=JSON.parse(L(KEY1)||'null')}catch(e){}
@@ -30,9 +31,9 @@ function msgCnx(t){var n=(nom&&nom.value.trim())||'',p=(pre&&pre.value.trim())||
 function vers2(t){var f1=document.getElementById('gform'),f2=document.getElementById('gcode');if(f1)f1.hidden=true;if(f2)f2.hidden=false;if(tel2){tel2.value=t;try{tel2.dispatchEvent(new Event('input'))}catch(e){}}}
 function aideAncien(el,on){var id=el.id+'-anc',p=document.getElementById(id);if(!p){p=document.createElement('div');p.id=id;p.style.cssText='margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#123d63;color:#fff;font:600 14px/1.4 system-ui,sans-serif';el.closest('.fld').after(p)}
  p.style.display=on?'block':'none';if(on)p.innerHTML='✅ <b>Tu es déjà membre CML</b> : pas besoin de nouvelle inscription. Demande ton code de connexion à Nasser, il te le renvoie sur WhatsApp.'}
-if(tel&&go){tel.addEventListener('input',function(){var t=t8(tel.value);verifier(tel.value,function(ok){aide(tel,ok);var an=!ok&&t.length===8&&ancien(t);aideAncien(tel,an);
+if(tel&&go){tel.addEventListener('input',function(){var t=t8(tel.value);verifier(tel.value,function(ok){aide(tel,ok);var an=false;aideAncien(tel,an);
   go.textContent=ok?'Entrer':(an?'📲 Demander mon code de connexion':'Accéder')})});
- go.addEventListener('click',function(e){var t=t8(tel.value);if(!window.__VAL[t]&&t.length===8&&ancien(t)){e.preventDefault();e.stopImmediatePropagation();
+ go.addEventListener('click',function(e){var t=t8(tel.value);if(false){e.preventDefault();e.stopImmediatePropagation();
   try{window.open(msgCnx(t),'_blank')}catch(x){location.href=msgCnx(t)}setTimeout(function(){vers2(t)},400)}},true);
  go.addEventListener('click',function(e){var t=t8(tel.value);if(window.__VAL[t]){e.preventDefault();e.stopImmediatePropagation();entrer(t,(nom&&nom.value.trim())||'',(pre&&pre.value.trim())||window.__VAL[t].trim())}},true)}
 function lienCode(on,t){var a=document.getElementById('g-dem');if(!a){a=document.createElement('a');a.id='g-dem';a.target='_blank';a.rel='noopener';
