@@ -94,6 +94,16 @@ s = s[:j] + ('<script>(function(a){if(!a||!a.ci||!a.ci.length)return;var s=windo
              's.split(";").forEach(function(e){var p=e.split("~");k[p[0]+"~"+p[1]]=1});'
              'a.ci.forEach(function(e){var p=e.split("~");if(p.length>=3&&!k[p[0]+"~"+p[1]]){s+=(s?";":"")+e;k[p[0]+"~"+p[1]]=1}});'
              'window.RCI_MAJ=s})(window.__RES)</script>') + s[j:]
+# Croix : le titre du bas reste toujours dans son cadre (VIP, Côte d'Ivoire...)
+_fit = ("<script>(function(){function ajuster(){var c=document.getElementById('croix');if(!c)return;"
+        "[].forEach.call(c.querySelectorAll('text'),function(x){if(x.getAttribute('y')!=='851')return;var n=(x.textContent||'').length;"
+        "if(n>18){if(x.getAttribute('data-fit')===String(n))return;x.setAttribute('data-fit',String(n));x.setAttribute('font-size','40');x.setAttribute('textLength','470');x.setAttribute('lengthAdjust','spacingAndGlyphs')}"
+        "else if(x.hasAttribute('data-fit')){x.removeAttribute('data-fit');x.setAttribute('font-size','46');x.removeAttribute('textLength');x.removeAttribute('lengthAdjust')}})}"
+        "function go(){var c=document.getElementById('croix');if(!c)return setTimeout(go,300);ajuster();"
+        "try{new MutationObserver(ajuster).observe(c,{childList:true,subtree:true,characterData:true})}catch(e){}}"
+        "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script>")
+_i = s.rfind('</body>')
+s = s[:_i] + _fit + s[_i:]
 # Anciens membres (liste INSCRITS) : connus du script de connexion
 _o = "function inscrit(t){var d=t8(t);"
 assert s.count(_o) == 1, 'inscrit() introuvable'
