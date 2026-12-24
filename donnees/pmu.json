@@ -4,13 +4,13 @@
   "course": "VINCENNES – PRIX DU GARD",
   "info": [
    "Réunion 1 · Course 5",
-   "18 partants",
+   "17 partants",
    "Attelé · 2100 m",
    "Allocation 59 000 €",
    "Départ 15h15 (heure du Niger)"
   ],
   "fermeture": "Fermeture des kiosques PMU Niger : e 25/12 vers 15h10",
-  "nonPartant": "Aucun",
+  "nonPartant": "8",
   "chevaux": [
    {
     "n": 1,
@@ -53,12 +53,6 @@
     "nom": "IZIJAL",
     "perf": "1a4a9a0a0a0a7a9a1a3a",
     "dr": "D. THOMAIN"
-   },
-   {
-    "n": 8,
-    "nom": "HOLLYWOOD BOND",
-    "perf": "0a0a0a3a2a1a7a0a(25)1a",
-    "dr": "E. DE JESUS"
    },
    {
     "n": 9,
@@ -121,8 +115,26 @@
     "dr": "A. COLLETTE"
    }
   ],
-  "inter": [],
-  "tocard": null,
+  "inter": [
+   {
+    "s": "Cotes PMU (favoris)",
+    "l": [
+     13,
+     3,
+     12,
+     15,
+     16,
+     6,
+     10,
+     17
+    ]
+   }
+  ],
+  "tocard": {
+   "n": 17,
+   "nom": "IDEAL DE NGANDA",
+   "txt": "Tocard choisi automatiquement : cote 17.0/1 et bonne musique (2a0a7a3a2a2a0a)."
+  },
   "source": "PMU"
  },
  "resultats": [
