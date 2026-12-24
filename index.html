@@ -5180,7 +5180,7 @@ body.ci-mode #poster .medal.c .flag::after{display:none}
       '<div class="eli-bx"><h4>➗ Division</h4><p>'+(chif.replace(/^0+/,'')||'0')+' ÷ '+n1+' = '+entTxt+','+dec.slice(0,4)+'…</p></div>'+
       '<div class="eli-bx"><h4>🎱 Les 5 boules</h4><div class="eli-bl">'+B.map(function(p){return '<span>'+pad(p)+'</span>'}).join('')+'</div><p>Résultat de la division découpé en paires (01 à 90)</p>'+
       '<div class="eli-act"><button type="button" class="eli-cp" id="eli-cp">📋 Copier</button><a class="eli-wa" id="eli-wa" target="_blank" rel="noopener">Partager sur WhatsApp</a></div></div>';
-    var txt='🎟️ *Index E-Lotto :* '+codeTxt+'\n🔤 '+IDX.map(function(x){return x.c.toUpperCase()+'='+pad(x.v)}).join(' · ')+'\n\n🎯 *Nap2 :* '+paires.join(' - ')+'\n🏆 *Nap1 :* '+pad(n1)+'\n🎱 *5 boules :* '+B.map(pad).join(' - ')+'\n\n🍀 Bonne chance, à bientôt.\n*Équipe Calcul Matrice Loto*';
+    var txt='🎟️ *Index E-Lotto :* '+codeTxt+'\n\n🎯 *Nap2 :* '+paires.join(' - ')+'\n🏆 *Nap1 :* '+chif.split('').join('+')+' = '+som+(som>90?' (−90 = '+pad(n1)+')':'')+'\n🎱 *5 boules :* '+B.map(pad).join(' - ')+'\n\n🍀 Bonne chance, à bientôt.\n*Équipe Calcul Matrice Loto*';
     $('eli-wa').href='https://api.whatsapp.com/send?text='+encodeURIComponent(txt);
     $('eli-cp').onclick=function(){var t=this;var ok=function(){t.textContent='✅ Copié';setTimeout(function(){t.textContent='📋 Copier'},1500)};
       if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,function(){prompt('Copie ce texte :',txt)});else prompt('Copie ce texte :',txt)};
