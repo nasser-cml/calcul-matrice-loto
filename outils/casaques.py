@@ -15,28 +15,32 @@ var PAL=[['#0b2c8f','#ffffff'],['#d7261e','#ffd400'],['#ffffff','#0b8a3e'],['#ff
  ['#0b8a3e','#ffffff'],['#f28c00','#0b2c8f'],['#111111','#ff2f6d'],['#e91e63','#ffffff'],['#8b5a2b','#ffe08a'],['#00a19a','#111111'],
  ['#ffffff','#d7261e'],['#3949ab','#ff9800'],['#c62828','#ffffff'],['#9e9e9e','#0b2c8f'],['#ffeb3b','#7a1fa2'],['#004d40','#ffd400'],
  ['#ff7043','#111111'],['#5d4037','#80deea']];
-var BODY='M30 14 L42 9 Q50 19 58 9 L70 14 L93 35 L80 49 L71 41 L71 93 L29 93 L29 41 L20 49 L7 35 Z';
+var BODY='M39 33 L61 33 L76 39 L93 76 L83 81 L71 55 L69 95 L31 95 L29 55 L17 81 L7 76 L24 39 Z';
+var MANCHES='M61 33 L76 39 L93 76 L83 81 L71 55 L69 45 Z M39 33 L24 39 L7 76 L17 81 L29 55 L31 45 Z';
+var TOQUE='M37 27 Q37 7 50 7 Q63 7 63 27 Z';
 function motif(k,c){switch(k){
- case 1:return '<g fill="'+c+'"><rect x="29" y="0" width="7" height="100"/><rect x="43" y="0" width="7" height="100"/><rect x="57" y="0" width="7" height="100"/></g>';
- case 2:return '<g fill="'+c+'"><rect x="0" y="30" width="100" height="9"/><rect x="0" y="52" width="100" height="9"/><rect x="0" y="74" width="100" height="9"/></g>';
- case 3:return '<path d="M22 22 L36 14 L82 92 L66 100 Z" fill="'+c+'"/>';
- case 4:return '<path d="M50 24 L55 37 L69 37 L58 45 L62 58 L50 50 L38 58 L42 45 L31 37 L45 37 Z" fill="'+c+'"/>';
- case 5:return '<g fill="'+c+'"><path d="M36 40 L43 50 L36 60 L29 50Z"/><path d="M50 40 L57 50 L50 60 L43 50Z"/><path d="M64 40 L71 50 L64 60 L57 50Z"/><path d="M43 62 L50 72 L43 82 L36 72Z"/><path d="M57 62 L64 72 L57 82 L50 72Z"/></g>';
- case 6:return '<g fill="'+c+'"><rect x="50" y="0" width="50" height="52"/><rect x="0" y="52" width="50" height="48"/></g>';
- case 7:return '<path d="M29 40 L50 60 L71 40 L71 52 L50 72 L29 52 Z" fill="'+c+'"/>';
- case 8:return '<g fill="'+c+'"><circle cx="38" cy="32" r="4.5"/><circle cx="62" cy="32" r="4.5"/><circle cx="36" cy="80" r="4.5"/><circle cx="64" cy="80" r="4.5"/><circle cx="50" cy="86" r="4"/></g>';
- case 9:return '<g fill="'+c+'"><path d="M24 18 L36 12 L82 90 L70 98Z"/><path d="M76 18 L64 12 L18 90 L30 98Z"/></g>';
+ case 1:return '<g fill="'+c+'"><rect x="33" y="30" width="7" height="70"/><rect x="47" y="30" width="7" height="70"/><rect x="61" y="30" width="7" height="70"/></g>';
+ case 2:return '<g fill="'+c+'"><rect x="0" y="44" width="100" height="8"/><rect x="0" y="62" width="100" height="8"/><rect x="0" y="80" width="100" height="8"/></g>';
+ case 3:return '<path d="M28 36 L40 32 L78 98 L64 100 Z" fill="'+c+'"/>';
+ case 4:return '<path d="M50 40 L54.5 51 L66 51 L57 58 L60.5 69 L50 62 L39.5 69 L43 58 L34 51 L45.5 51 Z" fill="'+c+'"/>';
+ case 5:return '<g fill="'+c+'"><path d="M38 44 L45 54 L38 64 L31 54Z"/><path d="M50 44 L57 54 L50 64 L43 54Z"/><path d="M62 44 L69 54 L62 64 L55 54Z"/><path d="M44 66 L51 76 L44 86 L37 76Z"/><path d="M56 66 L63 76 L56 86 L49 76Z"/></g>';
+ case 6:return '<g fill="'+c+'"><rect x="50" y="0" width="50" height="62"/><rect x="0" y="62" width="50" height="40"/></g>';
+ case 7:return '<path d="M29 46 L50 64 L71 46 L71 58 L50 76 L29 58 Z" fill="'+c+'"/>';
+ case 8:return '<g fill="'+c+'"><circle cx="40" cy="44" r="4"/><circle cx="60" cy="44" r="4"/><circle cx="50" cy="54" r="4"/><circle cx="40" cy="64" r="4"/><circle cx="60" cy="64" r="4"/></g>';
+ case 9:return '<g fill="'+c+'"><path d="M30 38 L40 33 L72 94 L62 98Z"/><path d="M70 38 L60 33 L28 94 L38 98Z"/></g>';
  case 10:return '<rect x="50" y="0" width="50" height="100" fill="'+c+'"/>';
- case 11:return '<g fill="'+c+'"><path d="M70 14 L93 35 L80 49 L71 41Z"/><path d="M30 14 L7 35 L20 49 L29 41Z"/><rect x="0" y="84" width="100" height="10"/></g>';
- default:return '<path d="M70 14 L93 35 L80 49 L71 41Z M30 14 L7 35 L20 49 L29 41Z" fill="'+c+'"/>'}}
+ case 11:return '<g fill="'+c+'"><rect x="0" y="52" width="100" height="14"/></g>';
+ default:return ''}}
 var CACHE={};
-function svg(n){n=+n;if(CACHE[n])return CACHE[n];var i=(n-1+200)%PAL.length,p=PAL[i],k=(n-1+200)%12;
+function svg(n){n=+n;if(CACHE[n])return CACHE[n];var i=(n-1+200)%PAL.length,p=PAL[i],k=(n-1+200)%12,
+  mc=(k===0||k===4||k===8||k===11)?p[1]:p[0],tq=(k%3===0)?p[1]:p[0];
  var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><clipPath id="c"><path d="'+BODY+'"/></clipPath></defs>'+
-  '<path d="'+BODY+'" fill="'+p[0]+'"/><g clip-path="url(#c)">'+motif(k,p[1])+'</g>'+
+  '<path d="'+BODY+'" fill="'+p[0]+'"/><g clip-path="url(#c)">'+motif(k,p[1])+'<path d="'+MANCHES+'" fill="'+mc+'"/>'+(k===5||k===8?'<g fill="'+p[0]+'"><circle cx="80" cy="62" r="3.5"/><circle cx="20" cy="62" r="3.5"/></g>':'')+'</g>'+
   '<path d="'+BODY+'" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/>'+
-  '<path d="M42 9 Q50 19 58 9" fill="none" stroke="#111" stroke-width="2.4"/>'+
-  '<circle cx="50" cy="61" r="20" fill="#fff" stroke="#111" stroke-width="2"/>'+
-  '<text x="50" y="'+(n>9?70:71.5)+'" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="'+(n>9?25:30)+'" fill="#111">'+n+'</text></svg>';
+  '<path d="'+TOQUE+'" fill="'+tq+'" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/>'+
+  '<path d="M35 27 L67 27 L71 31 L35 31 Z" fill="'+(tq===p[0]?p[1]:p[0])+'" stroke="#111" stroke-width="2" stroke-linejoin="round"/>'+
+  '<circle cx="50" cy="77" r="14.5" fill="#fff" stroke="#111" stroke-width="2"/>'+
+  '<text x="50" y="'+(n>9?83.5:85)+'" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="'+(n>9?18:22)+'" fill="#111">'+n+'</text></svg>';
  return CACHE[n]='url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)+'")'}
 window.__casaque=svg;
 var SEL='.pmu .pc-n,.pb span,.pr > span,.cas-n';
