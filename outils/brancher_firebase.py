@@ -96,16 +96,21 @@ s = s[:j] + ('<script>(function(a){if(!a||!a.ci||!a.ci.length)return;var s=windo
              's.split(";").forEach(function(e){var p=e.split("~");k[p[0]+"~"+p[1]]=1});'
              'a.ci.forEach(function(e){var p=e.split("~");if(p.length>=3&&!k[p[0]+"~"+p[1]]){s+=(s?";":"")+e;k[p[0]+"~"+p[1]]=1}});'
              'window.RCI_MAJ=s})(window.__RES)</script>') + s[j:]
-# Croix : le titre du bas reste toujours dans son cadre (VIP, Côte d'Ivoire...)
-_fit = ("<script>(function(){function ajuster(){var c=document.getElementById('croix');if(!c)return;"
-        "[].forEach.call(c.querySelectorAll('text'),function(x){if(x.getAttribute('y')!=='851')return;var n=(x.textContent||'').length;"
-        "if(n>18){if(x.getAttribute('data-fit')===String(n))return;x.setAttribute('data-fit',String(n));x.setAttribute('font-size','40');x.setAttribute('textLength','470');x.setAttribute('lengthAdjust','spacingAndGlyphs')}"
-        "else if(x.hasAttribute('data-fit')){x.removeAttribute('data-fit');x.setAttribute('font-size','46');x.removeAttribute('textLength');x.removeAttribute('lengthAdjust')}})}"
+# Croix : la date et le titre restent dans l'image ; drapeau de la Côte d'Ivoire dans la version CI
+_fit = ("<script>(function(){function cadre(x,max,fs){var n=(x.textContent||'').length,cle=n+'|'+max;if(x.getAttribute('data-fit')===cle)return;"
+        "var l=0;try{l=x.getComputedTextLength()}catch(e){}if(!l)l=n*fs*0.72;"
+        "x.removeAttribute('textLength');x.removeAttribute('lengthAdjust');if(l>max){x.setAttribute('textLength',String(max));x.setAttribute('lengthAdjust','spacingAndGlyphs')}x.setAttribute('data-fit',cle)}"
+        "function ajuster(){var c=document.getElementById('croix');if(!c)return;var ci=/IVOIRE/i.test(c.textContent||'');"
+        "[].forEach.call(c.querySelectorAll('text'),function(x){var y=x.getAttribute('y');if(y==='82'){x.setAttribute('font-size','42');cadre(x,540,42)}else if(y==='851'){x.setAttribute('font-size','42');cadre(x,476,42)}});"
+        "var bd=c.querySelector('.cx-bd'),so=c.querySelector('.cx-sol');if(bd){if(ci)bd.setAttribute('transform','rotate(-90 300 508)');else bd.removeAttribute('transform')}if(so)so.style.display=ci?'none':''}"
         "function go(){var c=document.getElementById('croix');if(!c)return setTimeout(go,300);ajuster();"
-        "try{new MutationObserver(ajuster).observe(c,{childList:true,subtree:true,characterData:true})}catch(e){}}"
+        "try{new MutationObserver(function(){setTimeout(ajuster,0)}).observe(c,{childList:true,subtree:true,characterData:true})}catch(e){}"
+        "document.addEventListener('click',function(){setTimeout(ajuster,60)},true)}"
         "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script>")
 _i = s.rfind('</body>')
 s = s[:_i] + _fit + s[_i:]
+import croix
+s = croix.appliquer(s)
 # Anciens membres (liste INSCRITS) : connus du script de connexion
 _o = "function inscrit(t){var d=t8(t);"
 assert s.count(_o) == 1, 'inscrit() introuvable'

@@ -3562,7 +3562,7 @@ html body nav.menu.cartes.ios:not([data-v=home])>*>.tx{font-size:13px!important;
       '<defs><clipPath id="cxc"><rect width="600" height="900" rx="34"/></clipPath>'+
       '<linearGradient id="cxb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b6fe0"/><stop offset="1" stop-color="#1638a8"/></linearGradient>'+
       '<radialGradient id="cxball" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#6fa0ff"/><stop offset=".55" stop-color="#1d4fd8"/><stop offset="1" stop-color="#0a2378"/></radialGradient></defs>'+
-      '<g clip-path="url(#cxc)"><rect width="600" height="300" fill="#e8742a"/><rect y="300" width="600" height="300" fill="#fafafa"/><rect y="600" width="600" height="300" fill="#1c9a4a"/></g>'+
+      '<g clip-path="url(#cxc)"><rect width="600" height="358" fill="#e8742a"/><rect y="358" width="600" height="300" fill="#fafafa"/><rect y="658" width="600" height="242" fill="#1c9a4a"/></g>'+
       '<rect x="2" y="2" width="596" height="896" rx="33" fill="none" stroke="#f4c542" stroke-width="4"/>'+
       '<g font-family="Arial Black,Arial,sans-serif" font-weight="900" text-anchor="middle" paint-order="stroke" stroke-linejoin="round">'+
       '<text x="300" y="82" font-size="44" fill="#fff" stroke="#000" stroke-width="7">'+esc(dateTxt)+'</text>'+
@@ -3570,19 +3570,19 @@ html body nav.menu.cartes.ios:not([data-v=home])>*>.tx{font-size:13px!important;
       '<text x="159" y="168" font-size="'+(nom.length>8?26:32)+'" fill="#fff">'+esc(nom)+'</text>'+
       '<rect x="306" y="124" width="260" height="66" rx="33" fill="url(#cxb)" stroke="#f4c542" stroke-width="3"/>'+
       '<text x="436" y="168" font-size="30" fill="#fff">N° Tirage '+no+'</text>'+
-      '<circle cx="300" cy="508" r="18" fill="#e8742a"/>'+
-      '<path d="M200 362 L400 654 M400 362 L200 654" stroke="#d42a1e" stroke-width="11" stroke-linecap="round"/>';
+      ''+
+      '<path d="M200 362 L400 654 M400 362 L200 654" stroke="#d42a1e" stroke-width="11" stroke-linecap="round"/>'+'<g class="cx-dr"><clipPath id="cxng"><circle cx="300" cy="508" r="31"/></clipPath><g clip-path="url(#cxng)"><g class="cx-bd"><rect x="268" y="476" width="64" height="22" fill="#e05206"/><rect x="268" y="497" width="64" height="22" fill="#ffffff"/><rect x="268" y="518" width="64" height="22" fill="#0db02b"/></g><circle class="cx-sol" cx="300" cy="508" r="6.5" fill="#e05206"/></g><circle cx="300" cy="508" r="31" fill="none" stroke="#f4c542" stroke-width="4.5"/></g>';
     dg.forEach(function(v,i){s+='<text x="'+P[i][0]+'" y="'+(P[i][1]+40)+'" font-size="112" fill="#ffd93b" stroke="#111" stroke-width="10">'+v+'</text>'});
     if(num!==null){
       s+='<g transform="translate(50 508) rotate(-90)"><text y="-6" font-size="40" fill="#ffd93b" stroke="#111" stroke-width="6">Terminaison '+t+'</text>'+
          '<text y="38" font-size="34" fill="#ffd93b" stroke="#111" stroke-width="6">('+pad(num)+')</text></g>';
-      s+='<g transform="translate(-20 120) scale(1.04 1.04)"><path d="M500 312 L495 286 L512 298 L532 276 L552 298 L569 286 L564 312 Z" fill="#f4c542" stroke="#8a5a08" stroke-width="2.5" stroke-linejoin="round"/>'+
+      s+='<g transform="translate(-20 132) scale(1.04 1.04)"><path d="M500 312 L495 286 L512 298 L532 276 L552 298 L569 286 L564 312 Z" fill="#f4c542" stroke="#8a5a08" stroke-width="2.5" stroke-linejoin="round"/>'+
          '<g fill="#fff3b0" stroke="#8a5a08" stroke-width="1.5"><circle cx="495" cy="284" r="5"/><circle cx="532" cy="273" r="6"/><circle cx="569" cy="284" r="5"/></g>'+
          '<circle cx="532" cy="362" r="44" fill="url(#cxball)" stroke="#0a2378" stroke-width="2"/>'+
          '<circle cx="532" cy="362" r="22" fill="#fff"/><text x="532" y="373" font-size="28" fill="#1638a8" stroke="none">'+pad(num)+'</text></g>';
       if(verrouVIP()){
         s=s.replace('Terminaison '+t+'</text>','Boule VIP</text>').replace('('+pad(num)+')</text>','🔒</text>').replace('stroke="none">'+pad(num)+'</text>','stroke="none" font-size="17">VIP</text>');
-        s+='<g class="vlk-z" style="cursor:pointer" transform="translate(-20 120) scale(1.04 1.04)"><circle cx="532" cy="362" r="50" fill="transparent"/><rect x="440" y="412" width="150" height="34" rx="17" fill="#f4c542" stroke="#8a5a08" stroke-width="2"/>'+
+        s+='<g class="vlk-z" style="cursor:pointer" transform="translate(-20 132) scale(1.04 1.04)"><circle cx="532" cy="362" r="50" fill="transparent"/><rect x="440" y="412" width="150" height="34" rx="17" fill="#f4c542" stroke="#8a5a08" stroke-width="2"/>'+
            '<text x="515" y="435" font-size="15" fill="#1a1200" stroke="none">Cliquez pour voir</text></g>';
       }
     }
@@ -5209,7 +5209,7 @@ body.ci-mode #poster .medal.c .flag::after{display:none}
       if(v){code.value='LT-'+v;st.textContent='✅ Index lu : LT-'+v+'. Vérifie bien les lettres (majuscules et minuscules), corrige si besoin, puis appuie sur Convertir.';convertir();st.textContent='✅ Index lu : LT-'+v+'. Vérifie bien les lettres, corrige si besoin.'}
       else st.textContent='Index non trouvé sur la photo. Rapproche-toi de l’index bleu (en haut à droite) ou écris-le à la main.'})
     .catch(function(){st.textContent='Lecture impossible sur cet appareil. Écris l’index à la main.'})});
-})();</script><script>(function(){function ajuster(){var c=document.getElementById('croix');if(!c)return;[].forEach.call(c.querySelectorAll('text'),function(x){if(x.getAttribute('y')!=='851')return;var n=(x.textContent||'').length;if(n>18){if(x.getAttribute('data-fit')===String(n))return;x.setAttribute('data-fit',String(n));x.setAttribute('font-size','40');x.setAttribute('textLength','470');x.setAttribute('lengthAdjust','spacingAndGlyphs')}else if(x.hasAttribute('data-fit')){x.removeAttribute('data-fit');x.setAttribute('font-size','46');x.removeAttribute('textLength');x.removeAttribute('lengthAdjust')}})}function go(){var c=document.getElementById('croix');if(!c)return setTimeout(go,300);ajuster();try{new MutationObserver(ajuster).observe(c,{childList:true,subtree:true,characterData:true})}catch(e){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script src="firebase-config.js"></script><script>(function(){var T0=Date.now(),C=window.FIREBASE_CONFIG;if(!C||!window.fetch)return;
+})();</script><script>(function(){function cadre(x,max,fs){var n=(x.textContent||'').length,cle=n+'|'+max;if(x.getAttribute('data-fit')===cle)return;var l=0;try{l=x.getComputedTextLength()}catch(e){}if(!l)l=n*fs*0.72;x.removeAttribute('textLength');x.removeAttribute('lengthAdjust');if(l>max){x.setAttribute('textLength',String(max));x.setAttribute('lengthAdjust','spacingAndGlyphs')}x.setAttribute('data-fit',cle)}function ajuster(){var c=document.getElementById('croix');if(!c)return;var ci=/IVOIRE/i.test(c.textContent||'');[].forEach.call(c.querySelectorAll('text'),function(x){var y=x.getAttribute('y');if(y==='82'){x.setAttribute('font-size','42');cadre(x,540,42)}else if(y==='851'){x.setAttribute('font-size','42');cadre(x,476,42)}});var bd=c.querySelector('.cx-bd'),so=c.querySelector('.cx-sol');if(bd){if(ci)bd.setAttribute('transform','rotate(-90 300 508)');else bd.removeAttribute('transform')}if(so)so.style.display=ci?'none':''}function go(){var c=document.getElementById('croix');if(!c)return setTimeout(go,300);ajuster();try{new MutationObserver(function(){setTimeout(ajuster,0)}).observe(c,{childList:true,subtree:true,characterData:true})}catch(e){}document.addEventListener('click',function(){setTimeout(ajuster,60)},true)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script src="firebase-config.js"></script><script>(function(){var T0=Date.now(),C=window.FIREBASE_CONFIG;if(!C||!window.fetch)return;
 function v(x){if(!x)return null;if('stringValue'in x)return x.stringValue;if('integerValue'in x)return Number(x.integerValue);if('doubleValue'in x)return x.doubleValue;
  if('arrayValue'in x)return(x.arrayValue.values||[]).map(v);if('mapValue'in x){var o={},f=x.mapValue.fields||{};for(var k in f)o[k]=v(f[k]);return o}return null}
 function lire(doc){return fetch('https://firestore.googleapis.com/v1/projects/'+C.projectId+'/databases/(default)/documents/public/'+doc+'?key='+C.apiKey)
