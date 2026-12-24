@@ -5224,39 +5224,42 @@ var PAL=[['#0b2c8f','#ffffff'],['#d7261e','#ffd400'],['#ffffff','#0b8a3e'],['#ff
  ['#0b8a3e','#ffffff'],['#f28c00','#0b2c8f'],['#111111','#ff2f6d'],['#e91e63','#ffffff'],['#8b5a2b','#ffe08a'],['#00a19a','#111111'],
  ['#ffffff','#d7261e'],['#3949ab','#ff9800'],['#c62828','#ffffff'],['#9e9e9e','#0b2c8f'],['#ffeb3b','#7a1fa2'],['#004d40','#ffd400'],
  ['#ff7043','#111111'],['#5d4037','#80deea']];
-var BODY='M39 33 L61 33 L76 39 L93 76 L83 81 L71 55 L69 95 L31 95 L29 55 L17 81 L7 76 L24 39 Z';
-var MANCHES='M61 33 L76 39 L93 76 L83 81 L71 55 L69 45 Z M39 33 L24 39 L7 76 L17 81 L29 55 L31 45 Z';
-var TOQUE='M37 27 Q37 7 50 7 Q63 7 63 27 Z';
+var BODY='M33 31 Q50 37 67 31 L80 37 L91 72 L80 76 L71 50 L72 96 L28 96 L29 50 L20 76 L9 72 L20 37 Z';
+var MANCHES='M67 31 L80 37 L91 72 L80 76 L71 50 L70 40 Z M33 31 L20 37 L9 72 L20 76 L29 50 L30 40 Z';
+var TOQUE='M37 27 Q36 7 51 7 Q63 7 64 20 L77 22 Q78 27 64 27 Z';
 function motif(k,c){switch(k){
- case 1:return '<g fill="'+c+'"><rect x="33" y="30" width="7" height="70"/><rect x="47" y="30" width="7" height="70"/><rect x="61" y="30" width="7" height="70"/></g>';
- case 2:return '<g fill="'+c+'"><rect x="0" y="44" width="100" height="8"/><rect x="0" y="62" width="100" height="8"/><rect x="0" y="80" width="100" height="8"/></g>';
- case 3:return '<path d="M28 36 L40 32 L78 98 L64 100 Z" fill="'+c+'"/>';
- case 4:return '<path d="M50 40 L54.5 51 L66 51 L57 58 L60.5 69 L50 62 L39.5 69 L43 58 L34 51 L45.5 51 Z" fill="'+c+'"/>';
- case 5:return '<g fill="'+c+'"><path d="M38 44 L45 54 L38 64 L31 54Z"/><path d="M50 44 L57 54 L50 64 L43 54Z"/><path d="M62 44 L69 54 L62 64 L55 54Z"/><path d="M44 66 L51 76 L44 86 L37 76Z"/><path d="M56 66 L63 76 L56 86 L49 76Z"/></g>';
- case 6:return '<g fill="'+c+'"><rect x="50" y="0" width="50" height="62"/><rect x="0" y="62" width="50" height="40"/></g>';
- case 7:return '<path d="M29 46 L50 64 L71 46 L71 58 L50 76 L29 58 Z" fill="'+c+'"/>';
- case 8:return '<g fill="'+c+'"><circle cx="40" cy="44" r="4"/><circle cx="60" cy="44" r="4"/><circle cx="50" cy="54" r="4"/><circle cx="40" cy="64" r="4"/><circle cx="60" cy="64" r="4"/></g>';
- case 9:return '<g fill="'+c+'"><path d="M30 38 L40 33 L72 94 L62 98Z"/><path d="M70 38 L60 33 L28 94 L38 98Z"/></g>';
+ case 1:return '<g fill="'+c+'"><rect x="33" y="30" width="8" height="70"/><rect x="47" y="30" width="8" height="70"/><rect x="61" y="30" width="8" height="70"/></g>';
+ case 2:return '<g fill="'+c+'"><rect x="0" y="46" width="100" height="9"/><rect x="0" y="66" width="100" height="9"/><rect x="0" y="86" width="100" height="9"/></g>';
+ case 3:return '<path d="M26 34 L40 30 L80 100 L64 100 Z" fill="'+c+'"/>';
+ case 4:return '<path d="M50 44 L55.5 57 L69 57 L58 65 L62 78 L50 70 L38 78 L42 65 L31 57 L44.5 57 Z" fill="'+c+'"/>';
+ case 5:return '<g fill="'+c+'"><path d="M39 44 L46 55 L39 66 L32 55Z"/><path d="M53 44 L60 55 L53 66 L46 55Z"/><path d="M61 66 L68 77 L61 88 L54 77Z"/><path d="M46 66 L53 77 L46 88 L39 77Z"/></g>';
+ case 6:return '<g fill="'+c+'"><rect x="50" y="0" width="50" height="64"/><rect x="0" y="64" width="50" height="40"/></g>';
+ case 7:return '<path d="M29 48 L50 66 L71 48 L71 61 L50 79 L29 61 Z" fill="'+c+'"/>';
+ case 8:return '<g fill="'+c+'"><circle cx="40" cy="48" r="4.5"/><circle cx="60" cy="48" r="4.5"/><circle cx="50" cy="62" r="4.5"/><circle cx="40" cy="76" r="4.5"/><circle cx="60" cy="76" r="4.5"/><circle cx="50" cy="89" r="4.5"/></g>';
+ case 9:return '<g fill="'+c+'"><path d="M28 38 L39 33 L74 96 L63 100Z"/><path d="M72 38 L61 33 L26 96 L37 100Z"/></g>';
  case 10:return '<rect x="50" y="0" width="50" height="100" fill="'+c+'"/>';
- case 11:return '<g fill="'+c+'"><rect x="0" y="52" width="100" height="14"/></g>';
+ case 11:return '<rect x="0" y="58" width="100" height="16" fill="'+c+'"/>';
  default:return ''}}
 var CACHE={};
 function svg(n){n=+n;if(CACHE[n])return CACHE[n];var i=(n-1+200)%PAL.length,p=PAL[i],k=(n-1+200)%12,
   mc=(k===0||k===4||k===8||k===11)?p[1]:p[0],tq=(k%3===0)?p[1]:p[0];
- var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><clipPath id="c"><path d="'+BODY+'"/></clipPath></defs>'+
-  '<path d="'+BODY+'" fill="'+p[0]+'"/><g clip-path="url(#c)">'+motif(k,p[1])+'<path d="'+MANCHES+'" fill="'+mc+'"/>'+(k===5||k===8?'<g fill="'+p[0]+'"><circle cx="80" cy="62" r="3.5"/><circle cx="20" cy="62" r="3.5"/></g>':'')+'</g>'+
-  '<path d="'+BODY+'" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/>'+
-  '<path d="'+TOQUE+'" fill="'+tq+'" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/>'+
-  '<path d="M35 27 L67 27 L71 31 L35 31 Z" fill="'+(tq===p[0]?p[1]:p[0])+'" stroke="#111" stroke-width="2" stroke-linejoin="round"/>'+
-  '<circle cx="50" cy="77" r="14.5" fill="#fff" stroke="#111" stroke-width="2"/>'+
-  '<text x="50" y="'+(n>9?83.5:85)+'" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="'+(n>9?18:22)+'" fill="#111">'+n+'</text></svg>';
+ var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><clipPath id="c"><path d="'+BODY+'"/></clipPath>'+
+  '<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>'+
+  '<path d="'+BODY+'" fill="'+p[0]+'"/><g clip-path="url(#c)">'+motif(k,p[1])+'<path d="'+MANCHES+'" fill="'+mc+'"/>'+
+  (k===5||k===8?'<g fill="'+p[0]+'"><circle cx="81" cy="62" r="3.5"/><circle cx="19" cy="62" r="3.5"/></g>':'')+'<path d="'+BODY+'" fill="url(#g)"/></g>'+
+  '<path d="'+BODY+'" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linejoin="round"/>'+
+  '<path d="'+TOQUE+'" fill="'+tq+'" stroke="#1a1a1a" stroke-width="2.2" stroke-linejoin="round"/>'+
+  '<path d="M37 27 Q36 7 51 7 Q63 7 64 20 L77 22 Q78 27 64 27 Z" fill="url(#g)"/></svg>';
  return CACHE[n]='url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)+'")'}
 window.__casaque=svg;
 var SEL='.pmu .pc-n,.pb span,.pr > span,.cas-n';
 function deco(){var L=document.querySelectorAll(SEL);for(var j=0;j<L.length;j++){var e=L[j],t=(e.textContent||'').trim();if(!/^\d{1,2}$/.test(t))continue;
   if(e.getAttribute('data-cas')===t)continue;e.setAttribute('data-cas',t);e.classList.add('cas');
-  e.style.setProperty('background',svg(t)+' center/contain no-repeat','important');
-  ['color:transparent','text-shadow:none','box-shadow:none','border-radius:0'].forEach(function(x){var i=x.indexOf(':');e.style.setProperty(x.slice(0,i),x.slice(i+1),'important')});
+  var w=e.offsetWidth||40;if(w<30)w=30;var lab=e.classList.contains('cas-on')?'#1f9d55':'#0d1b3d';
+  e.style.setProperty('background',svg(t)+' center top/auto 64% no-repeat,linear-gradient('+lab+','+lab+') center bottom/100% 34% no-repeat','important');
+  ['color:#fff','text-shadow:none','box-shadow:none','border-radius:7px','align-items:flex-end','justify-content:center','padding:0 0 '+Math.round(w*0.04)+'px 0',
+   'height:'+Math.round(w*1.45)+'px','min-height:'+Math.round(w*1.45)+'px','width:'+w+'px','min-width:'+w+'px','font-size:'+Math.round(w*0.4)+'px','line-height:1',
+   'font-family:Arial Black,Arial,sans-serif','font-weight:900','vertical-align:middle','overflow:hidden'].forEach(function(x){var i=x.indexOf(':');e.style.setProperty(x.slice(0,i),x.slice(i+1),'important')});
 }}
 var f=0;function plan(){if(f)return;f=1;(window.requestAnimationFrame||setTimeout)(function(){f=0;deco()})}
 function go(){deco();try{new MutationObserver(plan).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(e){}}
