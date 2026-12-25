@@ -33,9 +33,12 @@ html body nav.menu.cartes button.tdj-m{--tg:linear-gradient(160deg,#ff9a3c,#a33a
 SCRIPT = r'''<script>(function(){
 var J=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
 function z(n){return (n<10?'0':'')+n}
-function calc(){var R=(window.__R||[]).slice().sort(function(a,b){return a.d<b.d?1:-1});if(!R.length)return null;
-  var best=null;for(var t=0;t<10;t++){var k=-1;for(var i=0;i<R.length;i++){if(R[i].n.some(function(b){return b%10===t})){k=i;break}}
-    if(k<0)k=R.length;if(!best||k>best.k)best={t:t,k:k,e:R[k]}}
+function calc(){var nj=jour(),hj=nj.getHours(),ij=nj.getFullYear()+'-'+z(nj.getMonth()+1)+'-'+z(nj.getDate());
+  var R=(window.__R||[]).filter(function(e){return e.d<ij||(e.d===ij&&hj>=18)}).slice().sort(function(a,b){return a.d<b.d?1:-1});if(!R.length)return null;
+  var A=R.slice().reverse(),last={},ch=null;function G(b){return b%10}
+  function pick(i){var bt=null,bk=-1;for(var t=0;t<10;t++){var k=(t in last)?i-last[t]:i+1;if(k>bk){bk=k;bt=t}}return bt}
+  A.forEach(function(e,i){e.n.forEach(function(b){last[G(b)]=i});if(ch===null||e.n.some(function(b){return G(b)===ch}))ch=pick(i)});
+  var kk=(ch in last)?A.length-1-last[ch]:A.length,best={t:ch,k:kk,e:kk<R.length?R[kk]:null};
   var boules=[];for(var b=(best.t||10);b<=90;b+=10){var g=-1;for(var i=0;i<R.length;i++){if(R[i].n.indexOf(b)>=0){g=i;break}}boules.push({b:b,g:g<0?R.length:g})}
   var der=best.e?best.e.n.filter(function(b){return b%10===best.t}):[],dd=best.e?new Date(best.e.d+'T12:00:00'):null;
   return {t:best.t,k:best.k,der:der,dd:dd,boules:boules,last:R[0]}}
@@ -64,7 +67,7 @@ function image(c,jl){var W=840,H=1620,cv=document.createElement('canvas');cv.wid
   return cv}
 function rendre(){var box=document.getElementById('tdj-app');if(!box)return;var c=calc();
   if(!c){box.innerHTML='<p style="text-align:center;padding:30px 10px">Résultats Loto Niger en cours de chargement…</p>';return}
-  var j=jour(),jl=J[j.getDay()]+' '+j.getDate()+' '+['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][j.getMonth()]+' '+j.getFullYear();jl=jl.charAt(0).toUpperCase()+jl.slice(1);
+  var j=jour();if(j.getHours()>=18)j=new Date(j.getTime()+864e5);var jl=J[j.getDay()]+' '+j.getDate()+' '+['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][j.getMonth()]+' '+j.getFullYear();jl=jl.charAt(0).toUpperCase()+jl.slice(1);
   var h='<div class="td-w"><h2>🎯 TERMINAISON DU JOUR</h2><div class="td-st">🇳🇪 Loto Niger · '+jl+'</div>'+
    '<div class="td-top"><div class="td-l">Terminaison</div><div class="td-n">'+c.t+'</div><div class="td-d">absente depuis <b>'+c.k+' tirage'+(c.k>1?'s':'')+'</b>'+
    (c.dd?'<br>dernière sortie : '+c.der.map(z).join(' ')+', '+J[c.dd.getDay()]+' '+z(c.dd.getDate())+'/'+z(c.dd.getMonth()+1):'')+'</div></div>'+
