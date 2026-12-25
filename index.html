@@ -16,7 +16,7 @@
 #eli .eli-act{display:flex;gap:8px;margin-top:8px}#eli .eli-act>*{flex:1;padding:12px;border-radius:12px;border:0;font:800 15px system-ui,sans-serif;text-align:center;text-decoration:none}
 #eli .eli-cp{background:#2b3a55;color:#fff}#eli .eli-wa{background:#1f9d55;color:#fff}
 </style><style>.rj-act{display:flex;gap:8px;margin-top:12px}.rj-act>*{flex:1;padding:13px;border-radius:12px;border:0;font:800 15px system-ui,sans-serif;text-align:center;text-decoration:none}
-.rj-cp{background:#2b3a55;color:#fff}.rj-wa{background:#1f9d55;color:#fff}</style></head><body>
+.rj-cp{background:#2b3a55;color:#fff}.rj-wa{background:#1f9d55;color:#fff}</style><script>window.__CLIQ0={"iso": "2026-12-25", "manuel": true, "date": "Vendredi 25 décembre 2026", "course": "Paris-Vincennes", "info": ["Attelé", "R1 C5", "2 100 m", "Départ 15h15", "18 partants"], "fermeture": {"pmu": "15h00", "loto": "15h00"}, "np": [8], "selection": [7, 9, 13, 18, 5, 2, 1, 3], "outsiders": [17, 15, 10, 14], "tocards": [11, 13, 16], "surprises": [4, 6], "favori": [7], "note": 5};</script></head><body>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -3814,9 +3814,9 @@ try{window.__PMUG=PMU}catch(e){}
     note:5,
     fermeture:{pmu:'15h00',loto:'15h00'}
   };
-  (function(){
+  window.__cliRendre=function(CLIQUE){
     var box=document.getElementById('cli-app');if(!box)return;
-    var C=CLIQUE,NOM={};
+    var C=CLIQUE,NOM={};if(C.noms)for(var k in C.noms)NOM[+k]=C.noms[k];
     try{if(typeof PMU!=='undefined'&&PMU.date===C.date)PMU.chevaux.forEach(function(h){NOM[h.n]=h.nom})}catch(e){}
     function e(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
     function p2(n){return (n<10?'0':'')+n}
@@ -3841,7 +3841,8 @@ try{window.__PMUG=PMU}catch(e){}
     h+='<a class="cl-wa" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text='+encodeURIComponent(wa)+'">📲 Partager sur WhatsApp</a>';
     box.innerHTML=h;
     box.querySelector('.cl-cp').onclick=function(){var b=this,ok=function(){b.textContent='✅ Copié';setTimeout(function(){b.textContent='📋 Copier le message'},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(wa).then(ok,function(){prompt('Copie ce texte :',wa)});else prompt('Copie ce texte :',wa)};
-  })();
+  };
+  window.__cliRendre(window.__CLIQ0&&window.__CLIQ0.selection?window.__CLIQ0:CLIQUE);
 
 
   // ===== Ordre du menu principal : réglé par Nasser (appui long + glisser), le même pour tout le monde =====
@@ -5291,6 +5292,10 @@ function rendre(d){var box=document.getElementById('rej-app');if(!box||!window._
   else if(!box.querySelector('.rj-act'))boutons(box,texteAuto(box,jl))}
 window.__rejRendre=rendre;
 function go(){rendre(DEF);try{fetch('https://raw.githubusercontent.com/nasser-cml/calcul-matrice-loto/main/donnees/rejetees.json?t='+Math.floor(Date.now()/300000),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&(!DEF||d.iso!==DEF.iso||JSON.stringify(d)!==JSON.stringify(DEF)))rendre(d)}).catch(function(){})}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script>(function(){
+function go(){try{fetch('https://raw.githubusercontent.com/nasser-cml/calcul-matrice-loto/main/donnees/clique.json?t='+Math.floor(Date.now()/300000),{cache:'no-store'})
+ .then(function(r){return r.ok?r.json():null}).then(function(d){var a=window.__CLIQ0||{};
+  if(d&&d.iso&&d.selection&&(d.iso>(a.iso||'')||(d.iso===a.iso&&JSON.stringify(d)!==JSON.stringify(a)))&&window.__cliRendre){window.__CLIQ0=d;window.__cliRendre(d)}}).catch(function(){})}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><style>
 #noel{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;overflow:hidden;
  background:radial-gradient(ellipse at 50% 30%,#1b3a6b 0%,#0b1630 55%,#050a18 100%);opacity:0;transition:opacity .6s}

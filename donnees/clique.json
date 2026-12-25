@@ -1,0 +1,14 @@
+{
+ "iso": "2026-12-25", "manuel": true,
+ "date": "Vendredi 25 décembre 2026",
+ "course": "Paris-Vincennes",
+ "info": ["Attelé", "R1 C5", "2 100 m", "Départ 15h15", "18 partants"],
+ "fermeture": {"pmu": "15h00", "loto": "15h00"},
+ "np": [8],
+ "selection": [7, 9, 13, 18, 5, 2, 1, 3],
+ "outsiders": [17, 15, 10, 14],
+ "tocards": [11, 13, 16],
+ "surprises": [4, 6],
+ "favori": [7],
+ "note": 5
+}

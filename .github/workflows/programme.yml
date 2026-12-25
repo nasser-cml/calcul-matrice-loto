@@ -16,6 +16,9 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - run: python3 outils/programme_lonani.py
+      - run: pip install -q pdfplumber
+      - name: Cliqué du jour
+        run: python3 outils/clique_auto.py || true
       - name: Enregistrer
         run: |
           if [ -n "$(git status --porcelain donnees)" ]; then
