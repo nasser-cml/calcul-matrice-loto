@@ -10,6 +10,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 def appliquer(s):
+    r = '["CLIQUÉ DU JOUR","COUP DE CŒUR DU JOUR"],["Cliqué du jour","Coup de cœur du jour"],'
+    assert s.count(r) == 1, 'clique : renommage introuvable'
+    s = s.replace(r, '')
     a = "  (function(){\n    var box=document.getElementById('cli-app');if(!box)return;\n    var C=CLIQUE,NOM={};"
     assert s.count(a) == 1, 'clique : début du rendu introuvable'
     s = s.replace(a, "  window.__cliRendre=function(CLIQUE){\n    var box=document.getElementById('cli-app');if(!box)return;\n"
