@@ -75,6 +75,8 @@ import rejetees
 s = rejetees.appliquer(s)
 import clique
 s = clique.appliquer(s)
+import terminaison
+s = terminaison.appliquer(s)
 import noel
 s = noel.appliquer(s)
 # Programme officiel LONANI récupéré par le robot : ajouté au menu « Programme officiel PMU »
