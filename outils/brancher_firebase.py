@@ -73,6 +73,8 @@ import casaques
 s = casaques.appliquer(s)
 import rejetees
 s = rejetees.appliquer(s)
+import noel
+s = noel.appliquer(s)
 # Programme officiel LONANI récupéré par le robot : ajouté au menu « Programme officiel PMU »
 _i = s.find('  var PROGS=['); _j = s.find('];', _i) + 2
 assert _i > 0
