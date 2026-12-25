@@ -71,6 +71,8 @@ import eloto_index
 s = eloto_index.appliquer(s)
 import casaques
 s = casaques.appliquer(s)
+import rejetees
+s = rejetees.appliquer(s)
 # Programme officiel LONANI récupéré par le robot : ajouté au menu « Programme officiel PMU »
 _i = s.find('  var PROGS=['); _j = s.find('];', _i) + 2
 assert _i > 0
