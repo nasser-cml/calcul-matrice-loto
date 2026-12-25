@@ -115,6 +115,14 @@ _adm = ("<script>(function(){try{var L=localStorage;if(L.getItem('cml_admin')===
 _h = s.find('<head>')
 assert _h >= 0
 s = s[:_h + 6] + _adm + s[_h + 6:]
+# Alerte arnaques : numéros signalés par Nasser (motif factuel, comportement observé)
+_arn = ("var ARNAQUES=["
+  "{t:'96541135',m:' — profil WhatsApp « Salima ». Administrateur du groupe WhatsApp « Lonani victoire assuré 🇳🇪🇳🇪 ». Demande de payer AVANT de recevoir des boules, puis envoie des boules au hasard. Ne paie jamais : bloque ce numéro, signale le groupe à WhatsApp et quitte-le.',d:'2026-12-25'},"
+  "{t:'+229 99 02 78 04',m:' — profil « Mohamed Moussa ». Administrateur du même groupe « Lonani victoire assuré », signalé comme lié au numéro 96 54 11 35. Bloque-le et ne paie rien.',d:'2026-12-25'},"
+  "{t:'+229 97 22 69 42',m:' — profil « Prudence ». Administrateur du même groupe « Lonani victoire assuré », signalé comme lié au numéro 96 54 11 35. Bloque-le et ne paie rien.',d:'2026-12-25'}"
+  "];")
+assert s.count("var ARNAQUES=[];") == 1, 'arnaques : liste introuvable'
+s = s.replace("var ARNAQUES=[];", _arn)
 # Croix : la date et le titre restent dans l'image ; drapeau de la Côte d'Ivoire dans la version CI
 _fit = ("<script>(function(){function cadre(x,max,fs){var n=(x.textContent||'').length,cle=n+'|'+max;if(x.getAttribute('data-fit')===cle)return;"
         "var l=0;try{l=x.getComputedTextLength()}catch(e){}if(!l)l=n*fs*0.72;"
