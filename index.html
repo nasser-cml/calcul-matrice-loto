@@ -3835,7 +3835,8 @@ try{window.__PMUG=PMU}catch(e){}
     var wa='🎯 *Cliqué du '+C.date+'*\n🏇 '+C.course+' · '+C.info.join(' · ')+'\n🚫 *Non-partant : '+(C.np.length?C.np.map(p2).join(', '):'Aucun')+'*\n\n'+
       '✅ *Sélection :* '+C.selection.map(p2).join(', ')+'\n💎 *Outsiders :* '+C.outsiders.map(p2).join(', ')+'\n🎲 *Tocards :* '+C.tocards.map(p2).join(', ')+
       '\n⚡ *Surprise :* '+C.surprises.map(p2).join(', ')+'\n⭐ *Favori de la presse :* '+C.favori.map(p2).join(', ')+'\n📊 Course moyenne : '+C.note+'/10\n\n'+
-      '⏰ *Fermeture des kiosques*\n🏇 PMU : *'+C.fermeture.pmu+'*\n🎱 Loto : *'+C.fermeture.loto+'*\n\n🍀 Bonne chance, à bientôt.\n*Équipe Calcul Matrice Loto*';
+      '⏰ *Fermeture des kiosques*\n🏇 PMU : *'+C.fermeture.pmu+'*\n🎱 Loto : *'+C.fermeture.loto+'*\n\n🍀 Bonne chance, à bientôt.\n*Équipe Calcul Matrice Loto (CML)*';
+    h+='<div class="cl-sig" style="text-align:center;margin:6px 0 14px;font:800 15px system-ui,sans-serif;color:#fff">🍀 Bonne chance, à bientôt.<br><b style="color:#f4c542;font:900 16px Arial Black,Arial,sans-serif">Équipe Calcul Matrice Loto (CML)</b></div>';
     h+='<button type="button" class="cl-wa cl-cp" style="width:100%;border:0;margin-bottom:8px;background:#2b3a55;color:#fff;cursor:pointer">📋 Copier le message</button>';
     h+='<a class="cl-wa" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text='+encodeURIComponent(wa)+'">📲 Partager sur WhatsApp</a>';
     box.innerHTML=h;
