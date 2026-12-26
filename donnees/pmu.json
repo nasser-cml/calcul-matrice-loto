@@ -97,8 +97,26 @@
     "dr": "CH. MARTENS"
    }
   ],
-  "inter": [],
-  "tocard": null,
+  "inter": [
+   {
+    "s": "Cotes PMU (favoris)",
+    "l": [
+     12,
+     9,
+     14,
+     8,
+     2,
+     3,
+     5,
+     10
+    ]
+   }
+  ],
+  "tocard": {
+   "n": 3,
+   "nom": "HEUREUX DE FLEUR",
+   "txt": "Tocard choisi automatiquement : cote 14.0/1 et bonne musique (5a2a6a0a1a4a2a)."
+  },
   "source": "PMU"
  },
  "resultats": [
