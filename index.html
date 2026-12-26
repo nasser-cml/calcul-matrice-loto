@@ -5453,7 +5453,18 @@ function rendre(){var box=document.getElementById('dzj-app');if(!box)return;var 
 window.__dzjRendre=rendre;
 function go(){rendre();var b=document.querySelector('button[aria-controls=p-dzj]');if(b)b.addEventListener('click',function(){setTimeout(rendre,50)});
   var n=0,iv=setInterval(function(){n++;var L=(window.__R||[]).length;if(L!==go.L){go.L=L;rendre()}if(n>40)clearInterval(iv)},1500)}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><style>
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script>(function(){
+var enCours=false,dern=Date.now();
+function connus(){try{var o=JSON.parse(localStorage.getItem('cml_res')||'{}');return (o.ci||[]).map(String)}catch(e){return []}}
+function verifier(){if(enCours||document.hidden)return;var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;
+ enCours=true;dern=Date.now();
+ fetch('https://raw.githubusercontent.com/nasser-cml/calcul-matrice-loto/main/donnees/ci.json?t='+Math.floor(Date.now()/60000),{cache:'no-store'})
+ .then(function(r){return r.ok?r.json():[]}).then(function(L){enCours=false;if(!Array.isArray(L)||!L.length)return;var k=connus(),s={};k.forEach(function(x){s[x]=1});
+  var neuf=L.map(String).filter(function(x){return !s[x]});
+  if(k.length&&neuf.length){try{var o=JSON.parse(localStorage.getItem('cml_res')||'{}');o.ci=(o.ci||[]).concat(neuf);localStorage.setItem('cml_res',JSON.stringify(o))}catch(e){}location.reload()}})
+ .catch(function(){enCours=false})}
+setInterval(verifier,300000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-dern>120000)setTimeout(verifier,1500)})})();</script><style>
 #noel{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;overflow:hidden;
  background:radial-gradient(ellipse at 50% 30%,#1b3a6b 0%,#0b1630 55%,#050a18 100%);opacity:0;transition:opacity .6s}
 #noel.on{opacity:1}#noel.off{opacity:0}
