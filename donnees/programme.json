@@ -1,5 +1,14 @@
 [
  {
+  "iso": "2026-12-26",
+  "t": "Samedi 26 décembre 2026",
+  "pdf": "donnees/programme/2026-12-26.pdf",
+  "pages": [
+   "donnees/programme/2026-12-26-1.jpg",
+   "donnees/programme/2026-12-26-2.jpg"
+  ]
+ },
+ {
   "iso": "2026-12-25",
   "t": "Vendredi 25 décembre 2026",
   "pdf": "donnees/programme/2026-12-25.pdf",

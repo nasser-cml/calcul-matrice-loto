@@ -1,14 +1,59 @@
 {
- "iso": "2026-12-25", "manuel": true,
- "date": "Vendredi 25 décembre 2026",
+ "iso": "2026-12-26",
+ "auto": true,
+ "date": "Samedi 26 décembre 2026",
  "course": "Paris-Vincennes",
- "info": ["Attelé", "R1 C5", "2 100 m", "Départ 15h15", "18 partants"],
- "fermeture": {"pmu": "15h00", "loto": "15h00"},
- "np": [8],
- "selection": [7, 9, 13, 18, 5, 2, 1, 3],
- "outsiders": [17, 15, 10, 14],
- "tocards": [11, 13, 16],
- "surprises": [4, 6],
- "favori": [7],
- "note": 5
+ "info": [
+  "Attelé",
+  "R1 C4",
+  "2 700 m",
+  "Départ 15h15",
+  "14 partants"
+ ],
+ "fermeture": {
+  "pmu": "15h10",
+  "loto": "15h10"
+ },
+ "noms": {
+  "1": "IOUPY TOLLEVILLE",
+  "2": "I STILL LOVING YOU",
+  "3": "HEUREUX DE FLEUR",
+  "4": "G U E R R IE R",
+  "5": "IMPERATOR D'ELA",
+  "6": "GINO VIVA",
+  "7": "ILLUSION JIPAD",
+  "8": "ILEO PIERJI",
+  "9": "IN RED",
+  "10": "HEADSCOTT",
+  "11": "HANNAH",
+  "12": "IRON DU GERS",
+  "13": "GALA DE CRENNES",
+  "14": "HAMILTO N DU HAM"
+ },
+ "np": [],
+ "selection": [
+  12,
+  10,
+  14,
+  8,
+  7,
+  3,
+  2,
+  5
+ ],
+ "outsiders": [
+  6,
+  13,
+  11,
+  1
+ ],
+ "tocards": [],
+ "surprises": [
+  9,
+  4
+ ],
+ "favori": [
+  12
+ ],
+ "note": 6
 }
