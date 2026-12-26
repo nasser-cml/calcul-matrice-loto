@@ -1,125 +1,283 @@
 {
  "prochaine": {
-  "iso": "2026-12-26",
-  "course": "VINCENNES – PRIX DE STRASBOURG",
+  "iso": "2026-12-27",
+  "course": "VINCENNES – PRIX TENOR DE BAUNE-AMERIQUE RACES Q4",
   "info": [
    "Réunion 1 · Course 4",
-   "14 partants",
+   "18 partants",
    "Attelé · 2700 m",
-   "Allocation 75 000 €",
+   "Allocation 240 000 €",
    "Départ 15h15 (heure du Niger)"
   ],
-  "fermeture": "Fermeture des kiosques PMU Niger : / 26/12 vers 15h10",
+  "fermeture": "Fermeture des kiosques PMU Niger : r 27/12 vers 15h10",
   "nonPartant": "Aucun",
   "chevaux": [
    {
     "n": 1,
-    "nom": "IOUPY TOLLEVILLE",
-    "perf": "8a4a6a7a8a8a0a4aAa6a",
-    "dr": "F. OUVRIE"
+    "nom": "OLLI BOKO",
+    "perf": "2a6a3a4a1a1a",
+    "dr": "F. NIVARD"
    },
    {
     "n": 2,
-    "nom": "I STILL LOVING YOU",
-    "perf": "3a6a3aDa1a3a1aDaDa1a",
-    "dr": "A. ABRIVARD"
+    "nom": "LARIANO",
+    "perf": "2a2a8a0a1a1a5a7a1a6a",
+    "dr": "M. MOTTIER"
    },
    {
     "n": 3,
-    "nom": "HEUREUX DE FLEUR",
-    "perf": "5a2a6a0a1a4a2a2a3a5a",
-    "dr": "Y. LEBOURGEOIS"
+    "nom": "LOULOU DE MYE",
+    "perf": "9a0a5aDmDa8a7a(25)8a6a",
+    "dr": "R.CH. LARUE"
    },
    {
     "n": 4,
-    "nom": "GUERRIER CASTELETS",
-    "perf": "8a1a9a5a3a9a3a8a4a6a",
-    "dr": "L. GUENET"
+    "nom": "LORD DU BASSIN",
+    "perf": "2a5a2a1a1aDaDa6a1a(25)",
+    "dr": "A. ABRIVARD"
    },
    {
     "n": 5,
-    "nom": "IMPERATOR D'ELA",
-    "perf": "5a5a1a4a0aAa7a6a0aDa",
-    "dr": "R. VILAULT"
+    "nom": "PHANTOM EXPRESS",
+    "perf": "5a3a1a1a1a0a2aDaDa5a",
+    "dr": "B. ROCHARD"
    },
    {
     "n": 6,
-    "nom": "GINO VIVA",
-    "perf": "2a3a7aDa0a9a0a(25)9a0a",
-    "dr": "J. VAN RIJN"
+    "nom": "LEARN TO FLY",
+    "perf": "4a1a3a7a4a2aDa5a3a4a",
+    "dr": "E. RAFFIN"
    },
    {
     "n": 7,
-    "nom": "ILLUSION JIPAD",
-    "perf": "Da6a0aDa0a4aDm(25)Dm5a",
-    "dr": "P.PH. PLOQUIN"
+    "nom": "L'AS DESBOIS",
+    "perf": "3a0a3a3a3a0a2a3a2a1a",
+    "dr": "A. COLLETTE"
    },
    {
     "n": 8,
-    "nom": "ILEO PIERJI",
-    "perf": "2a1aDa3a2a5a6a4a5a5a",
+    "nom": "LIBERTE DE CHOISEL",
+    "perf": "1a8a6a2a1a5a2a1a6a(25)",
     "dr": "A. BARRIER"
    },
    {
     "n": 9,
-    "nom": "IN RED",
-    "perf": "0a9a4a3a7a3a5a9a(25)5a",
-    "dr": "G. GELORMINI"
+    "nom": "FALCO KILLER GAR",
+    "perf": "Da2a6a4a5a7a4a(25)0aDa",
+    "dr": "R. VECCHIONE"
    },
    {
     "n": 10,
-    "nom": "HEADSCOTT",
-    "perf": "0a0a3a2aDa5a0a6a0a9a",
-    "dr": "E. RAFFIN"
+    "nom": "FIRST OF MIND",
+    "perf": "Da2aDa1a1aAa0a(25)Da5a",
+    "dr": "G. GELORMINI"
    },
    {
     "n": 11,
-    "nom": "HANNAH",
-    "perf": "8m6m0a6a9a0m9a6m2m2m",
-    "dr": "F. DESMIGNEUX"
-   },
-   {
-    "n": 12,
-    "nom": "IRON DU GERS",
-    "perf": "0a0a1a0a6a3a1a4a2a4a",
+    "nom": "LIZA JOSSELYN",
+    "perf": "8a4a9a7a6a7a7a5a3a1a",
     "dr": "J.M. BAZIRE"
    },
    {
+    "n": 12,
+    "nom": "BULLET THE BLUESKY",
+    "perf": "6a7a2a4a3a0a4a(25)Da",
+    "dr": "D. WAJERSTEN"
+   },
+   {
     "n": 13,
-    "nom": "GALA DE CRENNES",
-    "perf": "6a4a0a9a0a0a0a0a1a5a",
-    "dr": "F. NIVARD"
+    "nom": "LA YUCA",
+    "perf": "1a2a2a4a2a1a",
+    "dr": "P.PH. PLOQUIN"
    },
    {
     "n": 14,
-    "nom": "HAMILTON DU HAM",
-    "perf": "1a0a4aDaDa7a1a6a3a9a",
-    "dr": "CH. MARTENS"
-   }
-  ],
-  "inter": [
+    "nom": "KEEP ASKING",
+    "perf": "1a3a1a1a1a3a",
+    "dr": "B. GOOP"
+   },
    {
-    "s": "Cotes PMU (favoris)",
-    "l": [
-     12,
-     8,
-     14,
-     10,
-     9,
-     2,
-     3,
-     7
-    ]
+    "n": 15,
+    "nom": "FREE TIME JEPSON",
+    "perf": "2a1a0a0a2a1a",
+    "dr": "A. GUZZINATI"
+   },
+   {
+    "n": 16,
+    "nom": "LOMBOK JIEL",
+    "perf": "2aDa2a0a5a6a7a5aDa1a",
+    "dr": "P.Y. VERVA"
+   },
+   {
+    "n": 17,
+    "nom": "DREAM MINE",
+    "perf": "7a1a6a2a2a1a(25)1a",
+    "dr": "MATS DJUSE"
+   },
+   {
+    "n": 18,
+    "nom": "FRANK GIO",
+    "perf": "5a1a1a4a2a2a4a6a6a4a",
+    "dr": "M. ABRIVARD"
    }
   ],
-  "tocard": {
-   "n": 5,
-   "nom": "IMPERATOR D'ELA",
-   "txt": "Tocard choisi automatiquement : cote 18.0/1 et bonne musique (5a5a1a4a0aAa7a)."
-  },
+  "inter": [],
+  "tocard": null,
   "source": "PMU"
  },
  "resultats": [
+  {
+   "iso": "2026-12-26",
+   "course": "VINCENNES – PRIX DE STRASBOURG",
+   "info": "R1-C4 · 14 partants",
+   "arr": [
+    {
+     "n": 12,
+     "nom": "IRON DU GERS"
+    },
+    {
+     "n": 9,
+     "nom": "IN RED"
+    },
+    {
+     "n": 10,
+     "nom": "HEADSCOTT"
+    },
+    {
+     "n": 3,
+     "nom": "HEUREUX DE FLEUR"
+    },
+    {
+     "n": 7,
+     "nom": "ILLUSION JIPAD"
+    }
+   ],
+   "np": "Aucun",
+   "rap": [
+    {
+     "l": "Simple Gagnant (pour 1 €)",
+     "m": "3,80 €"
+    },
+    {
+     "l": "Tiercé Ordre (pour 1 €)",
+     "m": "80,80 €"
+    },
+    {
+     "l": "Tiercé Désordre (pour 1 €)",
+     "m": "13,70 €"
+    },
+    {
+     "l": "Quarté+ Ordre (pour 1 €)",
+     "m": "247,30 €"
+    },
+    {
+     "l": "Quarté+ Désordre (pour 1 €)",
+     "m": "22,00 €"
+    },
+    {
+     "l": "Bonus (pour 1 €)",
+     "m": "4,10 €"
+    },
+    {
+     "l": "Quinté+ Ordre (pour 1 €)",
+     "m": "1762,00 €"
+    },
+    {
+     "l": "Quinté+ Désordre (pour 1 €)",
+     "m": "26,40 €"
+    }
+   ],
+   "noms": [
+    {
+     "n": 1,
+     "nom": "IOUPY TOLLEVILLE"
+    },
+    {
+     "n": 2,
+     "nom": "I STILL LOVING YOU"
+    },
+    {
+     "n": 3,
+     "nom": "HEUREUX DE FLEUR"
+    },
+    {
+     "n": 4,
+     "nom": "GUERRIER CASTELETS"
+    },
+    {
+     "n": 5,
+     "nom": "IMPERATOR D'ELA"
+    },
+    {
+     "n": 6,
+     "nom": "GINO VIVA"
+    },
+    {
+     "n": 7,
+     "nom": "ILLUSION JIPAD"
+    },
+    {
+     "n": 8,
+     "nom": "ILEO PIERJI"
+    },
+    {
+     "n": 9,
+     "nom": "IN RED"
+    },
+    {
+     "n": 10,
+     "nom": "HEADSCOTT"
+    },
+    {
+     "n": 11,
+     "nom": "HANNAH"
+    },
+    {
+     "n": 12,
+     "nom": "IRON DU GERS"
+    },
+    {
+     "n": 13,
+     "nom": "GALA DE CRENNES"
+    },
+    {
+     "n": 14,
+     "nom": "HAMILTON DU HAM"
+    }
+   ],
+   "inter": [
+    {
+     "s": "Cotes PMU (favoris)",
+     "l": [
+      12,
+      8,
+      14,
+      10,
+      9,
+      2,
+      3,
+      7
+     ]
+    }
+   ],
+   "chev": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "npPro": "Aucun"
+  },
   {
    "iso": "2026-12-25",
    "course": "VINCENNES – PRIX DU GARD",
