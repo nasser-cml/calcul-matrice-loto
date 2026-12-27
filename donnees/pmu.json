@@ -1,149 +1,303 @@
 {
  "prochaine": {
-  "iso": "2026-12-27",
-  "course": "VINCENNES – PRIX TENOR DE BAUNE-AMERIQUE RACES Q4",
+  "iso": "2026-12-28",
+  "course": "PAU – PRIX TEKIDE (PRIX GEORGES PASTRE)",
   "info": [
-   "Réunion 1 · Course 4",
+   "Réunion 1 · Course 5",
    "18 partants",
-   "Attelé · 2700 m",
-   "Allocation 240 000 €",
-   "Départ 15h15 (heure du Niger)"
+   "Haies · 3500 m",
+   "Allocation 83 000 €",
+   "Départ 13h55 (heure du Niger)"
   ],
-  "fermeture": "Fermeture des kiosques PMU Niger : r 27/12 vers 15h10",
+  "fermeture": "Fermeture des kiosques PMU Niger : / 28/12 vers 13h50",
   "nonPartant": "Aucun",
   "chevaux": [
    {
     "n": 1,
-    "nom": "OLLI BOKO",
-    "perf": "2a6a3a4a1a1a",
-    "dr": "F. NIVARD"
+    "nom": "BRULON DE MIX",
+    "perf": "1h(25)6h3h4h4h",
+    "dr": "G.RE"
    },
    {
     "n": 2,
-    "nom": "LARIANO",
-    "perf": "2a2a8a0a1a1a5a7a1a6a",
-    "dr": "M. MOTTIER"
+    "nom": "EH MAN",
+    "perf": "1h3hTh4h1h1hAs5h7h",
+    "dr": "L.ZULIANI"
    },
    {
     "n": 3,
-    "nom": "LOULOU DE MYE",
-    "perf": "9a0a5aDmDa8a7a(25)8a6a",
-    "dr": "R.CH. LARUE"
+    "nom": "MIATCHU",
+    "perf": "1h7h2h(25)8h7p",
+    "dr": "G.MEUNIER"
    },
    {
     "n": 4,
-    "nom": "LORD DU BASSIN",
-    "perf": "2a5a2a1a1aDaDa6a1a(25)",
-    "dr": "A. ABRIVARD"
+    "nom": "GEMMA DODVILLE",
+    "perf": "1s2s1s2h3h6h",
+    "dr": "T.BEAURAIN"
    },
    {
     "n": 5,
-    "nom": "PHANTOM EXPRESS",
-    "perf": "5a3a1a1a1a0a2aDaDa5a",
-    "dr": "B. ROCHARD"
+    "nom": "MORPHO",
+    "perf": "1h1hAh6h7p",
+    "dr": "C.SMEULDERS"
    },
    {
     "n": 6,
-    "nom": "LEARN TO FLY",
-    "perf": "4a1a3a7a4a2aDa5a3a4a",
-    "dr": "E. RAFFIN"
+    "nom": "RAFFLES PRINCE",
+    "perf": "2h1h(25)3h4h",
+    "dr": "BR.LE CLERC"
    },
    {
     "n": 7,
-    "nom": "L'AS DESBOIS",
-    "perf": "3a0a3a3a3a0a2a3a2a1a",
-    "dr": "A. COLLETTE"
+    "nom": "MR RAFFLES",
+    "perf": "1s1s5h0hJs0h6h7h0h3h",
+    "dr": "J.CHARRON"
    },
    {
     "n": 8,
-    "nom": "LIBERTE DE CHOISEL",
-    "perf": "1a8a6a2a1a5a2a1a6a(25)",
-    "dr": "A. BARRIER"
+    "nom": "CHATEAU ESQUIULE",
+    "perf": "2h2h1h8h7h4h3h3h0p5p",
+    "dr": "L.VANDAMME"
    },
    {
     "n": 9,
-    "nom": "FALCO KILLER GAR",
-    "perf": "Da2a6a4a5a7a4a(25)0aDa",
-    "dr": "R. VECCHIONE"
+    "nom": "ELLE A TOUT CA",
+    "perf": "6h4h5h7h(25)1h9p",
+    "dr": "T.CHEVILLARD"
    },
    {
     "n": 10,
-    "nom": "FIRST OF MIND",
-    "perf": "Da2aDa1a1aAa0a(25)Da5a",
-    "dr": "G. GELORMINI"
+    "nom": "MAESTRANZO",
+    "perf": "1h2h3h5h3h1p(25)AhAh",
+    "dr": "R.MAYEUR"
    },
    {
     "n": 11,
-    "nom": "LIZA JOSSELYN",
-    "perf": "8a4a9a7a6a7a7a5a3a1a",
-    "dr": "J.M. BAZIRE"
+    "nom": "KAVIK",
+    "perf": "3h1h5s3s2s7h9h(25)Ah3h",
+    "dr": "V.MORIN"
    },
    {
     "n": 12,
-    "nom": "BULLET THE BLUESKY",
-    "perf": "6a7a2a4a3a0a4a(25)Da",
-    "dr": "D. WAJERSTEN"
+    "nom": "MR NOBODY",
+    "perf": "3h5h(25)5sTh5h3h6h",
+    "dr": "T.LEMAGNEN"
    },
    {
     "n": 13,
-    "nom": "LA YUCA",
-    "perf": "1a2a2a4a2a1a",
-    "dr": "P.PH. PLOQUIN"
+    "nom": "OVALIE",
+    "perf": "5h2h2h1h2hAh3h",
+    "dr": "L.SALMON"
    },
    {
     "n": 14,
-    "nom": "KEEP ASKING",
-    "perf": "1a3a1a1a1a3a",
-    "dr": "B. GOOP"
+    "nom": "MAYKA DU REPONET",
+    "perf": "4h3h4h3h(25)1h5h5h7h",
+    "dr": "T.DUMOUCH"
    },
    {
     "n": 15,
-    "nom": "FREE TIME JEPSON",
-    "perf": "2a1a0a0a2a1a",
-    "dr": "A. GUZZINATI"
+    "nom": "MON COEUR DU NORD",
+    "perf": "Th1h(25)4h",
+    "dr": "THO .JOURNIAC"
    },
    {
     "n": 16,
-    "nom": "LOMBOK JIEL",
-    "perf": "2aDa2a0a5a6a7a5aDa1a",
-    "dr": "P.Y. VERVA"
+    "nom": "SUD AFRICAINE",
+    "perf": "1s1s1sAh5h2h",
+    "dr": "L.BRECHET"
    },
    {
     "n": 17,
-    "nom": "DREAM MINE",
-    "perf": "7a1a6a2a2a1a(25)1a",
-    "dr": "MATS DJUSE"
+    "nom": "EMSILORD",
+    "perf": "8h8h6hTh3h3h5h5h(25)3h",
+    "dr": "J.MAJORCRYK"
    },
    {
     "n": 18,
-    "nom": "FRANK GIO",
-    "perf": "5a1a1a4a2a2a4a6a6a4a",
-    "dr": "M. ABRIVARD"
+    "nom": "MARQUIS MARINE",
+    "perf": "1h3sAh2h(25)8h",
+    "dr": "E.LABAISSE"
    }
   ],
-  "inter": [
-   {
-    "s": "Cotes PMU (favoris)",
-    "l": [
-     17,
-     18,
-     8,
-     11,
-     4,
-     7,
-     15,
-     14
-    ]
-   }
-  ],
-  "tocard": {
-   "n": 14,
-   "nom": "KEEP ASKING",
-   "txt": "Tocard choisi automatiquement : cote 20.0/1 et bonne musique (1a3a1a1a1a3a)."
-  },
+  "inter": [],
+  "tocard": null,
   "source": "PMU"
  },
  "resultats": [
+  {
+   "iso": "2026-12-27",
+   "course": "VINCENNES – PRIX TENOR DE BAUNE-AMERIQUE RACES Q4",
+   "info": "R1-C4 · 18 partants",
+   "arr": [
+    {
+     "n": 4,
+     "nom": "LORD DU BASSIN"
+    },
+    {
+     "n": 18,
+     "nom": "FRANK GIO"
+    },
+    {
+     "n": 7,
+     "nom": "L'AS DESBOIS"
+    },
+    {
+     "n": 8,
+     "nom": "LIBERTE DE CHOISEL"
+    },
+    {
+     "n": 11,
+     "nom": "LIZA JOSSELYN"
+    }
+   ],
+   "np": "Aucun",
+   "rap": [
+    {
+     "l": "Simple Gagnant (pour 1 €)",
+     "m": "8,80 €"
+    },
+    {
+     "l": "Tiercé Ordre (pour 1 €)",
+     "m": "247,80 €"
+    },
+    {
+     "l": "Tiercé Désordre (pour 1 €)",
+     "m": "39,50 €"
+    },
+    {
+     "l": "Quarté+ Ordre (pour 1 €)",
+     "m": "451,50 €"
+    },
+    {
+     "l": "Quarté+ Désordre (pour 1 €)",
+     "m": "31,10 €"
+    },
+    {
+     "l": "Bonus (pour 1 €)",
+     "m": "7,70 €"
+    },
+    {
+     "l": "Quinté+ Ordre + Tirelire (pour 1 €)",
+     "m": "11075,10 €"
+    },
+    {
+     "l": "Quinté+ Ordre (pour 1 €)",
+     "m": "2999,40 €"
+    }
+   ],
+   "noms": [
+    {
+     "n": 1,
+     "nom": "OLLI BOKO"
+    },
+    {
+     "n": 2,
+     "nom": "LARIANO"
+    },
+    {
+     "n": 3,
+     "nom": "LOULOU DE MYE"
+    },
+    {
+     "n": 4,
+     "nom": "LORD DU BASSIN"
+    },
+    {
+     "n": 5,
+     "nom": "PHANTOM EXPRESS"
+    },
+    {
+     "n": 6,
+     "nom": "LEARN TO FLY"
+    },
+    {
+     "n": 7,
+     "nom": "L'AS DESBOIS"
+    },
+    {
+     "n": 8,
+     "nom": "LIBERTE DE CHOISEL"
+    },
+    {
+     "n": 9,
+     "nom": "FALCO KILLER GAR"
+    },
+    {
+     "n": 10,
+     "nom": "FIRST OF MIND"
+    },
+    {
+     "n": 11,
+     "nom": "LIZA JOSSELYN"
+    },
+    {
+     "n": 12,
+     "nom": "BULLET THE BLUESKY"
+    },
+    {
+     "n": 13,
+     "nom": "LA YUCA"
+    },
+    {
+     "n": 14,
+     "nom": "KEEP ASKING"
+    },
+    {
+     "n": 15,
+     "nom": "FREE TIME JEPSON"
+    },
+    {
+     "n": 16,
+     "nom": "LOMBOK JIEL"
+    },
+    {
+     "n": 17,
+     "nom": "DREAM MINE"
+    },
+    {
+     "n": 18,
+     "nom": "FRANK GIO"
+    }
+   ],
+   "inter": [
+    {
+     "s": "Cotes PMU (favoris)",
+     "l": [
+      17,
+      18,
+      8,
+      11,
+      4,
+      7,
+      15,
+      14
+     ]
+    }
+   ],
+   "chev": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ],
+   "npPro": "Aucun"
+  },
   {
    "iso": "2026-12-26",
    "course": "VINCENNES – PRIX DE STRASBOURG",
