@@ -18,6 +18,14 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
 .bt2{display:block;margin-top:8px;padding:13px;border-radius:10px;background:#2f80ed;color:#fff;text-align:center;font-weight:700;text-decoration:none}
 .nv{display:inline-block;font:900 12px system-ui;border-radius:8px;padding:2px 7px;margin-right:4px;color:#111}.nv1{background:#7ec8ff}.nv2{background:#3ddc84}.nv3{background:#ffd84a}
 .gjh{margin:14px 0 4px;font:900 16px system-ui;color:#ffd27a}
+#onglets{display:flex;gap:8px;margin-bottom:12px}#onglets button{flex:1;background:#14263b;color:#9fb6cf}#onglets button[aria-pressed=true]{background:#2f80ed;color:#fff}
+#app>#campagne{display:none}#app.cp>*{display:none}#app.cp>#onglets{display:flex}#app.cp>#campagne{display:block}
+select{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #33506e;background:#0d1b2a;color:#fff;font-size:16px;margin:4px 0 8px}
+#campagne label{display:block;margin-top:8px;font-weight:700}#campagne textarea{font-family:inherit;line-height:1.4}
+.cpr{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.cpr button{padding:9px 11px;font-size:14px}.cpr button[aria-pressed=true]{background:#2f80ed}
+.cpb{height:10px;border-radius:6px;background:#0d1b2a;overflow:hidden;margin:8px 0}.cpb i{display:block;height:100%;background:#1f9d55;width:0}
+.cpa{display:flex;flex-direction:column;gap:6px;min-width:112px;text-align:center}.cpa a{padding:11px 10px;border-radius:10px;background:#1f9d55;color:#fff;font-weight:700;text-decoration:none;font-size:15px}.cpa a.re{background:#33506e;font-size:13px;padding:8px}.cpa button{padding:8px;font-size:13px}
+.cpo{white-space:pre-wrap;overflow-wrap:anywhere;background:#0d1b2a;border-radius:10px;padding:12px;margin:4px 0 8px}
 #msg{min-height:20px;color:#ffd27a;margin:6px 0;position:sticky;top:0;z-index:5;background:#0d1b2a;padding:6px 4px;border-radius:8px}#msg:empty{padding:0}.hide{display:none!important}
 </style></head><body><div class="w">
 <h1>Espace admin · Calcul Matrice Loto</h1>
@@ -33,6 +41,40 @@ button.s{background:#33506e}button.o{background:#e08a00}button.g{background:#1f9
 <div id="app" class="hide">
  <div class="c" style="display:flex;justify-content:space-between;align-items:center">
   <span id="who" class="t"></span><button class="s" id="bo">Déconnexion</button>
+ </div>
+
+ <div id="onglets"><button type="button" id="og-g" aria-pressed="true">⚙️ Gestion</button><button type="button" id="og-c" aria-pressed="false">📣 Campagne</button></div>
+
+ <div id="campagne">
+  <div class="c">
+   <b>📣 Campagne WhatsApp, numéro par numéro</b>
+   <label for="cp-sel">Campagne</label>
+   <select id="cp-sel"></select>
+   <div class="cpr"><button type="button" class="g" id="cp-new">Nouvelle campagne</button><button type="button" class="s" id="cp-del">Supprimer</button></div>
+   <div id="cp-form">
+    <label for="cp-nom">Nom de la campagne</label>
+    <input id="cp-nom" placeholder="Ex. Réabonnement janvier">
+    <label for="cp-msg">Message</label>
+    <textarea id="cp-msg" rows="9" placeholder="Rédige ton message ici"></textarea>
+    <div class="cpr"><button type="button" class="s" id="cp-pre">Insérer le prénom</button><button type="button" class="s" id="cp-lien">Insérer le lien CML</button></div>
+    <p class="t">{prenom} est remplacé par le prénom de chaque personne. Pour du gras sur WhatsApp : *texte*.</p>
+    <label>Aperçu</label>
+    <div id="cp-ap" class="cpo"></div>
+    <label for="cp-grp">Destinataires</label>
+    <select id="cp-grp"><option value="liste">Numéros que je colle</option><option value="tous">Tous les membres</option><option value="vip">Membres VIP</option><option value="non">Membres sans VIP</option></select>
+    <div id="cp-lz"><textarea id="cp-nums" rows="5" placeholder="Un numéro par ligne, nom facultatif&#10;90 12 34 56 Moussa Ali&#10;96 11 22 33"></textarea></div>
+    <div id="cp-err" class="t"></div>
+   </div>
+  </div>
+  <div class="c" id="cp-suivi">
+   <b>Suivi des envois</b>
+   <div id="cp-cpt" style="margin-top:8px;font-weight:700"></div>
+   <div class="cpb"><i id="cp-bar"></i></div>
+   <div id="cp-etat" class="t"></div>
+   <div class="cpr" id="cp-fil" style="margin-top:10px"><button type="button" class="s" data-f="reste">À envoyer</button><button type="button" class="s" data-f="ok">Envoyés</button><button type="button" class="s" data-f="tout">Tous</button></div>
+   <input id="cp-q" placeholder="Rechercher un nom ou un numéro" aria-label="Rechercher un nom ou un numéro">
+   <div id="cp-list"></div>
+  </div>
  </div>
 
  <div id="imp" class="c hide">
@@ -220,13 +262,13 @@ $('bl').onclick=function(){msg('Connexion…');auth.signInWithEmailAndPassword($
 $('bo').onclick=function(){try{localStorage.removeItem('cml_admin')}catch(e){}auth.signOut()};
 $('bcpt').onclick=function(){var x=$('cpt').value.replace(/\D/g,'').slice(-8);if(x.length!==8){msg('Le numéro doit avoir 8 chiffres.');return}location.href='/?compte='+x};
 auth.onAuthStateChanged(function(u){$('login').classList.toggle('hide',!!u);$('app').classList.toggle('hide',!u);
- if(u){try{localStorage.setItem('cml_admin','1')}catch(e){}$('who').textContent='Connecté : '+u.email;$('nd').value=$('cd').value=$('rd').value=$('pd').value=$('gd').value=$('gj-d').value=jour(0);majSrc();charger();chargerRes();chargerPmu();chargerProg();chargerStats();if(location.hash)setTimeout(function(){var e=document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView({behavior:'smooth'})},800)}});
+ if(u){try{localStorage.setItem('cml_admin','1')}catch(e){}$('who').textContent='Connecté : '+u.email;$('nd').value=$('cd').value=$('rd').value=$('pd').value=$('gd').value=$('gj-d').value=jour(0);majSrc();charger();chargerRes();chargerPmu();chargerProg();chargerStats();cpEcouter();if(location.hash==='#campagne')onglet(1);else if(location.hash)setTimeout(function(){var e=document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView({behavior:'smooth'})},800)}});
 
 function charger(){msg('Chargement…');
  Promise.all([ACC.get(),MB.get()]).then(function(r){
   $('imp').classList.toggle('hide',r[0].exists);
-  TOUS=r[1].docs.map(function(d){return d.data()});TOUS.sort(function(a,b){if(!a.nom!==!b.nom)return a.nom?-1:1;return (a.nom||a.tel).localeCompare(b.nom||b.tel,'fr')});
-  afficher();msg('');
+  TOUS=r[1].docs.filter(function(d){return d.id!=='_campagnes'}).map(function(d){return d.data()});TOUS.sort(function(a,b){if(!a.nom!==!b.nom)return a.nom?-1:1;return (a.nom||a.tel).localeCompare(b.nom||b.tel,'fr')});
+  afficher();cpListe();msg('');
   if(!window.__gjAuto){window.__gjAuto=1;setTimeout(function(){try{$('gj-b').click()}catch(e){}},300)}
  }).catch(function(e){msg('Lecture impossible : '+e.code+'. Vérifie que tu es connecté avec le bon e-mail.')})}
 
@@ -447,6 +489,58 @@ $('ba').onclick=function(){var t=$('at').value.replace(/\D/g,'').slice(-8),nom=$
   $('ar').innerHTML='<b>'+esc(ex.nom)+'</b> '+t+' · code d’inscription <b>'+codeInscr(t)+'</b>'+($('ap').checked?' · VIP jusqu’au '+fr(jour(30)):'');
   var pay=$('ap').checked;$('awa').href='https://api.whatsapp.com/send?phone=227'+t+'&text='+encodeURIComponent(st.a&&!pay?bonRetour(t,ex.nom,''):bienvenue(t,ex.nom,pay));$('awa').textContent=st.a&&!pay?'📲 Envoyer le code de connexion sur WhatsApp':'📲 Envoyer le code sur WhatsApp';$('awa').classList.remove('hide');$('ainfo').textContent='';$('ba').textContent='Ajouter';
   $('an').value='';$('at').value='';$('amsg').value='';$('ap').checked=false})};
+
+// Campagnes WhatsApp : tout est gardé dans membres/_campagnes (lisible par l'admin seul) et en copie sur le téléphone
+var CP={},CPS={},CPF='reste',CPI='',cpStop=null,cpT=null,cpKO=0,CPD=MB.doc('_campagnes');
+try{CP=JSON.parse(localStorage.getItem('adm_camp')||'{}');CPS=JSON.parse(localStorage.getItem('adm_camp_att')||'{}');CPI=localStorage.getItem('adm_camp_id')||''}catch(e){}
+function onglet(c){$('app').classList.toggle('cp',!!c);$('og-c').setAttribute('aria-pressed',!!c);$('og-g').setAttribute('aria-pressed',!c);try{history.replaceState(null,'',c?'#campagne':location.pathname)}catch(e){}window.scrollTo(0,0)}
+$('og-g').onclick=function(){onglet(0)};$('og-c').onclick=function(){onglet(1)};
+function cpLocal(){try{localStorage.setItem('adm_camp',JSON.stringify(CP));localStorage.setItem('adm_camp_att',JSON.stringify(CPS));localStorage.setItem('adm_camp_id',CPI)}catch(e){}}
+function cpEtat(t){$('cp-etat').textContent=t}
+function cpPousser(id){var c=CP[id],o={};if(!c)return;var m=c.m;o[id]=c;cpEtat('Enregistrement…');
+ CPD.set({tel:'',nom:'',camp:o},{merge:true}).then(function(){if(CP[id]&&CP[id].m===m)delete CPS[id];cpLocal();cpEtat('Suivi enregistré.')})
+ .catch(function(e){cpEtat('Suivi gardé sur cet appareil seulement ('+e.code+').')})}
+function cpSauver(id,vite){CP[id].m=Date.now();CPS[id]=1;cpLocal();clearTimeout(cpT);if(vite)cpPousser(id);else cpT=setTimeout(function(){Object.keys(CPS).forEach(cpPousser)},900)}
+// Fusion : le texte le plus récent gagne ; pour chaque numéro, la dernière action gagne (négatif = envoi annulé)
+function cpFusion(R){Object.keys(R).forEach(function(id){var a=CP[id],b=R[id];if(!a){CP[id]=b;return}
+ var s=Object.assign({},b.env);Object.keys(a.env||{}).forEach(function(t){if(!s[t]||Math.abs(a.env[t])>Math.abs(s[t]))s[t]=a.env[t]});
+ CP[id]=Object.assign({},(a.m||0)>(b.m||0)?a:b,{env:s})})}
+function cpEcouter(){if(cpStop)cpStop();cpStop=CPD.onSnapshot(function(d){if(d.metadata.hasPendingWrites)return;cpFusion((d.exists&&d.data().camp)||{});cpLocal();cpTout();if(!cpKO){cpKO=1;Object.keys(CPS).forEach(function(id){if(CP[id])cpPousser(id)})}},
+ function(e){if(auth.currentUser)cpEtat('Suivi gardé sur cet appareil seulement ('+e.code+').')});cpTout()}
+function cpNum(x){var n=x.replace(/\D/g,'').replace(/^00/,'');if(n.length===11&&n.slice(0,3)==='227')n=n.slice(3);return n.length===8||(n.length>=10&&n.length<=15)?n:''}
+function cpDest(c){var auj=jour(0),L=[],vu={},err=[];
+ if(c.grp!=='liste')TOUS.forEach(function(m){if(!m.tel||m.bloque)return;var v=!!(m.vip&&m.vip>=auj);if((c.grp==='vip'&&!v)||(c.grp==='non'&&v))return;L.push({t:m.tel,n:m.nom||''})});
+ else (c.nums||'').split(/[\n;,]+/).forEach(function(l){l=l.trim();if(!l)return;var k=l.match(/\+?\d[\d\s().-]*\d/),t=k?cpNum(k[0]):'';if(!t){err.push(l);return}if(vu[t])return;vu[t]=1;
+  var n=l.replace(k[0],' ').replace(/^[\s:–-]+|[\s:–-]+$/g,''),m=trouver(t);L.push({t:t,n:n||(m&&m.nom)||''})});
+ return {L:L,err:err}}
+function cpTexte(c,n){var p=(n||'').trim().split(/\s+/)[0]||'';return (c.msg||'').replace(/[ \t]*\{pr[ée]nom\}/gi,function(x){return p?x.replace(/\{.*\}/,function(){return p}):''})}
+function cpTel(t){return t.length===8?t.replace(/(\d\d)(?=\d)/g,'$1 '):'+'+t}
+function cpLien(t,x){return 'https://api.whatsapp.com/send?phone='+(t.length===8?'227'+t:t)+'&text='+encodeURIComponent(x)}
+function cpQuand(ms){var d=new Date(ms+36e5).toISOString();return d.slice(8,10)+'/'+d.slice(5,7)+' à '+d.slice(11,16)}
+function cpIds(){return Object.keys(CP).filter(function(i){return !CP[i].sup}).sort(function(a,b){return (CP[b].cree||0)-(CP[a].cree||0)})}
+function cpMettre(i,v){var e=$(i);if(document.activeElement!==e&&e.value!==v)e.value=v}
+function cpTout(){var I=cpIds();if(I.indexOf(CPI)<0)CPI=I[0]||'';
+ $('cp-sel').innerHTML=I.map(function(i){return '<option value="'+esc(i)+'">'+esc(CP[i].nom||'Sans nom')+' · '+fr(new Date((CP[i].cree||0)+36e5).toISOString())+'</option>'}).join('')||'<option value="">Aucune campagne</option>';$('cp-sel').value=CPI;
+ ['cp-form','cp-suivi','cp-del'].forEach(function(x){$(x).classList.toggle('hide',!CPI)});if(!CPI)return;
+ var c=CP[CPI];cpMettre('cp-nom',c.nom||'');cpMettre('cp-msg',c.msg||'');cpMettre('cp-grp',c.grp);cpMettre('cp-nums',c.nums||'');cpListe()}
+function cpListe(){var c=CP[CPI];if(!c)return;var D=cpDest(c),E=c.env||{},q=$('cp-q').value.trim().toLowerCase(),qn=q.replace(/\s/g,''),vide=!(c.msg||'').trim(),ok=0,h='';
+ $('cp-lz').classList.toggle('hide',c.grp!=='liste');$('cp-ap').textContent=cpTexte(c,D.L[0]?D.L[0].n:'')||'Le message est vide.';
+ $('cp-err').textContent=D.err.length?'Numéro non reconnu : '+D.err.slice(0,5).join(' ; ')+(D.err.length>5?'…':''):'';
+ D.L.forEach(function(x){var s=E[x.t]>0;if(s)ok++;if((CPF==='reste'&&s)||(CPF==='ok'&&!s))return;if(q&&x.n.toLowerCase().indexOf(q)<0&&x.t.indexOf(qn)<0)return;
+  h+='<div class="m"><div><div class="n">'+(esc(x.n)||'Sans nom')+'</div><div class="t">'+cpTel(x.t)+'</div>'+(s?'<span class="b v">✅ Envoyé le '+cpQuand(E[x.t])+'</span>':'<span class="b">À envoyer</span>')+'</div><div class="cpa">'
+   +(vide?'<span class="t">Message vide</span>':'<a class="'+(s?'re':'')+'" data-t="'+x.t+'" target="_blank" rel="noopener" href="'+esc(cpLien(x.t,cpTexte(c,x.n)))+'">'+(s?'Renvoyer':'📲 Envoyer')+'</a>')
+   +(s?'<button type="button" class="s" data-u="'+x.t+'">Pas envoyé</button>':'')+'</div></div>'});
+ var n=D.L.length;$('cp-cpt').textContent=ok+' envoyé'+(ok>1?'s':'')+' sur '+n+' · reste '+(n-ok);$('cp-bar').style.width=(n?100*ok/n:0)+'%';
+ [].forEach.call($('cp-fil').children,function(b){b.setAttribute('aria-pressed',b.dataset.f===CPF)});
+ $('cp-list').innerHTML=h||'<p class="t">'+(!n?'Ajoute des destinataires ci-dessus.':q?'Aucun résultat pour cette recherche.':CPF==='reste'?'Tout est envoyé.':'Aucun envoi pour l’instant.')+'</p>'}
+$('cp-new').onclick=function(){var t=Date.now();CPI='c'+t;CP[CPI]={cree:t,nom:'Campagne du '+fr(jour(0)),msg:'👋 Bonjour {prenom},\n\n\n\n🍀 Bonne chance, à bientôt.\n*Équipe Calcul Matrice Loto*',grp:'liste',nums:'',env:{}};CPF='reste';$('cp-q').value='';cpSauver(CPI,1);cpTout()};
+$('cp-del').onclick=function(){if(!CPI||!confirm('Supprimer la campagne « '+(CP[CPI].nom||'Sans nom')+' » et son suivi ?'))return;var c=CP[CPI];c.sup=1;c.msg=c.nums='';cpSauver(CPI,1);cpTout()};
+$('cp-sel').onchange=function(){CPI=this.value;cpLocal();cpTout()};
+[['cp-nom','nom'],['cp-msg','msg'],['cp-nums','nums'],['cp-grp','grp']].forEach(function(p){$(p[0]).addEventListener('input',function(){if(!CPI)return;CP[CPI][p[1]]=this.value;cpSauver(CPI);if(p[1]==='nom'){var o=$('cp-sel').selectedOptions[0];if(o)o.textContent=(this.value||'Sans nom')+' · '+fr(new Date(CP[CPI].cree+36e5).toISOString())}else cpListe()})});
+function cpInserer(x){var e=$('cp-msg'),a=e.selectionStart,b=e.selectionEnd;e.value=e.value.slice(0,a)+x+e.value.slice(b);e.focus();e.selectionStart=e.selectionEnd=a+x.length;e.dispatchEvent(new Event('input'))}
+$('cp-pre').onclick=function(){cpInserer('{prenom}')};$('cp-lien').onclick=function(){cpInserer('https://calcul-matrice-loto.pages.dev')};
+$('cp-q').oninput=cpListe;$('cp-fil').onclick=function(e){var b=e.target.closest('button');if(b){CPF=b.dataset.f;cpListe()}};
+$('cp-list').onclick=function(e){var a=e.target.closest('[data-t],[data-u]');if(!a)return;var c=CP[CPI],u=a.dataset.u;c.env=c.env||{};c.env[u||a.dataset.t]=u?-Date.now():Date.now();cpSauver(CPI,1);setTimeout(cpListe,u?0:400)};
 
 function b64(x){var r=atob(x),u=new Uint8Array(r.length);for(var i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u}
 $('bi').onclick=function(){var S=crypto.subtle,code=$('ic').value.trim(),f=$('if').files[0],ENC;
