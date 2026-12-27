@@ -7,7 +7,7 @@ HTML = r'''
   <button type="button" class="elo-b" id="eli-b" aria-expanded="false" aria-controls="eli" style="background:linear-gradient(135deg,#1d4fd8,#0d2f8a)"><span class="i" aria-hidden="true">🧮</span><span><b>Calcul des index E-Lotto</b><small>Index du ticket en Nap1 et Nap2</small></span></button>
   <div class="rec" id="eli" hidden>
     <p class="rec-h">Calcul des index E-Lotto</p>
-    <p class="eli-t">Écris l’index du ticket (en haut à droite, en bleu, par exemple <b>LT-HPumY</b>) ou prends le ticket en photo.</p>
+    <p class="eli-t">Écris l’index du ticket E-Lotto (en haut à droite, en bleu, par exemple <b>LT-HPumY</b>) ou le <b>numéro sous le code-barres d’un ticket LONANI</b> (par exemple 723613400685), ou prends le ticket en photo.</p>
     <input type="text" id="eli-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ex : LT-HPumY" maxlength="24">
     <label class="eli-ph" for="eli-photo">📷 Photo du ticket</label>
     <input type="file" id="eli-photo" accept="image/*" hidden>
@@ -40,18 +40,22 @@ CSS = r'''<style>
 
 JS = r'''<script>(function(){
   var $=function(i){return document.getElementById(i)};if(!$('eli'))return;
-  var b=$('eli-b'),box=$('eli'),code=$('eli-code'),st=$('eli-st'),r1=$('eli-r1'),r2=$('eli-r2'),calc=$('eli-calc'),IDX=null;
+  var b=$('eli-b'),box=$('eli'),code=$('eli-code'),st=$('eli-st'),r1=$('eli-r1'),r2=$('eli-r2'),calc=$('eli-calc'),IDX=null,LON=false;
   b.addEventListener('click',function(){var o=box.hidden;box.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');if(o)setTimeout(function(){code.focus()},50)});
   function pad(n){return (n<10?'0':'')+n}
   function nettoyer(v){v=String(v||'').replace(/\s+/g,'');v=v.replace(/^L[\s\-–—_.:]*T(?=[\s\-–—_.:])/i,'').replace(/^[\-–—_.:]+/,'');return v.replace(/[^A-Za-z0-9]/g,'')}
   function convertir(){var v=nettoyer(code.value);r2.innerHTML='';calc.hidden=true;IDX=null;
     if(v.length<2){r1.innerHTML='';st.textContent='Écris l’index du ticket (par exemple LT-HPumY).';return}
-    IDX=v.split('').map(function(c){var k=c.toLowerCase();return {c:c,v:/[a-z]/.test(k)?k.charCodeAt(0)-96:+k}});
+    LON=/^\d{8,}$/.test(v);
+    if(LON){IDX=[];for(var q=0;q<v.length;q+=2){var pq=v.substr(q,2);IDX.push({c:pq,v:+pq,w:pq.length})}}
+    else IDX=v.split('').map(function(c){var k=c.toLowerCase();return {c:c,v:/[a-z]/.test(k)?k.charCodeAt(0)-96:+k}});
     st.textContent='';
-    r1.innerHTML='<div class="eli-bx"><h4>🔤 Index convertis</h4><div class="eli-ch">'+IDX.map(function(x){return '<span class="eli-c"><b>'+x.c+'</b><i>'+pad(x.v)+'</i></span>'}).join('')+'</div>'+
+    r1.innerHTML=LON?'<div class="eli-bx"><h4>🎟️ Ticket LONANI : '+v+'</h4><div class="eli-ch">'+IDX.map(function(x){return '<span class="eli-c"><b>'+x.c+'</b><i>'+x.c+'</i></span>'}).join('')+'</div>'+
+      '<p>Numéro du ticket (sous le code-barres) découpé en paires</p></div>':
+      '<div class="eli-bx"><h4>🔤 Index convertis</h4><div class="eli-ch">'+IDX.map(function(x){return '<span class="eli-c"><b>'+x.c+'</b><i>'+pad(x.v)+'</i></span>'}).join('')+'</div>'+
       '<p>a=1, b=2, c=3 … z=26 · « LT- » est écarté</p></div>';
     calc.hidden=false}
-  function calculer(){if(!IDX)return;var paires=IDX.map(function(x){return pad(x.v)}),chif=paires.join(''),som=0;
+  function calculer(){if(!IDX)return;var paires=IDX.map(function(x){return LON?x.c:pad(x.v)}),chif=paires.join(''),som=0;if(LON)paires=paires.filter(function(p){return p.length===2&&+p>=1&&+p<=90});
     for(var i=0;i<chif.length;i++)som+=+chif[i];
     var n1=som;while(n1>90)n1-=90;if(n1<1)n1=90;
     // division exacte (nombre complet ÷ Nap1), avec assez de décimales
@@ -66,7 +70,7 @@ JS = r'''<script>(function(){
       '<div class="eli-bx"><h4>➗ Division</h4><p>'+(chif.replace(/^0+/,'')||'0')+' ÷ '+n1+' = '+entTxt+','+dec.slice(0,4)+'…</p></div>'+
       '<div class="eli-bx"><h4>🎱 Les 5 boules</h4><div class="eli-bl">'+B.map(function(p){return '<span>'+pad(p)+'</span>'}).join('')+'</div><p>Résultat de la division découpé en paires (01 à 90)</p>'+
       '<div class="eli-act"><button type="button" class="eli-cp" id="eli-cp">📋 Copier</button><a class="eli-wa" id="eli-wa" target="_blank" rel="noopener">Partager sur WhatsApp</a></div></div>';
-    var txt='🎟️ *Index E-Lotto :* '+codeTxt+'\n\n🎯 *Nap2 :* '+paires.join(' - ')+'\n🏆 *Nap1 :* '+chif.split('').join('+')+' = '+som+(som>90?' (−90 = '+pad(n1)+')':'')+'\n🎱 *5 boules :* '+B.map(pad).join(' - ')+'\n\n🍀 Bonne chance, à bientôt.\n*Équipe Calcul Matrice Loto*';
+    var txt=(LON?'🎟️ *Ticket LONANI :* ':'🎟️ *Index E-Lotto :* ')+codeTxt+'\n\n🎯 *Nap2 :* '+paires.join(' - ')+'\n🏆 *Nap1 :* '+chif.split('').join('+')+' = '+som+(som>90?' (−90 = '+pad(n1)+')':'')+'\n🎱 *5 boules :* '+B.map(pad).join(' - ')+'\n\n🍀 Bonne chance, à bientôt.\n*Équipe Calcul Matrice Loto (CML)*';
     $('eli-wa').href='https://api.whatsapp.com/send?text='+encodeURIComponent(txt);
     $('eli-cp').onclick=function(){var t=this;var ok=function(){t.textContent='✅ Copié';setTimeout(function(){t.textContent='📋 Copier'},1500)};
       if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,function(){prompt('Copie ce texte :',txt)});else prompt('Copie ce texte :',txt)};
@@ -85,14 +89,14 @@ JS = r'''<script>(function(){
   function toile(im,max,inv){var k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k),c=document.createElement('canvas');c.width=w;c.height=h;
     var x=c.getContext('2d');x.drawImage(im,0,0,w,h);var d=x.getImageData(0,0,w,h),p=d.data;
     for(var i=0;i<p.length;i+=4){var v=.3*p[i]+.59*p[i+1]+.11*p[i+2];if(inv)v=255-v;v=v>140?255:0;p[i]=p[i+1]=p[i+2]=v}x.putImageData(d,0,0);return c}
-  function trouver(t){t=String(t||'');var m=t.match(/L\s*T\s*[-–—_ ]\s*([A-Za-z0-9]{3,10})/)||t.match(/\bLT([A-Za-z0-9]{4,10})\b/);return m?m[1]:null}
+  function trouver(t){t=String(t||'');var m=t.match(/L\s*T\s*[-–—_ ]\s*([A-Za-z0-9]{3,10})/)||t.match(/\bLT([A-Za-z0-9]{4,10})\b/);if(m)return m[1];var n=t.replace(/[ \t]/g,'').match(/\b(\d{10,14})\b/);return n?'#'+n[1]:null}
   $('eli-photo').addEventListener('change',function(){var f=this.files&&this.files[0];this.value='';if(!f)return;
     st.textContent='Lecture de la photo… (quelques secondes)';r1.innerHTML='';r2.innerHTML='';calc.hidden=true;var IM;
     image(f).then(function(im){IM=im;return lecteur()}).then(function(w){
       var essais=[[1600,true],[1600,false],[1000,true]],i=0;
       function suivant(){if(i>=essais.length)return null;var e=essais[i++];return w.recognize(toile(IM,e[0],e[1])).then(function(o){var v=trouver(o&&o.data&&o.data.text);return v||suivant()})}
       return suivant()}).then(function(v){
-      if(v){code.value='LT-'+v;st.textContent='✅ Index lu : LT-'+v+'. Vérifie bien les lettres (majuscules et minuscules), corrige si besoin, puis appuie sur Convertir.';convertir();st.textContent='✅ Index lu : LT-'+v+'. Vérifie bien les lettres, corrige si besoin.'}
+      if(v&&v.charAt(0)==='#'){v=v.slice(1);code.value=v;convertir();st.textContent='✅ Numéro du ticket LONANI lu : '+v+'. Vérifie-le, corrige si besoin.'}else if(v){code.value='LT-'+v;st.textContent='✅ Index lu : LT-'+v+'. Vérifie bien les lettres (majuscules et minuscules), corrige si besoin, puis appuie sur Convertir.';convertir();st.textContent='✅ Index lu : LT-'+v+'. Vérifie bien les lettres, corrige si besoin.'}
       else st.textContent='Index non trouvé sur la photo. Rapproche-toi de l’index bleu (en haut à droite) ou écris-le à la main.'})
     .catch(function(){st.textContent='Lecture impossible sur cet appareil. Écris l’index à la main.'})});
 })();</script>'''
