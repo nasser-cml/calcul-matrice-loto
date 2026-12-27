@@ -65,7 +65,9 @@ function ouvrir(){var ci=document.querySelector('nav.menu button[aria-controls=p
 window.__ciDirOuvrir=ouvrir;
 function go(){var o=window.ciSub;if(o&&!o.__dir){window.ciSub=function(k){o(k);var D=document.getElementById('ci-dir');if(D)D.hidden=k!=='dir';
     if(k==='dir'){var abt=document.getElementById('ab-t');if(abt)abt.textContent='Résultats du jour Côte d’Ivoire';charger()}};window.ciSub.__dir=1}
-  var r=document.querySelector('button.cid-r');if(r)r.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();ouvrir()},true);
+  var r=document.querySelector('button.cid-r'),pc=document.querySelector('nav.menu button[aria-controls=p-ci]');
+  if(r&&pc){var pl=function(){if(r.previousElementSibling!==pc)pc.parentNode.insertBefore(r,pc.nextSibling);var g=pc.getAttribute('data-grp');if(g&&r.getAttribute('data-grp')!==g)r.setAttribute('data-grp',g);r.style.setProperty('order','99','important')};pl();setTimeout(pl,800);setTimeout(pl,2500)}
+  if(r)r.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();ouvrir()},true);
   if(/resultats-ci/i.test(location.hash))setTimeout(ouvrir,1500);
   setInterval(function(){var D=document.getElementById('ci-dir');if(D&&!D.hidden&&!document.hidden)charger()},120000)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,0)});else setTimeout(go,0)})();</script>'''
