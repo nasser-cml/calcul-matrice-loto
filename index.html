@@ -2065,7 +2065,7 @@ html body nav.menu.cartes.ios:not([data-v=home])>*>.tx{font-size:13px!important;
   var VIPFIN=(function(){if(!VIPTEL)return null;var td0=new Date(Date.now()+3600e3).toISOString().slice(0,10),f=null;
     [OUV[hashStr('OUV|'+VIPTEL)()],VIPLISTE[hashStr('VIPAUTO|'+VIPTEL)()]].forEach(function(x){if(x&&x>=td0&&(!f||x>f))f=x});return f})();
   window.__TESTV=true; // 15/12 : appli verrouillée pour tous (test), sauf Nasser
-  var GRATUIT=window.__GRATUIT=Date.now()<Date.parse('2026-12-28T08:00:00+01:00'); /* PROMO prolongée d'une semaine (jusqu'au 28/12 08h) ; ancien : PROMO week-end : 3 jours d’essai, jusqu’au lundi 21/12 08h00 */ // semaine gratuite pour tous : tout ouvert jusqu’au mardi 15/12 08h00
+  var GRATUIT=window.__GRATUIT=Date.now()<Date.parse('2027-01-01T00:00:00+01:00'); /* PROMO prolongée d'une semaine (jusqu'au 28/12 08h) ; ancien : PROMO week-end : 3 jours d’essai, jusqu’au lundi 21/12 08h00 */ // semaine gratuite pour tous : tout ouvert jusqu’au mardi 15/12 08h00
   // Déblocage par Nasser (outil « Débloquer un membre ») : code à 4 chiffres lié au numéro, valable 30 jours
   function codeDeblocDu(tel,iso){return String(1000+(hashStr('SHEMA-DEBLOC-2026|'+tel+'|'+iso)()%9000))}
   window.__codeDebloc=function(c){if(!VIPTEL||!/^\d{4}$/.test(c))return '';var n=new Date(Date.now()+3600e3),a=new Date(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate());
@@ -2128,7 +2128,7 @@ html body nav.menu.cartes.ios:not([data-v=home])>*>.tx{font-size:13px!important;
       document.getElementById('va-go').addEventListener('click',function(){location.reload()})});
     o.addEventListener('click',function(e){if(e.target&&e.target.id==='va-x')o.hidden=true});
   })();
-  if(ESTVIP)document.documentElement.classList.add('vip');
+  if(ESTVIP)document.documentElement.classList.add('vip');window.__ESTVIP=ESTVIP;
   var st=groupe?shemaGroupe():shema(cible,k);
   apply(st,true);
   if(ESTVIP){var nm=document.getElementById('nom');if(nm)nm.textContent='SHEMA VIP'}
@@ -2201,7 +2201,7 @@ html body nav.menu.cartes.ios:not([data-v=home])>*>.tx{font-size:13px!important;
     function fermer(){if(fini||!o)return;fini=true;window.__splashFini=true;o.classList.add('out');var x=o;setTimeout(function(){if(x.parentNode)x.parentNode.removeChild(x)},550)}
     function bloque(){var g=document.getElementById('gate'),f=document.getElementById('fete'),v=document.getElementById('vipacc'),pf=document.getElementById('pmufete');
       return (g&&!g.hidden)||(f&&!f.hidden&&!window.__TESTV)||(v&&!v.hidden&&v.parentNode)||(pf&&!pf.hidden&&pf.parentNode)||(window.__pmufete&&!pf&&!window.__pmufeteVu)}
-    function accueil1(){var bv=bienvenue(),el=bv.el,t=promoTurbo();
+    function accueil1(){var bv=bienvenue(),el=bv.el;if(window.__cmlVerr&&window.__cmlVerr())return bv;var t=promoTurbo();
       Array.prototype.forEach.call(t.querySelectorAll('.t5-c'),function(c){c.style.margin='10px auto 0';c.style.animation='none';el.insertBefore(c,el.querySelector('.sk'))});
       el.style.overflowY='auto';el.style.justifyContent='flex-start';el.style.paddingTop='18px';el.style.paddingBottom='60px';return {el:el,duree:bv.duree+6000}}
     function pmuSplash(){var P=window.__PMUG;if(!P||!P.chevaux||P.chevaux.length<6)return '';
@@ -2230,7 +2230,7 @@ html body nav.menu.cartes.ios:not([data-v=home])>*>.tx{font-size:13px!important;
       if(!fini)return;fini=false;
       if(rester!==true){var bv=accueil1();o=bv.el;var p1=false;
         var suite=function(){if(p1||fini||!o)return;p1=true;var x=o;x.classList.add('out');setTimeout(function(){if(x.parentNode)x.parentNode.removeChild(x)},550);
-          o=pageCI();o.addEventListener('click',fermer);document.body.appendChild(o);setTimeout(fermer,15000)};
+          o=(window.__cmlVerr&&window.__cmlVerr())?pageCadenas():pageCI();o.addEventListener('click',fermer);document.body.appendChild(o);setTimeout(fermer,15000)};
         o.addEventListener('click',suite);document.body.appendChild(o);setTimeout(suite,bv.duree);return}
       o=document.createElement('div');o.id='splash';o.setAttribute('role','dialog');o.setAttribute('aria-label','Mes boules du jour');
       o.innerHTML=HAUT+BOULES+'<div class="sn">Nap2'+(rester===true?' du jour':'')+'</div><div style="margin:14px 18px 0;max-width:360px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.08);border:1.5px solid #f4c542;font:800 15px/1.35 system-ui,sans-serif;color:#fff;text-align:center">Jouez ces boules en <b style="color:#f4c542">Côte d’Ivoire</b> aussi 🇨🇮 sur l’application <b style="color:#f4c542">E-Loto</b></div><div class="sk">'+(rester===true?'Touchez pour fermer':'Touchez pour continuer')+'</div>';
@@ -2291,17 +2291,36 @@ html body nav.menu.cartes.ios:not([data-v=home])>*>.tx{font-size:13px!important;
               '<div class="sk">Touchez pour continuer</div>'}}
       }catch(e){}
       return x}
+    
+    window.__cmlVerr=function(){try{return !window.__GRATUIT&&!window.__ESTVIP&&MONTEL!=='96508580'}catch(e){return false}};
+    function pageCadenas(){var x=document.createElement('div');x.id='splash';x.className='bv';x.setAttribute('role','dialog');x.setAttribute('aria-label','Accès VIP');
+      var nm=nomU(),wa='https://api.whatsapp.com/send?phone=22796508580&text='+encodeURIComponent('Bonjour Nasser 👋, je souhaite m’abonner au VIP CML (1 000 F / mois).'+(MONTEL?' Mon numéro : '+MONTEL:''));
+      x.innerHTML='<div style="text-align:center;padding:0 22px;max-width:420px">'+
+        '<div style="font-size:150px;line-height:1;filter:drop-shadow(0 0 26px rgba(244,197,66,.6));animation:cadP 1.6s ease-in-out infinite">🔒</div>'+
+        '<div style="margin-top:14px;font:900 30px/1.15 Arial Black,Arial,sans-serif;color:#f4c542">ACCÈS VIP</div>'+
+        '<p style="font:700 16px/1.5 system-ui,sans-serif;color:#fff;margin:12px 0 0">La promotion gratuite de CML est terminée depuis le 31 décembre 2026.</p>'+
+        '<p style="font:700 16px/1.5 system-ui,sans-serif;color:#fff;margin:8px 0 0">'+(nm?nm+', p':'P')+'our voir les pronostics du jour, abonne-toi au <b style="color:#f4c542">VIP : 1 000 F / mois</b>.</p>'+
+        '<a href="'+wa+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:block;margin:18px auto 0;max-width:300px;padding:15px;border-radius:14px;background:linear-gradient(135deg,#f4c542,#c99a1c);color:#1a1200;font:900 17px system-ui,sans-serif;text-decoration:none">👑 M’abonner au VIP</a>'+
+        '<div style="margin-top:16px;font:800 13px system-ui,sans-serif;color:#fff">🍀 Bonne chance, à bientôt.<b style="display:block;color:#f4c542;font:900 14px Arial Black,Arial,sans-serif;margin-top:2px">Équipe Calcul Matrice Loto (CML)</b></div></div>'+
+        '<style>@keyframes cadP{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}</style><div class="sk">Touchez pour continuer</div>';
+      return x}
+    function resVeille(){try{var A=R[0];if(!A)return null;var p=A.d.split('-'),dA=new Date(+p[0],+p[1]-1,+p[2]),aj=new Date(Date.now()+3600e3).toISOString().slice(0,10);
+      var y=document.createElement('div');y.className='rvl';y.style.cssText='display:block;width:calc(100% - 36px);height:auto;margin:16px auto 0;max-width:360px;padding:14px 12px;box-sizing:border-box;opacity:0;animation:rvIn .7s ease forwards;border-radius:16px;background:rgba(255,255,255,.08);border:1.5px solid #f4c542;text-align:center';
+      y.innerHTML='<div style="font:900 18px system-ui,sans-serif;color:#f4c542">🇳🇪 '+(A.d===aj?'Résultat du jour':'Résultat de la veille')+' · Loto Niger</div><div style="font:700 15px system-ui,sans-serif;color:#fff;opacity:.9;margin:4px 0 10px">'+NOMS[dA.getDay()]+' '+pad(dA.getDate())+'/'+pad(dA.getMonth()+1)+' · Tirage N° '+A.t+'</div>'+
+        '<div style="display:flex;justify-content:center;gap:7px">'+A.n.map(function(v){return '<span style="width:50px;height:50px;flex:0 0 50px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#ffb066,#e05206 60%,#a33a00);color:#fff;font:900 22px Arial Black,Arial,sans-serif;box-shadow:inset -2px -3px 5px rgba(0,0,0,.35)">'+pad(v)+'</span>'}).join('')+'</div><style>@keyframes rvIn{to{opacity:1}}</style>';
+      return y}catch(e){return null}}
     function bienvenue(){
       var nm=nomU(),msg=msgAuHasard(),now=new Date(),hh=pad(now.getHours())+'h'+pad(now.getMinutes());
       var FLAG=HAUT.slice(0,HAUT.indexOf('<div class="sl">'));
       var x=document.createElement('div');x.id='splash';x.className='bv';x.setAttribute('role','dialog');x.setAttribute('aria-label','Bienvenue');
-      var L=[['bvA','Calcul Matrice Loto'],['bvh','Bonjour'+(nm?' '+nm:'')+' 👋']].concat(window.__TESTV&&!VIPFIN?(DEBLOC?[['bvV','🔓 '+(nm?nm+', t':'T')+'on accès est actif'],['bvV2','jusqu’au '+DEBLOC.split('-').reverse().join('/')]]:GRATUIT?[['bvG','🎁 '+(nm?nm+', a':'A')+'ccès gratuit : promotion'],['bvV2','une semaine offerte à tous']]:[]):VIPFIN?[['bvV','👑 '+(nm?nm+', t':'T')+'u es membre VIP'],['bvV2','jusqu’au '+VIPFIN.split('-').reverse().join('/')]]:GRATUIT?[['bvG','🎁 '+(nm?nm+', a':'A')+'ccès gratuit : 3 jours d’essai']]:[]).concat([['FLAG'],['sl','LOTO NIGER'],['st',NOMS[cible.getDay()]+' · Tirage N° '+numTirage(cible)],['bvd',dateLongue(cible)+' · '+hh],['bvm',msg]]);
+      var L=[['bvA','Calcul Matrice Loto'],['bvh','Bonjour'+(nm?' '+nm:'')+' 👋']].concat(window.__TESTV&&!VIPFIN?(DEBLOC?[['bvV','🔓 '+(nm?nm+', t':'T')+'on accès est actif'],['bvV2','jusqu’au '+DEBLOC.split('-').reverse().join('/')]]:GRATUIT?[['bvG','🎁 '+(nm?nm+', a':'A')+'ccès gratuit : promotion'],['bvV2','offert à tous jusqu’au 31/12']]:[]):VIPFIN?[['bvV','👑 '+(nm?nm+', t':'T')+'u es membre VIP'],['bvV2','jusqu’au '+VIPFIN.split('-').reverse().join('/')]]:GRATUIT?[['bvG','🎁 '+(nm?nm+', a':'A')+'ccès gratuit jusqu’au 31/12']]:[]).concat([['FLAG'],['sl','LOTO NIGER'],['st',NOMS[cible.getDay()]+' · Tirage N° '+numTirage(cible)],['bvd',dateLongue(cible)+' · '+hh],['bvm',msg]]);
       var t=0.3,k=0;
       L.forEach(function(l){
         if(l[0]==='FLAG'){var f=document.createElement('div');f.className='bvf';f.style.animationDelay=t+'s';f.innerHTML=FLAG;x.appendChild(f);t+=0.5;return}
         var d=document.createElement('div');d.className='bvl '+l[0];
         l[1].split(/\s+/).forEach(function(w){var sp=document.createElement('span');sp.textContent=w;sp.style.animationDelay=t.toFixed(2)+'s';d.appendChild(sp);t+=0.17;k++});
         t+=0.25;x.appendChild(d)});
+      if(window.__cmlVerr&&window.__cmlVerr()){var rv=resVeille();if(rv){rv.style.animationDelay=t.toFixed(2)+'s';x.appendChild(rv);t+=0.6}}
       var sk=document.createElement('div');sk.className='sk';sk.textContent='Touchez pour continuer';x.appendChild(sk);
       return {el:x,duree:Math.min(12000,Math.max(5500,Math.round(t*1000)+2500))}}
 
@@ -3250,7 +3269,7 @@ html body nav.menu.cartes.ios:not([data-v=home])>*>.tx{font-size:13px!important;
         function maj(){var n=cap($('ins-n').value),r=cap($('ins-r').value),t=t8($('ins-t').value),out=$('ins-res');
           if(t.length!==8||!(n||r)){out.innerHTML='<p style="opacity:.7;font-size:14px">Entre au moins le nom ou le prénom et un numéro à 8 chiffres.</p>';return}
           var ci=cIns(t),pay=$('ins-d').checked,nw=new Date(Date.now()+3600e3),iso=nw.toISOString().slice(0,10),fin=new Date(nw.getTime()+29*864e5),fl=String(fin.getUTCDate()).padStart(2,'0')+'/'+String(fin.getUTCMonth()+1).padStart(2,'0')+'/'+fin.getUTCFullYear(),cd=cDeb(t,iso);
-          var promo=window.__GRATUIT?'\n🎁 Promo : *une semaine gratuite* pour tous, profites-en.\n':'';
+          var promo=window.__GRATUIT?'\n🎁 Promo : *CML gratuit pour tous jusqu’au 31 décembre*, profites-en.\n':'';
           var msg='Bonjour '+(r||n)+' 👋\n\n*Bienvenue sur Calcul Matrice Loto et PMU* ✅\nTon inscription est enregistrée.\n'+promo+
             (pay?'\n*Accès complet activé* jusqu’au *'+fl+'*\nCode de déblocage : *'+cd+'*\n(bouton 🔓 Débloquer dans l’appli)\n':'')+
             '\nOuvre l’application, entre ton numéro *'+t+'* et appuie sur *Valider*.\nSi un code est demandé : *'+ci+'*\n\n'+LIEN+'\n\nBonne chance 🍀\nNasser – WhatsApp 96508580';
@@ -4563,7 +4582,7 @@ try{window.__PMUG=PMU}catch(e){}
       return 'https://api.whatsapp.com/send?phone=22796508580&text='+encodeURIComponent(msg);
     }
     var tel2=document.getElementById('g-tel2');
-    function etape2(){if(!tel2.value)tel2.value=tel.value;f1.hidden=true;f2.hidden=false;if(false){cin.style.display='none';if(cin.parentNode&&cin.parentNode.classList.contains('fld'))cin.parentNode.style.display='none';f2.querySelectorAll('*').forEach(function(x){if(x.children.length)return;var t=x.textContent.trim();if(t==='Code reçu')x.style.display='none';else if(t==='CODE')x.textContent='CONNEXION GRATUITE';else if(/^Écris ton numéro WhatsApp\. Si tu es déjà inscrit/.test(t))x.textContent='🎁 Promo week-end : 3 jours d’essai gratuit. Écris ton numéro WhatsApp et appuie sur Valider.'})}try{(tel2.value?cin:tel2).focus()}catch(e){}}
+    function etape2(){if(!tel2.value)tel2.value=tel.value;f1.hidden=true;f2.hidden=false;if(false){cin.style.display='none';if(cin.parentNode&&cin.parentNode.classList.contains('fld'))cin.parentNode.style.display='none';f2.querySelectorAll('*').forEach(function(x){if(x.children.length)return;var t=x.textContent.trim();if(t==='Code reçu')x.style.display='none';else if(t==='CODE')x.textContent='CONNEXION GRATUITE';else if(/^Écris ton numéro WhatsApp\. Si tu es déjà inscrit/.test(t))x.textContent='🎁 Promotion : CML gratuit pour tous jusqu’au 31 décembre. Écris ton numéro WhatsApp et appuie sur Valider.'})}try{(tel2.value?cin:tel2).focus()}catch(e){}}
     var info=null;try{info=JSON.parse(lire(KEY1)||'null')}catch(e){}
     if(info&&info.t){nom.value=info.n||'';pre.value=info.p||'';tel.value=info.t;go.href=lien();renv.href=lien();etape2()}
     [nom,pre,tel].forEach(function(i){i.addEventListener('input',function(){go.href=lien();err.textContent=''})});
@@ -4927,7 +4946,7 @@ html body nav.menu.cartes.ios>*>.ic,html body nav.menu.cartes.ios>*>.elo-lg,html
 <script id="verrou-appli">
 /* Appli fermée : seuls les VIP, Nasser et les gagnants du dernier tirage y ont accès */
 (function(){
-  var OUVERT_A_TOUS=Date.now()<Date.parse('2026-12-28T08:00:00+01:00'); /* PROMO week-end 18-20/12 : 3 jours d’essai pour tous */ // semaine gratuite pour tous (jusqu’au mardi 15/12 08h00)
+  var OUVERT_A_TOUS=Date.now()<Date.parse('2027-01-01T00:00:00+01:00'); /* PROMO week-end 18-20/12 : 3 jours d’essai pour tous */ // semaine gratuite pour tous (jusqu’au mardi 15/12 08h00)
   var BLOQUES=(window.__ACC&&window.__ACC.bloques)||['42995367','89283209']; // numéros désactivés par Nasser (aucun accès, même pendant la semaine gratuite)
   function ok(){var A=window.__APPST||{};if(A.tel&&BLOQUES.indexOf(String(A.tel).slice(-8))>=0)return false;if(OUVERT_A_TOUS)return true;
     if(A.tel==='96508580')return true;
@@ -5560,8 +5579,8 @@ if(L(KEY)==='1'&&i&&i.t){var t=t8(i.t);
 function entrer(t,n,p){S(KEY1,JSON.stringify({n:n||'',p:p||'',t:t}));S(KEY,'1');try{location.reload()}catch(e){}}
 var tel=document.getElementById('g-tel'),go=document.getElementById('g-go'),tel2=document.getElementById('g-tel2'),cin=document.getElementById('g-code'),
  deja=document.getElementById('g-deja'),nom=document.getElementById('g-nom'),pre=document.getElementById('g-pre');
-if(Date.now()<Date.parse('2026-12-28T08:00:00+01:00')){var card=document.getElementById('gform'),bn=document.createElement('div');
- bn.innerHTML='<b style="display:block;font-size:17px">🎁 Promotion : une semaine gratuite !</b>Inscris-toi maintenant et profite de tout CML gratuitement : Shema, Croix, Côte d’Ivoire et PMU.';
+if(Date.now()<Date.parse('2027-01-01T00:00:00+01:00')){var card=document.getElementById('gform'),bn=document.createElement('div');
+ bn.innerHTML='<b style="display:block;font-size:17px">🎁 Promotion : CML gratuit jusqu’au 31 décembre !</b>Inscris-toi maintenant et profite de tout CML gratuitement : Shema, Croix, Côte d’Ivoire et PMU.';
  bn.style.cssText='background:#1f9d55;color:#fff;border-radius:14px;padding:12px 14px;margin:2px 0 14px;font:15px/1.4 system-ui,sans-serif;text-align:center';
  var sub=card&&card.querySelector('.gsub');if(sub)sub.after(bn);else if(card)card.prepend(bn)}
 if(deja){deja.textContent='🔑 Déjà inscrit ? Connexion avec mon numéro';deja.style.setProperty('display','block','important');deja.style.setProperty('margin','4px 0 14px');var lb0=document.querySelector('label[for="g-nom"]');if(lb0)lb0.parentNode.insertBefore(deja,lb0)}
