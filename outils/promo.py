@@ -6,13 +6,13 @@ FIN = '2027-01-01T00:00:00+01:00'
 CADENAS = r'''
     window.__cmlVerr=function(){try{return !window.__GRATUIT&&!window.__ESTVIP&&MONTEL!=='96508580'}catch(e){return false}};
     function pageCadenas(){var x=document.createElement('div');x.id='splash';x.className='bv';x.setAttribute('role','dialog');x.setAttribute('aria-label','Accès VIP');
-      var nm=nomU(),wa='https://api.whatsapp.com/send?phone=22796508580&text='+encodeURIComponent('Bonjour Nasser 👋, je souhaite m’abonner au VIP CML (1 000 F / mois).'+(MONTEL?' Mon numéro : '+MONTEL:''));
+      var nm=nomU(),wa='https://api.whatsapp.com/send?phone=22796508580&text='+encodeURIComponent('Bonjour Nasser 👋, je souhaite réactiver mon abonnement VIP CML.'+(MONTEL?' Mon numéro : '+MONTEL:''));
       x.innerHTML='<div style="text-align:center;padding:0 22px;max-width:420px">'+
         '<div style="font-size:150px;line-height:1;filter:drop-shadow(0 0 26px rgba(244,197,66,.6));animation:cadP 1.6s ease-in-out infinite">🔒</div>'+
         '<div style="margin-top:14px;font:900 30px/1.15 Arial Black,Arial,sans-serif;color:#f4c542">ACCÈS VIP</div>'+
         '<p style="font:700 16px/1.5 system-ui,sans-serif;color:#fff;margin:12px 0 0">La promotion gratuite de CML est terminée depuis le 31 décembre 2026.</p>'+
-        '<p style="font:700 16px/1.5 system-ui,sans-serif;color:#fff;margin:8px 0 0">'+(nm?nm+', p':'P')+'our voir les pronostics du jour, abonne-toi au <b style="color:#f4c542">VIP : 1 000 F / mois</b>.</p>'+
-        '<a href="'+wa+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:block;margin:18px auto 0;max-width:300px;padding:15px;border-radius:14px;background:linear-gradient(135deg,#f4c542,#c99a1c);color:#1a1200;font:900 17px system-ui,sans-serif;text-decoration:none">👑 M’abonner au VIP</a>'+
+        '<p style="font:700 16px/1.5 system-ui,sans-serif;color:#fff;margin:8px 0 0">'+(nm?nm+', p':'P')+'our voir les pronostics du jour, réactive ton <b style="color:#f4c542">abonnement VIP</b>.</p>'+
+        '<a href="'+wa+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:block;margin:18px auto 0;max-width:300px;padding:15px;border-radius:14px;background:linear-gradient(135deg,#f4c542,#c99a1c);color:#1a1200;font:900 17px system-ui,sans-serif;text-decoration:none">👑 Réactiver mon abonnement</a>'+
         '<div style="margin-top:16px;font:800 13px system-ui,sans-serif;color:#fff">🍀 Bonne chance, à bientôt.<b style="display:block;color:#f4c542;font:900 14px Arial Black,Arial,sans-serif;margin-top:2px">Équipe Calcul Matrice Loto (CML)</b></div></div>'+
         '<style>@keyframes cadP{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}</style><div class="sk">Touchez pour continuer</div>';
       return x}
