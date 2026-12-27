@@ -121,8 +121,26 @@
     "dr": "M. ABRIVARD"
    }
   ],
-  "inter": [],
-  "tocard": null,
+  "inter": [
+   {
+    "s": "Cotes PMU (favoris)",
+    "l": [
+     17,
+     18,
+     8,
+     11,
+     4,
+     7,
+     15,
+     14
+    ]
+   }
+  ],
+  "tocard": {
+   "n": 14,
+   "nom": "KEEP ASKING",
+   "txt": "Tocard choisi automatiquement : cote 22.0/1 et bonne musique (1a3a1a1a1a3a)."
+  },
   "source": "PMU"
  },
  "resultats": [
