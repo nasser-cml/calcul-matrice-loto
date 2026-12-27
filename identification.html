@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>S’identifier · Calcul Matrice Loto</title>
+<meta property="og:title" content="S’identifier · Calcul Matrice Loto">
+<meta property="og:description" content="Campagne d’identification des membres du groupe, contre les arnaques.">
+<meta property="og:image" content="https://calcul-matrice-loto.pages.dev/icon-512.png">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 -apple-system,system-ui,Roboto,sans-serif;background:#0d1b2a;color:#eef}
+main{max-width:480px;margin:0 auto;padding:24px 16px 40px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:20px}header img{width:48px;height:48px;border-radius:12px}header b{font-size:17px;line-height:1.25}
+h1{font-size:26px;line-height:1.2;margin:0 0 8px}p{margin:0 0 18px;color:#c3d2e4}
+label{display:block;font-weight:700;margin:0 0 6px}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #4a6a8c;background:#14263b;color:#fff;font:inherit;margin-bottom:16px}
+input::placeholder{color:#8ea6c0}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #7ec8ff;outline-offset:2px}
+button,.bt{display:block;width:100%;padding:16px;border:0;border-radius:12px;background:#1a8049;color:#fff;font:800 18px/1.2 -apple-system,system-ui,Roboto,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+#err{color:#ffd27a;font-weight:700;margin:0 0 12px}#err:empty{display:none}
+.n{margin:20px 0 0;font-size:15px}[hidden]{display:none!important}
+.l{background:none;color:#9fd0ff;font-size:16px;margin-top:8px}
+</style></head><body><main>
+<header><img src="icon-192.png" alt=""><b>Calcul Matrice Loto et PMU</b></header>
+<form id="f" novalidate>
+ <h1>Identifie-toi pour rester dans le groupe</h1>
+ <p>L’identification protège les membres contre les arnaques. Elle est gratuite et <b>obligatoire avant le 1er janvier 2027</b>.</p>
+ <label for="nom">Nom</label><input id="nom" autocomplete="family-name" maxlength="40">
+ <label for="pre">Prénom</label><input id="pre" autocomplete="given-name" maxlength="40">
+ <label for="tel">Numéro WhatsApp</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" placeholder="90 12 34 56">
+ <div id="err" role="alert"></div>
+ <button>S’identifier</button>
+ <p class="n">WhatsApp s’ouvre avec ton identification déjà écrite : il reste à appuyer sur Envoyer. Ton nom et ton numéro sont reçus par l’administrateur du groupe, qui les garde pour savoir qui est membre et te contacter.</p>
+ <p class="n">Nous ne demandons ni argent, ni mot de passe, ni code pour t’identifier.</p>
+</form>
+<section id="fin" hidden>
+ <h1 tabindex="-1" id="ft">Dernière étape : envoie le message</h1>
+ <p>Dans WhatsApp, appuie sur Envoyer. Ton identification est terminée quand le message est parti.</p>
+ <a class="bt" id="wa" target="_blank" rel="noopener">Ouvrir WhatsApp</a>
+ <button type="button" class="l" id="cor">Corriger mes informations</button>
+</section>
+</main><script>
+(function(){function $(i){return document.getElementById(i)}
+function net(x){return x.replace(/[\r\n*_~]+/g,' ').replace(/\s+/g,' ').trim()}
+function num(x){var n=x.replace(/\D/g,'').replace(/^00/,'');if(n.length===11&&n.slice(0,3)==='227')n=n.slice(3);if(n.length===8)return '227'+n;return n.length>=10&&n.length<=15?n:''}
+function err(t,i){$('err').textContent=t;$(i).focus()}
+$('f').onsubmit=function(e){e.preventDefault();var n=net($('nom').value),p=net($('pre').value),t=num($('tel').value);$('err').textContent='';
+ if(n.length<2)return err('Écris ton nom.','nom');if(p.length<2)return err('Écris ton prénom.','pre');
+ if(!t)return err('Vérifie ton numéro : 8 chiffres au Niger, ou avec l’indicatif du pays (ex. +229…).','tel');
+ var u='https://api.whatsapp.com/send?phone=22796508580&text='+encodeURIComponent('Identification CML\nNom : '+n+'\nPrénom : '+p+'\nWhatsApp : +'+t);
+ $('wa').href=u;$('f').hidden=true;$('fin').hidden=false;$('ft').focus();location.href=u};
+$('cor').onclick=function(){$('fin').hidden=true;$('f').hidden=false;$('nom').focus()};
+})();
+</script></body></html>

@@ -50,7 +50,7 @@ select{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1
    <b>📣 Campagne WhatsApp, numéro par numéro</b>
    <label for="cp-sel">Campagne</label>
    <select id="cp-sel"></select>
-   <div class="cpr"><button type="button" class="g" id="cp-new">Nouvelle campagne</button><button type="button" class="s" id="cp-del">Supprimer</button></div>
+   <div class="cpr"><button type="button" class="g" id="cp-new">Nouvelle campagne</button><button type="button" id="cp-mod">🪪 Campagne d’identification</button><button type="button" class="s" id="cp-del">Supprimer</button></div>
    <div id="cp-form">
     <label for="cp-nom">Nom de la campagne</label>
     <input id="cp-nom" placeholder="Ex. Réabonnement janvier">
@@ -71,9 +71,17 @@ select{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1
    <div id="cp-cpt" style="margin-top:8px;font-weight:700"></div>
    <div class="cpb"><i id="cp-bar"></i></div>
    <div id="cp-etat" class="t"></div>
-   <div class="cpr" id="cp-fil" style="margin-top:10px"><button type="button" class="s" data-f="reste">À envoyer</button><button type="button" class="s" data-f="ok">Envoyés</button><button type="button" class="s" data-f="tout">Tous</button></div>
+   <div class="cpr" id="cp-fil" style="margin-top:10px"><button type="button" class="s" data-f="reste">À envoyer</button><button type="button" class="s" data-f="ok">Envoyés</button><button type="button" class="s" data-f="tout">Tous</button><button type="button" class="s" data-f="nonid">Non identifiés</button></div>
    <input id="cp-q" placeholder="Rechercher un nom ou un numéro" aria-label="Rechercher un nom ou un numéro">
    <div id="cp-list"></div>
+  </div>
+  <div class="c" id="cp-ident">
+   <b>🪪 Identifications reçues <span id="id-n" class="t"></span></b>
+   <p class="t">Colle ici un ou plusieurs messages « Identification CML » reçus sur WhatsApp. Vérifie que le numéro écrit est bien celui qui t’a envoyé le message.</p>
+   <textarea id="id-msg" rows="5" aria-label="Messages d’identification reçus" placeholder="Identification CML&#10;Nom : …&#10;Prénom : …&#10;WhatsApp : …"></textarea>
+   <button type="button" class="g" id="id-ok">Enregistrer</button>
+   <div id="id-r" class="t" role="status" style="margin-top:8px"></div>
+   <details style="margin-top:10px"><summary>Voir les personnes identifiées</summary><div id="id-list"></div></details>
   </div>
  </div>
 
@@ -491,8 +499,8 @@ $('ba').onclick=function(){var t=$('at').value.replace(/\D/g,'').slice(-8),nom=$
   $('an').value='';$('at').value='';$('amsg').value='';$('ap').checked=false})};
 
 // Campagnes WhatsApp : tout est gardé dans membres/_campagnes (lisible par l'admin seul) et en copie sur le téléphone
-var CP={},CPS={},CPF='reste',CPI='',cpStop=null,cpT=null,cpKO=0,CPD=MB.doc('_campagnes');
-try{CP=JSON.parse(localStorage.getItem('adm_camp')||'{}');CPS=JSON.parse(localStorage.getItem('adm_camp_att')||'{}');CPI=localStorage.getItem('adm_camp_id')||''}catch(e){}
+var CP={},CPS={},CPF='reste',CPI='',cpStop=null,cpT=null,cpKO=0,IDN={},CPD=MB.doc('_campagnes');
+try{CP=JSON.parse(localStorage.getItem('adm_camp')||'{}');CPS=JSON.parse(localStorage.getItem('adm_camp_att')||'{}');CPI=localStorage.getItem('adm_camp_id')||'';IDN=JSON.parse(localStorage.getItem('adm_ident')||'{}')}catch(e){}
 function onglet(c){$('app').classList.toggle('cp',!!c);$('og-c').setAttribute('aria-pressed',!!c);$('og-g').setAttribute('aria-pressed',!c);try{history.replaceState(null,'',c?'#campagne':location.pathname)}catch(e){}window.scrollTo(0,0)}
 $('og-g').onclick=function(){onglet(0)};$('og-c').onclick=function(){onglet(1)};
 function cpLocal(){try{localStorage.setItem('adm_camp',JSON.stringify(CP));localStorage.setItem('adm_camp_att',JSON.stringify(CPS));localStorage.setItem('adm_camp_id',CPI)}catch(e){}}
@@ -505,7 +513,7 @@ function cpSauver(id,vite){CP[id].m=Date.now();CPS[id]=1;cpLocal();clearTimeout(
 function cpFusion(R){Object.keys(R).forEach(function(id){var a=CP[id],b=R[id];if(!a){CP[id]=b;return}
  var s=Object.assign({},b.env);Object.keys(a.env||{}).forEach(function(t){if(!s[t]||Math.abs(a.env[t])>Math.abs(s[t]))s[t]=a.env[t]});
  CP[id]=Object.assign({},(a.m||0)>(b.m||0)?a:b,{env:s})})}
-function cpEcouter(){if(cpStop)cpStop();cpStop=CPD.onSnapshot(function(d){if(d.metadata.hasPendingWrites)return;cpFusion((d.exists&&d.data().camp)||{});cpLocal();cpTout();if(!cpKO){cpKO=1;Object.keys(CPS).forEach(function(id){if(CP[id])cpPousser(id)})}},
+function cpEcouter(){if(cpStop)cpStop();cpStop=CPD.onSnapshot(function(d){if(d.metadata.hasPendingWrites)return;cpFusion((d.exists&&d.data().camp)||{});IDN=(d.exists&&d.data().ident)||{};idLocal();cpLocal();cpTout();if(!cpKO){cpKO=1;Object.keys(CPS).forEach(function(id){if(CP[id])cpPousser(id)})}},
  function(e){if(auth.currentUser)cpEtat('Suivi gardé sur cet appareil seulement ('+e.code+').')});cpTout()}
 function cpNum(x){var n=x.replace(/\D/g,'').replace(/^00/,'');if(n.length===11&&n.slice(0,3)==='227')n=n.slice(3);return n.length===8||(n.length>=10&&n.length<=15)?n:''}
 function cpDest(c){var auj=jour(0),L=[],vu={},err=[];
@@ -519,21 +527,34 @@ function cpLien(t,x){return 'https://api.whatsapp.com/send?phone='+(t.length===8
 function cpQuand(ms){var d=new Date(ms+36e5).toISOString();return d.slice(8,10)+'/'+d.slice(5,7)+' à '+d.slice(11,16)}
 function cpIds(){return Object.keys(CP).filter(function(i){return !CP[i].sup}).sort(function(a,b){return (CP[b].cree||0)-(CP[a].cree||0)})}
 function cpMettre(i,v){var e=$(i);if(document.activeElement!==e&&e.value!==v)e.value=v}
-function cpTout(){var I=cpIds();if(I.indexOf(CPI)<0)CPI=I[0]||'';
+function cpTout(){idListe();var I=cpIds();if(I.indexOf(CPI)<0)CPI=I[0]||'';
  $('cp-sel').innerHTML=I.map(function(i){return '<option value="'+esc(i)+'">'+esc(CP[i].nom||'Sans nom')+' · '+fr(new Date((CP[i].cree||0)+36e5).toISOString())+'</option>'}).join('')||'<option value="">Aucune campagne</option>';$('cp-sel').value=CPI;
  ['cp-form','cp-suivi','cp-del'].forEach(function(x){$(x).classList.toggle('hide',!CPI)});if(!CPI)return;
  var c=CP[CPI];cpMettre('cp-nom',c.nom||'');cpMettre('cp-msg',c.msg||'');cpMettre('cp-grp',c.grp);cpMettre('cp-nums',c.nums||'');cpListe()}
 function cpListe(){var c=CP[CPI];if(!c)return;var D=cpDest(c),E=c.env||{},q=$('cp-q').value.trim().toLowerCase(),qn=q.replace(/\s/g,''),vide=!(c.msg||'').trim(),ok=0,h='';
  $('cp-lz').classList.toggle('hide',c.grp!=='liste');$('cp-ap').textContent=cpTexte(c,D.L[0]?D.L[0].n:'')||'Le message est vide.';
  $('cp-err').textContent=D.err.length?'Numéro non reconnu : '+D.err.slice(0,5).join(' ; ')+(D.err.length>5?'…':''):'';
- D.L.forEach(function(x){var s=E[x.t]>0;if(s)ok++;if((CPF==='reste'&&s)||(CPF==='ok'&&!s))return;if(q&&x.n.toLowerCase().indexOf(q)<0&&x.t.indexOf(qn)<0)return;
-  h+='<div class="m"><div><div class="n">'+(esc(x.n)||'Sans nom')+'</div><div class="t">'+cpTel(x.t)+'</div>'+(s?'<span class="b v">✅ Envoyé le '+cpQuand(E[x.t])+'</span>':'<span class="b">À envoyer</span>')+'</div><div class="cpa">'
+ D.L.forEach(function(x){var s=E[x.t]>0;if(s)ok++;var id=IDN[x.t]&&IDN[x.t].d;if((CPF==='reste'&&s)||(CPF==='ok'&&!s)||(CPF==='nonid'&&id))return;if(q&&x.n.toLowerCase().indexOf(q)<0&&x.t.indexOf(qn)<0)return;
+  h+='<div class="m"><div><div class="n">'+(esc(x.n)||'Sans nom')+'</div><div class="t">'+cpTel(x.t)+'</div>'+(s?'<span class="b v">✅ Envoyé le '+cpQuand(E[x.t])+'</span>':'<span class="b">À envoyer</span>')+(id?'<span class="b v">🪪 Identifié</span>':'')+'</div><div class="cpa">'
    +(vide?'<span class="t">Message vide</span>':'<a class="'+(s?'re':'')+'" data-t="'+x.t+'" target="_blank" rel="noopener" href="'+esc(cpLien(x.t,cpTexte(c,x.n)))+'">'+(s?'Renvoyer':'📲 Envoyer')+'</a>')
    +(s?'<button type="button" class="s" data-u="'+x.t+'">Pas envoyé</button>':'')+'</div></div>'});
  var n=D.L.length;$('cp-cpt').textContent=ok+' envoyé'+(ok>1?'s':'')+' sur '+n+' · reste '+(n-ok);$('cp-bar').style.width=(n?100*ok/n:0)+'%';
  [].forEach.call($('cp-fil').children,function(b){b.setAttribute('aria-pressed',b.dataset.f===CPF)});
- $('cp-list').innerHTML=h||'<p class="t">'+(!n?'Ajoute des destinataires ci-dessus.':q?'Aucun résultat pour cette recherche.':CPF==='reste'?'Tout est envoyé.':'Aucun envoi pour l’instant.')+'</p>'}
-$('cp-new').onclick=function(){var t=Date.now();CPI='c'+t;CP[CPI]={cree:t,nom:'Campagne du '+fr(jour(0)),msg:'👋 Bonjour {prenom},\n\n\n\n🍀 Bonne chance, à bientôt.\n*Équipe Calcul Matrice Loto*',grp:'liste',nums:'',env:{}};CPF='reste';$('cp-q').value='';cpSauver(CPI,1);cpTout()};
+ $('cp-list').innerHTML=h||'<p class="t">'+(!n?'Ajoute des destinataires ci-dessus.':q?'Aucun résultat pour cette recherche.':CPF==='reste'?'Tout est envoyé.':CPF==='nonid'?'Tout le monde est identifié.':'Aucun envoi pour l’instant.')+'</p>'}
+function cpCreer(nom,m,grp){var t=Date.now();CPI='c'+t;CP[CPI]={cree:t,nom:nom,msg:m,grp:grp,nums:'',env:{}};CPF='reste';$('cp-q').value='';cpSauver(CPI,1);cpTout()}
+$('cp-new').onclick=function(){cpCreer('Campagne du '+fr(jour(0)),'👋 Bonjour {prenom},\n\n\n\n🍀 Bonne chance, à bientôt.\n*Équipe Calcul Matrice Loto*','liste')};
+$('cp-mod').onclick=function(){cpCreer('Identification des membres','👋 Bonjour {prenom},\n\n🛡️ *Campagne d’identification*\nPour empêcher les arnaques dans le groupe Calcul Matrice Loto, nous identifions tous les membres.\n\n⚠️ *Identification obligatoire avant le 1er janvier 2027*\nSans identification à cette date, tu ne pourras plus rester dans le groupe.\n\n👇 *Appuie ici pour t’identifier :*\nhttps://calcul-matrice-loto.pages.dev/identification\n\n✍️ Écris ton nom, ton prénom et ton numéro WhatsApp, puis envoie le message.\n\n🔒 C’est gratuit : nous ne demandons ni argent, ni mot de passe, ni code pour t’identifier.\n\n🙏 Merci, à bientôt.\n*Équipe Calcul Matrice Loto*','tous')};
+// Identifications : gardées dans le même document privé (champ « ident »)
+function idLocal(){try{localStorage.setItem('adm_ident',JSON.stringify(IDN))}catch(e){}}
+function idListe(){var K=Object.keys(IDN).filter(function(t){return IDN[t]&&IDN[t].d}).sort(function(a,b){return IDN[b].d-IDN[a].d});$('id-n').textContent='('+K.length+')';
+ $('id-list').innerHTML=K.map(function(t){return '<div class="m"><div><div class="n">'+esc(IDN[t].n)+'</div><div class="t">'+cpTel(t)+' · le '+cpQuand(IDN[t].d)+(trouver(t)?'':' · pas inscrit dans l’appli')+'</div></div><button type="button" class="s" data-i="'+esc(t)+'">Retirer</button></div>'}).join('')||'<p class="t">Personne pour l’instant.</p>'}
+function idEcrire(o){return CPD.set({tel:'',nom:'',ident:o},{merge:true}).then(function(){Object.assign(IDN,o);idLocal();cpTout()})}
+$('id-ok').onclick=function(){var o={},noms=[],ko=0;$('id-msg').value.split(/Identification CML/i).slice(1).forEach(function(b){var g=function(re){var m=b.match(re);return m?m[1].replace(/\s+/g,' ').trim():''},
+  n=g(/(?:^|\n)\s*Nom\s*:\s*(.+)/i),p=g(/Pr[ée]nom\s*:\s*(.+)/i),t=cpNum(g(/WhatsApp\s*:\s*([+\d \t]+)/i));if(!t||!(n||p)){ko++;return}o[t]={n:(p+' '+n).trim().slice(0,80),d:Date.now()};noms.push(o[t].n)});
+ if(!noms.length){$('id-r').textContent='Aucune identification trouvée. Colle le message entier, avec « Identification CML ».';return}
+ $('id-r').textContent='Enregistrement…';idEcrire(o).then(function(){$('id-msg').value='';$('id-r').textContent='✅ Identifié : '+noms.join(', ')+(ko?' · '+ko+' message incomplet':'')})
+ .catch(function(e){$('id-r').textContent='Échec de l’enregistrement ('+e.code+'). Le message est toujours là, réessaie.'})};
+$('id-list').onclick=function(e){var b=e.target.closest('[data-i]');if(!b)return;var o={};o[b.dataset.i]={n:'',d:0};idEcrire(o).catch(function(e){$('id-r').textContent='Échec ('+e.code+').'})};
 $('cp-del').onclick=function(){if(!CPI||!confirm('Supprimer la campagne « '+(CP[CPI].nom||'Sans nom')+' » et son suivi ?'))return;var c=CP[CPI];c.sup=1;c.msg=c.nums='';cpSauver(CPI,1);cpTout()};
 $('cp-sel').onchange=function(){CPI=this.value;cpLocal();cpTout()};
 [['cp-nom','nom'],['cp-msg','msg'],['cp-nums','nums'],['cp-grp','grp']].forEach(function(p){$(p[0]).addEventListener('input',function(){if(!CPI)return;CP[CPI][p[1]]=this.value;cpSauver(CPI);if(p[1]==='nom'){var o=$('cp-sel').selectedOptions[0];if(o)o.textContent=(this.value||'Sans nom')+' · '+fr(new Date(CP[CPI].cree+36e5).toISOString())}else cpListe()})});
