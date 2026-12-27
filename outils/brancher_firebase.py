@@ -83,6 +83,8 @@ import frais
 s = frais.appliquer(s)
 import promo
 s = promo.appliquer(s)
+import ci_direct
+s = ci_direct.appliquer(s)
 import noel
 s = noel.appliquer(s)
 # Programme officiel LONANI récupéré par le robot : ajouté au menu « Programme officiel PMU »
