@@ -62,7 +62,7 @@ function charger(){var loc=[];try{loc=(JSON.parse(localStorage.getItem('cml_res'
   fetch('https://raw.githubusercontent.com/nasser-cml/calcul-matrice-loto/main/donnees/ci.json?t='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){return r.ok?r.json():[]})
    .then(function(a){if(Array.isArray(a)&&a.length){L=lire(loc.concat(String(window.RCI_MAJ||'').split(';'),a.map(String)));rendre()}}).catch(function(){})}
 function ouvrir(){var ci=document.querySelector('nav.menu button[aria-controls=p-ci]');if(ci)ci.click();setTimeout(function(){if(window.ciSub){window.ciSub('dir');try{history.pushState({p:'p-ci',sub:'dir'},'')}catch(e){}}},120)}
-window.__ciDirOuvrir=ouvrir;
+window.__ciDirOuvrir=ouvrir;window.__ciLire=lire;window.__ciSP=SP;
 function go(){var o=window.ciSub;if(o&&!o.__dir){window.ciSub=function(k){o(k);var D=document.getElementById('ci-dir');if(D)D.hidden=k!=='dir';
     if(k==='dir'){var abt=document.getElementById('ab-t');if(abt)abt.textContent='Résultats du jour Côte d’Ivoire';charger()}};window.ciSub.__dir=1}
   var r=document.querySelector('button.cid-r'),pc=document.querySelector('nav.menu button[aria-controls=p-ci]');
