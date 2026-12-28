@@ -47,6 +47,7 @@ select{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1
  <div id="onglets"><button type="button" id="og-g" aria-pressed="true">⚙️ Gestion</button><button type="button" id="og-c" aria-pressed="false">📣 Campagne</button></div>
 
  <div id="campagne">
+  <div class="c"><b>📥 Base de tous les membres</b><p class="t">Tous tes membres (anciens du CML sur Claude et nouveaux inscrits) dans un fichier Excel, à coller dans l’onglet « Membres » du modèle Campagne Nap1.</p><button type="button" class="g" id="cp-base">📥 Télécharger la base (Excel)</button><div id="cp-base-r" class="t"></div></div>
   <div class="c">
    <b>📣 Campagne WhatsApp, numéro par numéro</b>
    <label for="cp-sel">Campagne</label>
@@ -573,6 +574,7 @@ $('cp-xo').onclick=function(){var c=CP[CPI];if(!c)return;$('cp-xr').textContent=
   X.writeFile(wb,'Suivi_'+(c.nom||'campagne').replace(/[^\wÀ-ÿ -]+/g,'').trim().replace(/\s+/g,'_')+'.xlsx');$('cp-xr').textContent='✅ Fichier téléchargé. Tu peux le remplir (Oui / Non), puis l’importer ici.'})
  .catch(function(){$('cp-xr').textContent='Téléchargement impossible : vérifie ta connexion.'})};
 $('cp-xi').onclick=function(){$('cp-xf').click()};
+$('cp-base').onclick=function(){$('bx-all').click();var o=new MutationObserver(function(){$('cp-base-r').textContent=$('bx-r').textContent});o.observe($('bx-r'),{childList:true,characterData:true,subtree:true});$('cp-base-r').textContent='Préparation du fichier…'};
 $('bx-all').onclick=function(){$('bx-r').textContent='Préparation du fichier…';xlsx().then(function(X){var auj=jour(0),L=[['Nom','Contact','Statut','Inscrit']];
   TOUS.forEach(function(m){if(!m.tel)return;L.push([m.nom||'',m.tel,m.bloque?'Bloqué':(m.vip&&m.vip>=auj?'VIP jusqu’au '+fr(m.vip):'Membre'),m.inscrit?'Oui':'Non'])});
   var ws=X.utils.aoa_to_sheet(L);ws['!cols']=[{wch:28},{wch:14},{wch:22},{wch:8}];var wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Membres');
