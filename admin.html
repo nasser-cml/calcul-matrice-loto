@@ -249,6 +249,7 @@ select{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1
 
  <h2 id="membres">Membres <span id="cnt" class="t"></span></h2>
  <input id="q" placeholder="Rechercher un nom ou un numéro">
+ <div class="cpr"><button type="button" class="g" id="bx-all">📥 Base de tous les membres (Excel)</button></div><div id="bx-r" class="t"></div>
  <div id="list" class="c"></div>
 </div>
 </div>
@@ -572,6 +573,11 @@ $('cp-xo').onclick=function(){var c=CP[CPI];if(!c)return;$('cp-xr').textContent=
   X.writeFile(wb,'Suivi_'+(c.nom||'campagne').replace(/[^\wÀ-ÿ -]+/g,'').trim().replace(/\s+/g,'_')+'.xlsx');$('cp-xr').textContent='✅ Fichier téléchargé. Tu peux le remplir (Oui / Non), puis l’importer ici.'})
  .catch(function(){$('cp-xr').textContent='Téléchargement impossible : vérifie ta connexion.'})};
 $('cp-xi').onclick=function(){$('cp-xf').click()};
+$('bx-all').onclick=function(){$('bx-r').textContent='Préparation du fichier…';xlsx().then(function(X){var auj=jour(0),L=[['Nom','Contact','Statut','Inscrit']];
+  TOUS.forEach(function(m){if(!m.tel)return;L.push([m.nom||'',m.tel,m.bloque?'Bloqué':(m.vip&&m.vip>=auj?'VIP jusqu’au '+fr(m.vip):'Membre'),m.inscrit?'Oui':'Non'])});
+  var ws=X.utils.aoa_to_sheet(L);ws['!cols']=[{wch:28},{wch:14},{wch:22},{wch:8}];var wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Membres');
+  X.writeFile(wb,'Base_membres_CML_'+auj+'.xlsx');$('bx-r').textContent='✅ '+(L.length-1)+' membres téléchargés. Copie les colonnes Nom et Contact dans l’onglet « Membres » du modèle Nap1.'})
+ .catch(function(){$('bx-r').textContent='Téléchargement impossible : vérifie ta connexion.'})};
 $('cp-xf').onchange=function(){var f=this.files[0],c=CP[CPI];this.value='';if(!f||!c)return;$('cp-xr').textContent='Lecture du fichier…';
  Promise.all([xlsx(),f.arrayBuffer()]).then(function(r){var X=r[0],wb=X.read(r[1],{type:'array'}),L=X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});
   if(!L.length)throw 0;var H=L[0].map(function(h){return String(h).toLowerCase()}),col=function(re){for(var i=0;i<H.length;i++)if(re.test(H[i]))return i;return -1};
