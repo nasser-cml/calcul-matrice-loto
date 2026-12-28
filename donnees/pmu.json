@@ -121,8 +121,26 @@
     "dr": "E.LABAISSE"
    }
   ],
-  "inter": [],
-  "tocard": null,
+  "inter": [
+   {
+    "s": "Cotes PMU (favoris)",
+    "l": [
+     8,
+     4,
+     2,
+     9,
+     13,
+     1,
+     6,
+     14
+    ]
+   }
+  ],
+  "tocard": {
+   "n": 16,
+   "nom": "SUD AFRICAINE",
+   "txt": "Tocard choisi automatiquement : cote 16.0/1 et bonne musique (1s1s1sAh5h2h)."
+  },
   "source": "PMU"
  },
  "resultats": [
