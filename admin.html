@@ -25,6 +25,7 @@ select{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1
 .cpr{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.cpr button{padding:9px 11px;font-size:14px}.cpr button[aria-pressed=true]{background:#2f80ed}
 .cpb{height:10px;border-radius:6px;background:#0d1b2a;overflow:hidden;margin:8px 0}.cpb i{display:block;height:100%;background:#1f9d55;width:0}
 .cpa{display:flex;flex-direction:column;gap:6px;min-width:112px;text-align:center}.cpa a{padding:11px 10px;border-radius:10px;background:#1f9d55;color:#fff;font-weight:700;text-decoration:none;font-size:15px}.cpa a.re{background:#33506e;font-size:13px;padding:8px}.cpa button{padding:8px;font-size:13px}
+.cpk{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.cpk button{padding:7px 10px;font-size:13px;border-radius:9px;background:#14263b;color:#9fb6cf;border:1px solid #33506e}.cpk button[aria-pressed=true]{background:#1f9d55;color:#fff;border-color:#1f9d55}.cpk button.jo[aria-pressed=true]{background:#b8860b;border-color:#b8860b}
 .cpo{white-space:pre-wrap;overflow-wrap:anywhere;background:#0d1b2a;border-radius:10px;padding:12px;margin:4px 0 8px}
 #msg{min-height:20px;color:#ffd27a;margin:6px 0;position:sticky;top:0;z-index:5;background:#0d1b2a;padding:6px 4px;border-radius:8px}#msg:empty{padding:0}.hide{display:none!important}
 </style></head><body><div class="w">
@@ -50,7 +51,7 @@ select{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1
    <b>📣 Campagne WhatsApp, numéro par numéro</b>
    <label for="cp-sel">Campagne</label>
    <select id="cp-sel"></select>
-   <div class="cpr"><button type="button" class="g" id="cp-new">Nouvelle campagne</button><button type="button" id="cp-mod">🪪 Campagne d’identification</button><button type="button" class="s" id="cp-del">Supprimer</button></div>
+   <div class="cpr"><button type="button" class="g" id="cp-new">Nouvelle campagne</button><button type="button" id="cp-n1">🎯 Campagne Nap1</button><button type="button" id="cp-mod">🪪 Campagne d’identification</button><button type="button" class="s" id="cp-del">Supprimer</button></div>
    <div id="cp-form">
     <label for="cp-nom">Nom de la campagne</label>
     <input id="cp-nom" placeholder="Ex. Réabonnement janvier">
@@ -71,7 +72,9 @@ select{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1
    <div id="cp-cpt" style="margin-top:8px;font-weight:700"></div>
    <div class="cpb"><i id="cp-bar"></i></div>
    <div id="cp-etat" class="t"></div>
-   <div class="cpr" id="cp-fil" style="margin-top:10px"><button type="button" class="s" data-f="reste">À envoyer</button><button type="button" class="s" data-f="ok">Envoyés</button><button type="button" class="s" data-f="tout">Tous</button><button type="button" class="s" data-f="nonid">Non identifiés</button></div>
+   <div class="cpr" id="cp-fil" style="margin-top:10px"><button type="button" class="s" data-f="reste">À envoyer</button><button type="button" class="s" data-f="ok">Envoyés</button><button type="button" class="s" data-f="tout">Tous</button><button type="button" class="s" data-f="nonid">Non identifiés</button><button type="button" class="s" data-f="rt">💬 Retour</button><button type="button" class="s" data-f="nort">Sans retour</button><button type="button" class="s" data-f="jo">🎟️ Joué</button></div>
+   <div class="cpr"><button type="button" class="g" id="cp-xo">📥 Télécharger en Excel</button><button type="button" id="cp-xi">📤 Importer mon fichier Excel</button><input type="file" id="cp-xf" accept=".xlsx,.xls,.csv" hidden></div>
+   <div id="cp-xr" class="t"></div>
    <input id="cp-q" placeholder="Rechercher un nom ou un numéro" aria-label="Rechercher un nom ou un numéro">
    <div id="cp-list"></div>
   </div>
@@ -511,8 +514,8 @@ function cpPousser(id){var c=CP[id],o={};if(!c)return;var m=c.m;o[id]=c;cpEtat('
 function cpSauver(id,vite){CP[id].m=Date.now();CPS[id]=1;cpLocal();clearTimeout(cpT);if(vite)cpPousser(id);else cpT=setTimeout(function(){Object.keys(CPS).forEach(cpPousser)},900)}
 // Fusion : le texte le plus récent gagne ; pour chaque numéro, la dernière action gagne (négatif = envoi annulé)
 function cpFusion(R){Object.keys(R).forEach(function(id){var a=CP[id],b=R[id];if(!a){CP[id]=b;return}
- var s=Object.assign({},b.env);Object.keys(a.env||{}).forEach(function(t){if(!s[t]||Math.abs(a.env[t])>Math.abs(s[t]))s[t]=a.env[t]});
- CP[id]=Object.assign({},(a.m||0)>(b.m||0)?a:b,{env:s})})}
+ var o={};['env','rt','jo'].forEach(function(k){var s=Object.assign({},b[k]);Object.keys(a[k]||{}).forEach(function(t){if(!s[t]||Math.abs(a[k][t])>Math.abs(s[t]))s[t]=a[k][t]});o[k]=s});
+ CP[id]=Object.assign({},(a.m||0)>(b.m||0)?a:b,o)})}
 function cpEcouter(){if(cpStop)cpStop();cpStop=CPD.onSnapshot(function(d){if(d.metadata.hasPendingWrites)return;cpFusion((d.exists&&d.data().camp)||{});IDN=(d.exists&&d.data().ident)||{};idLocal();cpLocal();cpTout();if(!cpKO){cpKO=1;Object.keys(CPS).forEach(function(id){if(CP[id])cpPousser(id)})}},
  function(e){if(auth.currentUser)cpEtat('Suivi gardé sur cet appareil seulement ('+e.code+').')});cpTout()}
 function cpNum(x){var n=x.replace(/\D/g,'').replace(/^00/,'');if(n.length===11&&n.slice(0,3)==='227')n=n.slice(3);return n.length===8||(n.length>=10&&n.length<=15)?n:''}
@@ -534,14 +537,14 @@ function cpTout(){idListe();var I=cpIds();if(I.indexOf(CPI)<0)CPI=I[0]||'';
 function cpListe(){var c=CP[CPI];if(!c)return;var D=cpDest(c),E=c.env||{},q=$('cp-q').value.trim().toLowerCase(),qn=q.replace(/\s/g,''),vide=!(c.msg||'').trim(),ok=0,h='';
  $('cp-lz').classList.toggle('hide',c.grp!=='liste');$('cp-ap').textContent=cpTexte(c,D.L[0]?D.L[0].n:'')||'Le message est vide.';
  $('cp-err').textContent=D.err.length?'Numéro non reconnu : '+D.err.slice(0,5).join(' ; ')+(D.err.length>5?'…':''):'';
- D.L.forEach(function(x){var s=E[x.t]>0;if(s)ok++;var id=IDN[x.t]&&IDN[x.t].d;if((CPF==='reste'&&s)||(CPF==='ok'&&!s)||(CPF==='nonid'&&id))return;if(q&&x.n.toLowerCase().indexOf(q)<0&&x.t.indexOf(qn)<0)return;
-  h+='<div class="m"><div><div class="n">'+(esc(x.n)||'Sans nom')+'</div><div class="t">'+cpTel(x.t)+'</div>'+(s?'<span class="b v">✅ Envoyé le '+cpQuand(E[x.t])+'</span>':'<span class="b">À envoyer</span>')+(id?'<span class="b v">🪪 Identifié</span>':'')+'</div><div class="cpa">'
+ var RT=c.rt||{},JO=c.jo||{},nrt=0,njo=0;D.L.forEach(function(x){var s=E[x.t]>0;if(s)ok++;var rt=RT[x.t]>0,jo=JO[x.t]>0;if(rt)nrt++;if(jo)njo++;var id=IDN[x.t]&&IDN[x.t].d;if((CPF==='reste'&&s)||(CPF==='ok'&&!s)||(CPF==='nonid'&&id)||(CPF==='rt'&&!rt)||(CPF==='nort'&&(rt||!s))||(CPF==='jo'&&!jo))return;if(q&&x.n.toLowerCase().indexOf(q)<0&&x.t.indexOf(qn)<0)return;
+  h+='<div class="m"><div><div class="n">'+(esc(x.n)||'Sans nom')+'</div><div class="t">'+cpTel(x.t)+'</div>'+(s?'<span class="b v">✅ Envoyé le '+cpQuand(E[x.t])+'</span>':'<span class="b">À envoyer</span>')+(id?'<span class="b v">🪪 Identifié</span>':'')+'<div class="cpk"><button type="button" data-k="env" data-x="'+x.t+'" aria-pressed="'+s+'">'+(s?'✅':'⬜')+' Envoyé</button><button type="button" data-k="rt" data-x="'+x.t+'" aria-pressed="'+rt+'">'+(rt?'✅':'⬜')+' Retour</button><button type="button" class="jo" data-k="jo" data-x="'+x.t+'" aria-pressed="'+jo+'">'+(jo?'✅':'⬜')+' Joué</button></div></div><div class="cpa">'
    +(vide?'<span class="t">Message vide</span>':'<a class="'+(s?'re':'')+'" data-t="'+x.t+'" target="_blank" rel="noopener" href="'+esc(cpLien(x.t,cpTexte(c,x.n)))+'">'+(s?'Renvoyer':'📲 Envoyer')+'</a>')
    +(s?'<button type="button" class="s" data-u="'+x.t+'">Pas envoyé</button>':'')+'</div></div>'});
- var n=D.L.length;$('cp-cpt').textContent=ok+' envoyé'+(ok>1?'s':'')+' sur '+n+' · reste '+(n-ok);$('cp-bar').style.width=(n?100*ok/n:0)+'%';
+ var n=D.L.length;$('cp-cpt').textContent=ok+' envoyé'+(ok>1?'s':'')+' sur '+n+' · reste '+(n-ok)+' · 💬 '+nrt+' retour'+(nrt>1?'s':'')+' · 🎟️ '+njo+' joué'+(njo>1?'s':'');$('cp-bar').style.width=(n?100*ok/n:0)+'%';
  [].forEach.call($('cp-fil').children,function(b){b.setAttribute('aria-pressed',b.dataset.f===CPF)});
- $('cp-list').innerHTML=h||'<p class="t">'+(!n?'Ajoute des destinataires ci-dessus.':q?'Aucun résultat pour cette recherche.':CPF==='reste'?'Tout est envoyé.':CPF==='nonid'?'Tout le monde est identifié.':'Aucun envoi pour l’instant.')+'</p>'}
-function cpCreer(nom,m,grp){var t=Date.now();CPI='c'+t;CP[CPI]={cree:t,nom:nom,msg:m,grp:grp,nums:'',env:{}};CPF='reste';$('cp-q').value='';cpSauver(CPI,1);cpTout()}
+ $('cp-list').innerHTML=h||'<p class="t">'+(!n?'Ajoute des destinataires ci-dessus.':q?'Aucun résultat pour cette recherche.':CPF==='reste'?'Tout est envoyé.':CPF==='nonid'?'Tout le monde est identifié.':CPF==='rt'?'Aucun retour coché pour l’instant.':CPF==='jo'?'Aucun ticket joué coché pour l’instant.':CPF==='nort'?'Tout le monde a répondu.':'Aucun envoi pour l’instant.')+'</p>'}
+function cpCreer(nom,m,grp){var t=Date.now();CPI='c'+t;CP[CPI]={cree:t,nom:nom,msg:m,grp:grp,nums:'',env:{},rt:{},jo:{}};CPF='reste';$('cp-q').value='';cpSauver(CPI,1);cpTout()}
 $('cp-new').onclick=function(){cpCreer('Campagne du '+fr(jour(0)),'👋 Bonjour {prenom},\n\n\n\n🍀 Bonne chance, à bientôt.\n*Équipe Calcul Matrice Loto*','liste')};
 $('cp-mod').onclick=function(){cpCreer('Identification des membres','👋 Bonjour {prenom},\n\n🛡️ *Campagne d’identification*\nPour empêcher les arnaques dans le groupe Calcul Matrice Loto, nous identifions tous les membres.\n\n⚠️ *Identification obligatoire avant le 1er janvier 2027*\nSans identification à cette date, tu ne pourras plus rester dans le groupe.\n\n👇 *Appuie ici pour t’identifier :*\nhttps://calcul-matrice-loto.pages.dev/identification\n\n✍️ Écris ton nom, ton prénom et ton numéro WhatsApp, puis envoie le message.\n\n🔒 *Ton identification est confidentielle*\nSeul l’administrateur voit ton nom et ton prénom. Ils ne sont jamais montrés aux autres membres.\n\n✅ C’est gratuit : nous ne demandons ni argent, ni mot de passe, ni code pour t’identifier.\n\n🙏 Merci, à bientôt.\n*Équipe Calcul Matrice Loto*','tous')};
 // Identifications : gardées dans le même document privé (champ « ident »)
@@ -559,9 +562,30 @@ $('cp-del').onclick=function(){if(!CPI||!confirm('Supprimer la campagne « '+(CP
 $('cp-sel').onchange=function(){CPI=this.value;cpLocal();cpTout()};
 [['cp-nom','nom'],['cp-msg','msg'],['cp-nums','nums'],['cp-grp','grp']].forEach(function(p){$(p[0]).addEventListener('input',function(){if(!CPI)return;CP[CPI][p[1]]=this.value;cpSauver(CPI);if(p[1]==='nom'){var o=$('cp-sel').selectedOptions[0];if(o)o.textContent=(this.value||'Sans nom')+' · '+fr(new Date(CP[CPI].cree+36e5).toISOString())}else cpListe()})});
 function cpInserer(x){var e=$('cp-msg'),a=e.selectionStart,b=e.selectionEnd;e.value=e.value.slice(0,a)+x+e.value.slice(b);e.focus();e.selectionStart=e.selectionEnd=a+x.length;e.dispatchEvent(new Event('input'))}
+$('cp-n1').onclick=function(){var b=(prompt('Boule Nap1 de la campagne (ex. 45) :','')||'').replace(/\D/g,'').slice(0,2);
+ cpCreer('Nap1 '+(b?b+' · ':'')+fr(jour(0)),'👋 Bonjour {prenom},\n\n🎯 *Nap1 du jour : '+(b||'..')+'*\n🇳🇪 Loto Niger · '+fr(jour(0))+'\n\n🎟️ Si tu le joues, envoie-moi la photo de ton ticket.\n\n🍀 Bonne chance, à bientôt.\n*Équipe Calcul Matrice Loto (CML)*','liste')};
+var XL=null;function xlsx(){if(window.XLSX)return Promise.resolve(window.XLSX);if(XL)return XL;XL=new Promise(function(ok,ko){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=function(){ok(window.XLSX)};s.onerror=function(){XL=null;ko()};document.head.appendChild(s)});return XL}
+function oui(v){return /^(oui|o|yes|y|x|1|✅|vrai|true)$/i.test(String(v==null?'':v).trim())}
+$('cp-xo').onclick=function(){var c=CP[CPI];if(!c)return;$('cp-xr').textContent='Préparation du fichier…';xlsx().then(function(X){var D=cpDest(c),E=c.env||{},RT=c.rt||{},JO=c.jo||{};
+  var L=[['Nom','Contact','Envoyé','Date d’envoi','Retour / Accusé','Joué']];D.L.forEach(function(x){L.push([x.n||'',x.t,E[x.t]>0?'Oui':'Non',E[x.t]>0?cpQuand(E[x.t]):'',RT[x.t]>0?'Oui':'Non',JO[x.t]>0?'Oui':'Non'])});
+  var ws=X.utils.aoa_to_sheet(L);ws['!cols']=[{wch:26},{wch:14},{wch:9},{wch:15},{wch:15},{wch:8}];var wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Suivi');
+  X.writeFile(wb,'Suivi_'+(c.nom||'campagne').replace(/[^\wÀ-ÿ -]+/g,'').trim().replace(/\s+/g,'_')+'.xlsx');$('cp-xr').textContent='✅ Fichier téléchargé. Tu peux le remplir (Oui / Non), puis l’importer ici.'})
+ .catch(function(){$('cp-xr').textContent='Téléchargement impossible : vérifie ta connexion.'})};
+$('cp-xi').onclick=function(){$('cp-xf').click()};
+$('cp-xf').onchange=function(){var f=this.files[0],c=CP[CPI];this.value='';if(!f||!c)return;$('cp-xr').textContent='Lecture du fichier…';
+ Promise.all([xlsx(),f.arrayBuffer()]).then(function(r){var X=r[0],wb=X.read(r[1],{type:'array'}),L=X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});
+  if(!L.length)throw 0;var H=L[0].map(function(h){return String(h).toLowerCase()}),col=function(re){for(var i=0;i<H.length;i++)if(re.test(H[i]))return i;return -1};
+  var iN=col(/nom/),iT=col(/contact|num|t[ée]l|whatsapp/),iE=col(/envoy/),iR=col(/retour|accus/),iJ=col(/jou/);if(iT<0)throw 1;
+  var D=cpDest(c),deja={},aj=[],n=0,now=Date.now();D.L.forEach(function(x){deja[x.t]=1});['env','rt','jo'].forEach(function(k){c[k]=c[k]||{}});
+  L.slice(1).forEach(function(l){var t=cpNum(String(l[iT]||''));if(!t)return;n++;if(!deja[t]){deja[t]=1;aj.push(t+(iN>=0&&l[iN]?' '+String(l[iN]).trim():''))}
+   [['env',iE],['rt',iR],['jo',iJ]].forEach(function(p){if(p[1]<0)return;var v=oui(l[p[1]]),a=c[p[0]][t]>0;if(v&&!a)c[p[0]][t]=now;else if(!v&&a)c[p[0]][t]=-now})});
+  if(aj.length){if(c.grp!=='liste'){c.grp='liste';c.nums=D.L.map(function(x){return x.t+(x.n?' '+x.n:'')}).join('\n')}c.nums=(c.nums?c.nums.replace(/\s+$/,'')+'\n':'')+aj.join('\n')}
+  cpSauver(CPI,1);cpTout();$('cp-xr').textContent='✅ Import terminé : '+n+' contact'+(n>1?'s':'')+' lu'+(n>1?'s':'')+(aj.length?', dont '+aj.length+' ajouté'+(aj.length>1?'s':'')+' à la campagne':'')+'.'})
+ .catch(function(e){$('cp-xr').textContent=e===1?'Colonne « Contact » introuvable dans le fichier.':'Lecture impossible : utilise le fichier Excel téléchargé ici (colonnes Nom, Contact, Envoyé, Retour / Accusé, Joué).'})};
 $('cp-pre').onclick=function(){cpInserer('{prenom}')};$('cp-lien').onclick=function(){cpInserer('https://calcul-matrice-loto.pages.dev')};
 $('cp-q').oninput=cpListe;$('cp-fil').onclick=function(e){var b=e.target.closest('button');if(b){CPF=b.dataset.f;cpListe()}};
-$('cp-list').onclick=function(e){var a=e.target.closest('[data-t],[data-u]');if(!a)return;var c=CP[CPI],u=a.dataset.u;c.env=c.env||{};c.env[u||a.dataset.t]=u?-Date.now():Date.now();cpSauver(CPI,1);setTimeout(cpListe,u?0:400)};
+$('cp-list').onclick=function(e){var k=e.target.closest('[data-k]');if(k){var c0=CP[CPI],f=k.dataset.k,t0=k.dataset.x;c0[f]=c0[f]||{};c0[f][t0]=c0[f][t0]>0?-Date.now():Date.now();cpSauver(CPI,1);cpListe();return}
+ var a=e.target.closest('[data-t],[data-u]');if(!a)return;var c=CP[CPI],u=a.dataset.u;c.env=c.env||{};c.env[u||a.dataset.t]=u?-Date.now():Date.now();cpSauver(CPI,1);setTimeout(cpListe,u?0:400)};
 
 function b64(x){var r=atob(x),u=new Uint8Array(r.length);for(var i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u}
 $('bi').onclick=function(){var S=crypto.subtle,code=$('ic').value.trim(),f=$('if').files[0],ENC;
