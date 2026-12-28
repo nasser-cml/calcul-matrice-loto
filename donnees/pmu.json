@@ -1,149 +1,273 @@
 {
  "prochaine": {
-  "iso": "2026-12-28",
-  "course": "PAU – PRIX TEKIDE (PRIX GEORGES PASTRE)",
+  "iso": "2026-12-29",
+  "course": "VINCENNES – PRIX DE CRAON",
   "info": [
-   "Réunion 1 · Course 5",
-   "18 partants",
-   "Haies · 3500 m",
-   "Allocation 83 000 €",
+   "Réunion 1 · Course 1",
+   "13 partants",
+   "Attelé · 2700 m",
+   "Allocation 68 000 €",
    "Départ 13h55 (heure du Niger)"
   ],
-  "fermeture": "Fermeture des kiosques PMU Niger : / 28/12 vers 13h50",
+  "fermeture": "Fermeture des kiosques PMU Niger : h 29/12 vers 13h50",
   "nonPartant": "Aucun",
   "chevaux": [
    {
     "n": 1,
-    "nom": "BRULON DE MIX",
-    "perf": "1h(25)6h3h4h4h",
-    "dr": "G.RE"
+    "nom": "PATTON (SWE)",
+    "perf": "4mDa1a2a1a1m",
+    "dr": "G. GELORMINI"
    },
    {
     "n": 2,
-    "nom": "EH MAN",
-    "perf": "1h3hTh4h1h1hAs5h7h",
-    "dr": "L.ZULIANI"
+    "nom": "EL DORADO BAR",
+    "perf": "4a3a1a3a1a2aDaDaDa1a",
+    "dr": "A. ABRIVARD"
    },
    {
     "n": 3,
-    "nom": "MIATCHU",
-    "perf": "1h7h2h(25)8h7p",
-    "dr": "G.MEUNIER"
+    "nom": "HERAKLION DESBOIS",
+    "perf": "8a8aDm9mDm8a4a0a2a7a",
+    "dr": "A. GENDROT"
    },
    {
     "n": 4,
-    "nom": "GEMMA DODVILLE",
-    "perf": "1s2s1s2h3h6h",
-    "dr": "T.BEAURAIN"
+    "nom": "KISS ME AGAIN",
+    "perf": "7a1a1a3aDa3a(25)1a2a9a",
+    "dr": "A. BARRIER"
    },
    {
     "n": 5,
-    "nom": "MORPHO",
-    "perf": "1h1hAh6h7p",
-    "dr": "C.SMEULDERS"
+    "nom": "FASHION MONGER",
+    "perf": "1a1a1a1a2a6a(25)2a",
+    "dr": "E. RAFFIN"
    },
    {
     "n": 6,
-    "nom": "RAFFLES PRINCE",
-    "perf": "2h1h(25)3h4h",
-    "dr": "BR.LE CLERC"
+    "nom": "EVERY TIME WINNER",
+    "perf": "5a2a6a2a4a8a4aDa3m4a",
+    "dr": "A. COLLETTE"
    },
    {
     "n": 7,
-    "nom": "MR RAFFLES",
-    "perf": "1s1s5h0hJs0h6h7h0h3h",
-    "dr": "J.CHARRON"
+    "nom": "MATEO DI QUATTRO",
+    "perf": "7a9a0a9a4a6a",
+    "dr": "F. OUVRIE"
    },
    {
     "n": 8,
-    "nom": "CHATEAU ESQUIULE",
-    "perf": "2h2h1h8h7h4h3h3h0p5p",
-    "dr": "L.VANDAMME"
+    "nom": "CAVIAR FROM MINE",
+    "perf": "8a4aDa0a0aDa",
+    "dr": "M. ABRIVARD"
    },
    {
     "n": 9,
-    "nom": "ELLE A TOUT CA",
-    "perf": "6h4h5h7h(25)1h9p",
-    "dr": "T.CHEVILLARD"
+    "nom": "PANTOCRATOR",
+    "perf": "6a2aDa5a1a1a6a3a(25)2a",
+    "dr": "TH. BRIAND"
    },
    {
     "n": 10,
-    "nom": "MAESTRANZO",
-    "perf": "1h2h3h5h3h1p(25)AhAh",
-    "dr": "R.MAYEUR"
+    "nom": "KOMPANY VINCENT",
+    "perf": "4a6a3a3a6a1a1aDaDa1a",
+    "dr": "CH. MARTENS"
    },
    {
     "n": 11,
-    "nom": "KAVIK",
-    "perf": "3h1h5s3s2s7h9h(25)Ah3h",
-    "dr": "V.MORIN"
+    "nom": "COMPETIVO",
+    "perf": "2a0m3a8a4a2a",
+    "dr": "B. ROCHARD"
    },
    {
     "n": 12,
-    "nom": "MR NOBODY",
-    "perf": "3h5h(25)5sTh5h3h6h",
-    "dr": "T.LEMAGNEN"
+    "nom": "JIBI DU FRUITIER",
+    "perf": "7a3a2a8a7a8a6a6a4a3a",
+    "dr": "M. MOTTIER"
    },
    {
     "n": 13,
-    "nom": "OVALIE",
-    "perf": "5h2h2h1h2hAh3h",
-    "dr": "L.SALMON"
-   },
-   {
-    "n": 14,
-    "nom": "MAYKA DU REPONET",
-    "perf": "4h3h4h3h(25)1h5h5h7h",
-    "dr": "T.DUMOUCH"
-   },
-   {
-    "n": 15,
-    "nom": "MON COEUR DU NORD",
-    "perf": "Th1h(25)4h",
-    "dr": "THO .JOURNIAC"
-   },
-   {
-    "n": 16,
-    "nom": "SUD AFRICAINE",
-    "perf": "1s1s1sAh5h2h",
-    "dr": "L.BRECHET"
-   },
-   {
-    "n": 17,
-    "nom": "EMSILORD",
-    "perf": "8h8h6hTh3h3h5h5h(25)3h",
-    "dr": "J.MAJORCRYK"
-   },
-   {
-    "n": 18,
-    "nom": "MARQUIS MARINE",
-    "perf": "1h3sAh2h(25)8h",
-    "dr": "E.LABAISSE"
+    "nom": "HELIOS SOMOLLI",
+    "perf": "6aDa4a1a4a9a0a0a(25)6a",
+    "dr": "ANTHONY DOLLION"
    }
   ],
-  "inter": [
-   {
-    "s": "Cotes PMU (favoris)",
-    "l": [
-     8,
-     2,
-     4,
-     16,
-     9,
-     13,
-     1,
-     6
-    ]
-   }
-  ],
-  "tocard": {
-   "n": 6,
-   "nom": "RAFFLES PRINCE",
-   "txt": "Tocard choisi automatiquement : cote 18.0/1 et bonne musique (2h1h(25)3h4h)."
-  },
+  "inter": [],
+  "tocard": null,
   "source": "PMU"
  },
  "resultats": [
+  {
+   "iso": "2026-12-28",
+   "course": "PAU – PRIX TEKIDE (PRIX GEORGES PASTRE)",
+   "info": "R1-C5 · 18 partants",
+   "arr": [
+    {
+     "n": 13,
+     "nom": "OVALIE"
+    },
+    {
+     "n": 8,
+     "nom": "CHATEAU ESQUIULE"
+    },
+    {
+     "n": 17,
+     "nom": "EMSILORD"
+    },
+    {
+     "n": 16,
+     "nom": "SUD AFRICAINE"
+    },
+    {
+     "n": 1,
+     "nom": "BRULON DE MIX"
+    }
+   ],
+   "np": "Aucun",
+   "rap": [
+    {
+     "l": "Simple Gagnant (pour 1 €)",
+     "m": "10,30 €"
+    },
+    {
+     "l": "Tiercé Ordre (pour 1 €)",
+     "m": "1077,50 €"
+    },
+    {
+     "l": "Tiercé Désordre (pour 1 €)",
+     "m": "180,10 €"
+    },
+    {
+     "l": "Quarté+ Ordre (pour 1 €)",
+     "m": "4403,50 €"
+    },
+    {
+     "l": "Quarté+ Désordre (pour 1 €)",
+     "m": "285,90 €"
+    },
+    {
+     "l": "Bonus (pour 1 €)",
+     "m": "28,80 €"
+    },
+    {
+     "l": "Quinté+ Ordre (pour 1 €)",
+     "m": "58091,10 €"
+    },
+    {
+     "l": "Quinté+ Désordre (pour 1 €)",
+     "m": "641,60 €"
+    }
+   ],
+   "noms": [
+    {
+     "n": 1,
+     "nom": "BRULON DE MIX"
+    },
+    {
+     "n": 2,
+     "nom": "EH MAN"
+    },
+    {
+     "n": 3,
+     "nom": "MIATCHU"
+    },
+    {
+     "n": 4,
+     "nom": "GEMMA DODVILLE"
+    },
+    {
+     "n": 5,
+     "nom": "MORPHO"
+    },
+    {
+     "n": 6,
+     "nom": "RAFFLES PRINCE"
+    },
+    {
+     "n": 7,
+     "nom": "MR RAFFLES"
+    },
+    {
+     "n": 8,
+     "nom": "CHATEAU ESQUIULE"
+    },
+    {
+     "n": 9,
+     "nom": "ELLE A TOUT CA"
+    },
+    {
+     "n": 10,
+     "nom": "MAESTRANZO"
+    },
+    {
+     "n": 11,
+     "nom": "KAVIK"
+    },
+    {
+     "n": 12,
+     "nom": "MR NOBODY"
+    },
+    {
+     "n": 13,
+     "nom": "OVALIE"
+    },
+    {
+     "n": 14,
+     "nom": "MAYKA DU REPONET"
+    },
+    {
+     "n": 15,
+     "nom": "MON COEUR DU NORD"
+    },
+    {
+     "n": 16,
+     "nom": "SUD AFRICAINE"
+    },
+    {
+     "n": 17,
+     "nom": "EMSILORD"
+    },
+    {
+     "n": 18,
+     "nom": "MARQUIS MARINE"
+    }
+   ],
+   "inter": [
+    {
+     "s": "Cotes PMU (favoris)",
+     "l": [
+      8,
+      2,
+      4,
+      16,
+      9,
+      13,
+      1,
+      6
+     ]
+    }
+   ],
+   "chev": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ],
+   "npPro": "Aucun"
+  },
   {
    "iso": "2026-12-27",
    "course": "VINCENNES – PRIX TENOR DE BAUNE-AMERIQUE RACES Q4",
@@ -1882,126 +2006,6 @@
     16
    ],
    "npPro": "Aucun"
-  },
-  {
-   "iso": "2026-12-18",
-   "course": "DEAUVILLE – PRIX DE SAINTE-MERE-EGLISE",
-   "info": "R1-C8 · 14 partants",
-   "arr": [
-    {
-     "n": 11,
-     "nom": "MISTER BLACK"
-    },
-    {
-     "n": 3,
-     "nom": "CITY SOLACE"
-    },
-    {
-     "n": 6,
-     "nom": "VERNON"
-    },
-    {
-     "n": 7,
-     "nom": "BON VIVEUR"
-    },
-    {
-     "n": 10,
-     "nom": "CHILL Y FLAMA"
-    }
-   ],
-   "np": "5, 13",
-   "rap": [
-    {
-     "l": "Simple Gagnant Simple Gagnant (pour 1 €)",
-     "m": "3,20 €"
-    },
-    {
-     "l": "Tierce Tiercé Ordre (pour 1 €)",
-     "m": "110,50 €"
-    },
-    {
-     "l": "Tierce Tiercé Désordre (pour 1 €)",
-     "m": "18,80 €"
-    },
-    {
-     "l": "Quarte+ Quarté+ Ordre (pour 1 €)",
-     "m": "1239,80 €"
-    },
-    {
-     "l": "Quarte+ Quarté+ Désordre (pour 1 €)",
-     "m": "113,50 €"
-    },
-    {
-     "l": "Quarte+ Bonus (pour 1 €)",
-     "m": "6,80 €"
-    },
-    {
-     "l": "Quinte+ Quinté+ Ordre (pour 1 €)",
-     "m": "20215,80 €"
-    },
-    {
-     "l": "Quinte+ Quinté+ Désordre (pour 1 €)",
-     "m": "314,70 €"
-    }
-   ],
-   "noms": [
-    {
-     "n": 1,
-     "nom": "WINE PALACE"
-    },
-    {
-     "n": 2,
-     "nom": "ZARAMIX"
-    },
-    {
-     "n": 3,
-     "nom": "CITY SOLACE"
-    },
-    {
-     "n": 4,
-     "nom": "BOCCA AL LUPO"
-    },
-    {
-     "n": 6,
-     "nom": "VERNON"
-    },
-    {
-     "n": 7,
-     "nom": "BON VIVEUR"
-    },
-    {
-     "n": 8,
-     "nom": "GIUDICELLA"
-    },
-    {
-     "n": 9,
-     "nom": "CANENA"
-    },
-    {
-     "n": 10,
-     "nom": "CHILL Y FLAMA"
-    },
-    {
-     "n": 11,
-     "nom": "MISTER BLACK"
-    },
-    {
-     "n": 12,
-     "nom": "MIA LOT"
-    },
-    {
-     "n": 14,
-     "nom": "IL MAGISTERO"
-    },
-    {
-     "n": 15,
-     "nom": "MIDNIGHT RODEO"
-    },
-    {
-     "n": 16,
-     "nom": "SODA ZABEEL"
-    }
-   ]
   }
  ]
 }
