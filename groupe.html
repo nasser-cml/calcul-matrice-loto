@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Groupe E-Lotto · Calcul Matrice Loto (CML)</title>
+<meta name="description" content="Demande ton accès au nouveau groupe E-Lotto de Calcul Matrice Loto et PMU.">
+<meta property="og:title" content="🎟️ Nouveau groupe E-Lotto · CML">
+<meta property="og:description" content="Demande ton accès : Nasser t'envoie le lien du groupe sur WhatsApp.">
+<meta property="og:image" content="https://calcul-matrice-loto.pages.dev/icon-512.png">
+<meta name="theme-color" content="#0b1630"><link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% -10%,#1d3d73 0%,#0b1630 55%,#050a18 100%);display:flex;align-items:center;justify-content:center;padding:22px 16px}
+.c{width:100%;max-width:420px;text-align:center}
+.ic{width:118px;height:118px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:62px;background:radial-gradient(circle at 35% 30%,#4f7bff,#2b4fd8 60%,#142c86);box-shadow:0 0 0 5px #f4c542,0 12px 34px rgba(43,79,216,.55)}
+h1{margin:0;font:900 27px/1.15 "Arial Black",Arial,sans-serif;color:#f4c542}
+.st{margin:6px 0 18px;font:700 14px system-ui;opacity:.85}
+.bx{background:rgba(255,255,255,.07);border:1.5px solid rgba(244,197,66,.55);border-radius:18px;padding:16px;text-align:left}
+.bx p{margin:7px 0;font-size:15px;line-height:1.5}
+.bx b{color:#f4c542}
+.sep{height:1px;background:rgba(255,255,255,.12);margin:12px 0}
+.bt{display:block;width:100%;margin:14px 0 0;padding:16px;border:0;border-radius:14px;font:900 17px system-ui;text-decoration:none;text-align:center;cursor:pointer}
+.wa{background:linear-gradient(135deg,#25d366,#128c4b);color:#fff;box-shadow:0 8px 22px rgba(37,211,102,.35)}
+.in{background:linear-gradient(#ffe27a,#e0a92a);color:#1a1200}
+.lg{background:transparent;border:1.5px solid rgba(255,255,255,.35);color:#fff;font-size:15px;padding:12px}
+.moi{margin:10px 0 0;font:800 14px system-ui;color:#9fe3b4}
+.sig{margin-top:20px;font:800 13px system-ui}.sig b{display:block;color:#f4c542;font:900 14px "Arial Black",Arial,sans-serif;margin-top:2px}
+.pt{font-size:12px;opacity:.65;margin-top:14px;line-height:1.45}
+</style></head><body><main class="c">
+<div class="ic" aria-hidden="true">🎟️</div>
+<h1>Nouveau groupe E-Lotto</h1>
+<p class="st">Calcul Matrice Loto et PMU (CML) · Groupe WhatsApp privé</p>
+<div class="bx">
+ <p>🎯 Résultats, astuces et calculs <b>E-Lotto</b> au quotidien.</p>
+ <p>🛡️ Groupe <b>privé et protégé contre les arnaques</b> : chaque membre est accueilli personnellement.</p>
+ <div class="sep"></div>
+ <p>👉 <b>Pour entrer</b> : appuie sur le bouton vert, envoie le message à Nasser sur WhatsApp, et il t'envoie le lien du groupe.</p>
+</div>
+<a class="bt wa" id="wa" target="_blank" rel="noopener" href="#">📲 Demander mon accès sur WhatsApp</a>
+<p class="moi" id="moi" hidden></p>
+<div id="nv" hidden>
+ <a class="bt in" href="/">✅ Je m'inscris d'abord sur l'application CML</a>
+ <p class="pt">Les membres inscrits sur CML sont accueillis en priorité dans le groupe.</p>
+</div>
+<div class="sig">🍀 Bonne chance, à bientôt.<b>Équipe Calcul Matrice Loto (CML)</b></div>
+<p class="pt">Le lien du groupe n'est jamais publié ici : il est envoyé par Nasser, en privé, au 96 50 85 80.</p>
+</main>
+<script>(function(){
+var nom='',tel='';try{var i=JSON.parse(localStorage.getItem('shema_info_v2')||'{}');nom=((i.p||'')+' '+(i.n||'')).trim().replace(/\s+/g,' ');tel=String(i.t||'').replace(/\D/g,'')}catch(e){}
+var ok=false;try{ok=localStorage.getItem('shema_ok_v2')==='1'&&tel.length>=8}catch(e){}
+var m='Bonjour Nasser 👋, je souhaite intégrer le nouveau groupe E-Lotto.';
+if(ok)m+='\n\n👤 Nom : '+nom+'\n📱 Numéro : '+tel+'\n✅ Je suis inscrit sur CML.';
+document.getElementById('wa').href='https://api.whatsapp.com/send?phone=22796508580&text='+encodeURIComponent(m);
+if(ok){var e=document.getElementById('moi');e.hidden=false;e.textContent='✅ Inscrit sur CML'+(nom?' : '+nom:'')+'. Ton nom et ton numéro seront ajoutés au message.'}
+else document.getElementById('nv').hidden=false})();</script>
+</body></html>
