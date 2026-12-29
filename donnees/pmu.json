@@ -141,7 +141,40 @@
     }
    ],
    "np": "Aucun",
-   "rap": [],
+   "rap": [
+    {
+     "l": "Simple Gagnant (pour 1 €)",
+     "m": "2,00 €"
+    },
+    {
+     "l": "Tiercé Ordre (pour 1 €)",
+     "m": "23,70 €"
+    },
+    {
+     "l": "Tiercé Désordre (pour 1 €)",
+     "m": "4,10 €"
+    },
+    {
+     "l": "Quarté+ Ordre (pour 1 €)",
+     "m": "53,00 €"
+    },
+    {
+     "l": "Quarté+ Désordre (pour 1 €)",
+     "m": "5,20 €"
+    },
+    {
+     "l": "Bonus (pour 1 €)",
+     "m": "1,60 €"
+    },
+    {
+     "l": "Quinté+ Ordre (pour 1 €)",
+     "m": "255,10 €"
+    },
+    {
+     "l": "Quinté+ Désordre (pour 1 €)",
+     "m": "4,20 €"
+    }
+   ],
    "noms": [
     {
      "n": 1,
