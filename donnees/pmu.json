@@ -1,119 +1,233 @@
 {
  "prochaine": {
-  "iso": "2026-12-29",
-  "course": "VINCENNES – PRIX DE CRAON",
+  "iso": "2026-12-30",
+  "course": "DEAUVILLE – PRIX DE GIVERNY",
   "info": [
    "Réunion 1 · Course 1",
-   "13 partants",
-   "Attelé · 2700 m",
-   "Allocation 68 000 €",
+   "16 partants",
+   "Plat · 1900 m",
+   "Allocation 50 900 €",
    "Départ 13h55 (heure du Niger)"
   ],
-  "fermeture": "Fermeture des kiosques PMU Niger : h 29/12 vers 13h50",
+  "fermeture": "Fermeture des kiosques PMU Niger : o 30/12 vers 13h50",
   "nonPartant": "Aucun",
   "chevaux": [
    {
     "n": 1,
-    "nom": "PATTON (SWE)",
-    "perf": "4mDa1a2a1a1m",
-    "dr": "G. GELORMINI"
+    "nom": "STAR OF ARTABAN",
+    "perf": "6p0p0p1p1p1p(25)3p1p2p",
+    "dr": "P.BAZIRE"
    },
    {
     "n": 2,
-    "nom": "EL DORADO BAR",
-    "perf": "4a3a1a3a1a2aDaDaDa1a",
-    "dr": "A. ABRIVARD"
+    "nom": "BOTICELLI",
+    "perf": "0p1p9p0p4p0p9p(25)2p1p",
+    "dr": "M.FAVRIAUX"
    },
    {
     "n": 3,
-    "nom": "HERAKLION DESBOIS",
-    "perf": "8a8aDm9mDm8a4a0a2a7a",
-    "dr": "A. GENDROT"
+    "nom": "OLYMPIC GOAL",
+    "perf": "7p6p(25)0p0p1p2p2p5p",
+    "dr": "J.MOUTARD"
    },
    {
     "n": 4,
-    "nom": "KISS ME AGAIN",
-    "perf": "7a1a1a3aDa3a(25)1a2a9a",
-    "dr": "A. BARRIER"
+    "nom": "FAST RAAJ",
+    "perf": "6p8p6p0p0p6p0p3p6p6p",
+    "dr": "D.PROVOST"
    },
    {
     "n": 5,
-    "nom": "FASHION MONGER",
-    "perf": "1a1a1a1a2a6a(25)2a",
-    "dr": "E. RAFFIN"
+    "nom": "FEVE",
+    "perf": "1p5p0p0p4p5p1p0p0p0p",
+    "dr": "H.BOUTIN"
    },
    {
     "n": 6,
-    "nom": "EVERY TIME WINNER",
-    "perf": "5a2a6a2a4a8a4aDa3m4a",
-    "dr": "A. COLLETTE"
+    "nom": "TASHANKA",
+    "perf": "0p1p6p4p3p6p6p8p6p1p",
+    "dr": "F.LEFEBVRE"
    },
    {
     "n": 7,
-    "nom": "MATEO DI QUATTRO",
-    "perf": "7a9a0a9a4a6a",
-    "dr": "F. OUVRIE"
+    "nom": "JUST JIM",
+    "perf": "2p3p6p4p0p3p8p(25)2p4p",
+    "dr": "O.ANDIGNE"
    },
    {
     "n": 8,
-    "nom": "CAVIAR FROM MINE",
-    "perf": "8a4aDa0a0aDa",
-    "dr": "M. ABRIVARD"
+    "nom": "LAVENDIN",
+    "perf": "2p1p0p7p7p5p2p3p2p5p",
+    "dr": "A.CRASTUS"
    },
    {
     "n": 9,
-    "nom": "PANTOCRATOR",
-    "perf": "6a2aDa5a1a1a6a3a(25)2a",
-    "dr": "TH. BRIAND"
+    "nom": "ABIAT",
+    "perf": "0p5p0p4p4p7p9p2p0p1p",
+    "dr": "H.LEBOUC"
    },
    {
     "n": 10,
-    "nom": "KOMPANY VINCENT",
-    "perf": "4a6a3a3a6a1a1aDaDa1a",
-    "dr": "CH. MARTENS"
+    "nom": "PIQUOISEAU",
+    "perf": "2p8p6p0p0p9p5p9p4p",
+    "dr": "S.PASQUIER"
    },
    {
     "n": 11,
-    "nom": "COMPETIVO",
-    "perf": "2a0m3a8a4a2a",
-    "dr": "B. ROCHARD"
+    "nom": "GUILLERETTE",
+    "perf": "5p0p0p0p0p1p0p0p1p0p",
+    "dr": "A.MOLINS"
    },
    {
     "n": 12,
-    "nom": "JIBI DU FRUITIER",
-    "perf": "7a3a2a8a7a8a6a6a4a3a",
-    "dr": "M. MOTTIER"
+    "nom": "HER CHRISTOPHER",
+    "perf": "4p2p1p9p6p1p7p4p2p2p",
+    "dr": "L.PLOMMEE"
    },
    {
     "n": 13,
-    "nom": "HELIOS SOMOLLI",
-    "perf": "6aDa4a1a4a9a0a0a(25)6a",
-    "dr": "ANTHONY DOLLION"
-   }
-  ],
-  "inter": [
+    "nom": "ALMAROMY",
+    "perf": "5p5p3p8p1p3p0p5p3p0p",
+    "dr": "E.HARDOUIN"
+   },
    {
-    "s": "Cotes PMU (favoris)",
-    "l": [
-     5,
-     11,
-     4,
-     2,
-     1,
-     12,
-     9,
-     10
-    ]
+    "n": 14,
+    "nom": "HERMES WOOD",
+    "perf": "0p4p1p0p0p0p4p3p4p1p",
+    "dr": "T.BACHELOT"
+   },
+   {
+    "n": 15,
+    "nom": "MEMPHIS TENNESSEE",
+    "perf": "3p1p7p9p0p6p9p0p0p0p",
+    "dr": "L.BOISSEAU"
+   },
+   {
+    "n": 16,
+    "nom": "ROCKY RUN",
+    "perf": "1p9p0p2p0p3p0p3p0p",
+    "dr": "T.TRULLIER"
    }
   ],
-  "tocard": {
-   "n": 1,
-   "nom": "PATTON (SWE)",
-   "txt": "Tocard choisi automatiquement : cote 13.0/1 et bonne musique (4mDa1a2a1a1m)."
-  },
+  "inter": [],
+  "tocard": null,
   "source": "PMU"
  },
  "resultats": [
+  {
+   "iso": "2026-12-29",
+   "course": "VINCENNES – PRIX DE CRAON",
+   "info": "R1-C1 · 13 partants",
+   "arr": [
+    {
+     "n": 5,
+     "nom": "FASHION MONGER"
+    },
+    {
+     "n": 2,
+     "nom": "EL DORADO BAR"
+    },
+    {
+     "n": 11,
+     "nom": "COMPETIVO"
+    },
+    {
+     "n": 1,
+     "nom": "PATTON (SWE)"
+    },
+    {
+     "n": 9,
+     "nom": "PANTOCRATOR"
+    }
+   ],
+   "np": "Aucun",
+   "rap": [],
+   "noms": [
+    {
+     "n": 1,
+     "nom": "PATTON (SWE)"
+    },
+    {
+     "n": 2,
+     "nom": "EL DORADO BAR"
+    },
+    {
+     "n": 3,
+     "nom": "HERAKLION DESBOIS"
+    },
+    {
+     "n": 4,
+     "nom": "KISS ME AGAIN"
+    },
+    {
+     "n": 5,
+     "nom": "FASHION MONGER"
+    },
+    {
+     "n": 6,
+     "nom": "EVERY TIME WINNER"
+    },
+    {
+     "n": 7,
+     "nom": "MATEO DI QUATTRO"
+    },
+    {
+     "n": 8,
+     "nom": "CAVIAR FROM MINE"
+    },
+    {
+     "n": 9,
+     "nom": "PANTOCRATOR"
+    },
+    {
+     "n": 10,
+     "nom": "KOMPANY VINCENT"
+    },
+    {
+     "n": 11,
+     "nom": "COMPETIVO"
+    },
+    {
+     "n": 12,
+     "nom": "JIBI DU FRUITIER"
+    },
+    {
+     "n": 13,
+     "nom": "HELIOS SOMOLLI"
+    }
+   ],
+   "inter": [
+    {
+     "s": "Cotes PMU (favoris)",
+     "l": [
+      5,
+      11,
+      4,
+      2,
+      1,
+      12,
+      9,
+      10
+     ]
+    }
+   ],
+   "chev": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "npPro": "Aucun"
+  },
   {
    "iso": "2026-12-28",
    "course": "PAU – PRIX TEKIDE (PRIX GEORGES PASTRE)",
@@ -1771,259 +1885,6 @@
     18
    ],
    "npPro": "2, 13"
-  },
-  {
-   "iso": "2026-12-19",
-   "course": "VINCENNES – PRIX D'EVRECY",
-   "info": "R1-C4 · 16 partants",
-   "arr": [
-    {
-     "n": 16,
-     "nom": "METALLICA SMART"
-    },
-    {
-     "n": 9,
-     "nom": "MARVA CALENDES"
-    },
-    {
-     "n": 15,
-     "nom": "MOONSTAR JYL"
-    },
-    {
-     "n": 8,
-     "nom": "MAMAMIA DES ARRIS"
-    },
-    {
-     "n": 10,
-     "nom": "MEXICA BELLA"
-    }
-   ],
-   "np": "Aucun",
-   "rap": [
-    {
-     "l": "Simple Gagnant (pour 1 €)",
-     "m": "4,20 €"
-    },
-    {
-     "l": "Tiercé Ordre (pour 1 €)",
-     "m": "45,30 €"
-    },
-    {
-     "l": "Tiercé Désordre (pour 1 €)",
-     "m": "7,80 €"
-    },
-    {
-     "l": "Quarté+ Ordre (pour 1 €)",
-     "m": "131,30 €"
-    },
-    {
-     "l": "Quarté+ Désordre (pour 1 €)",
-     "m": "12,10 €"
-    },
-    {
-     "l": "Bonus (pour 1 €)",
-     "m": "2,60 €"
-    },
-    {
-     "l": "Quinté+ Ordre (pour 1 €)",
-     "m": "401,70 €"
-    },
-    {
-     "l": "Quinté+ Désordre (pour 1 €)",
-     "m": "6,50 €"
-    }
-   ],
-   "noms": [
-    {
-     "n": 1,
-     "nom": "MA BELLE ATTAQUE"
-    },
-    {
-     "n": 2,
-     "nom": "MISS DE LA FERME"
-    },
-    {
-     "n": 3,
-     "nom": "MELOPE DU GOUTIER"
-    },
-    {
-     "n": 4,
-     "nom": "MERYTATON"
-    },
-    {
-     "n": 5,
-     "nom": "MY HAPPY STORY"
-    },
-    {
-     "n": 6,
-     "nom": "MONA D'AVRIL"
-    },
-    {
-     "n": 7,
-     "nom": "MALVINA MADRIK"
-    },
-    {
-     "n": 8,
-     "nom": "MAMAMIA DES ARRIS"
-    },
-    {
-     "n": 9,
-     "nom": "MARVA CALENDES"
-    },
-    {
-     "n": 10,
-     "nom": "MEXICA BELLA"
-    },
-    {
-     "n": 11,
-     "nom": "MISS MOCCA"
-    },
-    {
-     "n": 12,
-     "nom": "MOANA MESLOISE"
-    },
-    {
-     "n": 13,
-     "nom": "MAGIE DE CHAHAINS"
-    },
-    {
-     "n": 14,
-     "nom": "MUSIQUE CLASSIQUE"
-    },
-    {
-     "n": 15,
-     "nom": "MOONSTAR JYL"
-    },
-    {
-     "n": 16,
-     "nom": "METALLICA SMART"
-    }
-   ],
-   "inter": [
-    {
-     "s": "RueDesJoueurs",
-     "l": [
-      9,
-      16,
-      12,
-      15,
-      1,
-      10,
-      14,
-      8
-     ]
-    },
-    {
-     "s": "Genybet",
-     "l": [
-      12,
-      16,
-      9,
-      10,
-      2,
-      4,
-      8,
-      7
-     ]
-    },
-    {
-     "s": "Zone-Turf.fr",
-     "l": [
-      16,
-      9,
-      12,
-      15,
-      10,
-      8,
-      7,
-      4
-     ]
-    },
-    {
-     "s": "Canalturf.com",
-     "l": [
-      10,
-      15,
-      12,
-      16,
-      9,
-      8,
-      14,
-      7
-     ]
-    },
-    {
-     "s": "Ouest-France",
-     "l": [
-      9,
-      16,
-      12,
-      15,
-      7,
-      8,
-      10,
-      2
-     ]
-    },
-    {
-     "s": "Turfomania",
-     "l": [
-      16,
-      7,
-      9,
-      8,
-      5,
-      15,
-      10,
-      14
-     ]
-    },
-    {
-     "s": "Turfoo",
-     "l": [
-      12,
-      2,
-      15,
-      16,
-      14,
-      9,
-      8,
-      7
-     ]
-    },
-    {
-     "s": "Cotes PMU (favoris)",
-     "l": [
-      9,
-      16,
-      12,
-      10,
-      15,
-      2,
-      13,
-      8
-     ]
-    }
-   ],
-   "chev": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16
-   ],
-   "npPro": "Aucun"
   }
  ]
 }
