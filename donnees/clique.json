@@ -1,14 +1,57 @@
 {
- "iso": "2026-12-27", "manuel": true,
- "date": "Dimanche 27 décembre 2026",
+ "iso": "2026-12-29",
+ "auto": true,
+ "date": "Mardi 29 décembre 2026",
  "course": "Paris-Vincennes",
- "info": ["Attelé", "R1 C4", "2 700 m", "Départ 15h15", "18 partants"],
- "fermeture": {"pmu": "15h10", "loto": "15h10"},
+ "info": [
+  "Monté",
+  "R1 C1",
+  "2 700 m",
+  "Départ 13h55",
+  "13 partants"
+ ],
+ "fermeture": {
+  "pmu": "13h50",
+  "loto": "15h00"
+ },
+ "noms": {
+  "1": "PATTON (SWE)",
+  "2": "EL DORADO BAR",
+  "3": "HERAKLION DESBOIS",
+  "4": "KISS ME AGAIN",
+  "5": "FASHION MONGER",
+  "6": "EVERY TIME WINNER",
+  "7": "MATEO DI QUATTRO",
+  "8": "CAVIAR FROM MINE",
+  "9": "PANTOCRATOR",
+  "10": "KOMPANY VINCENT",
+  "11": "COMPETIVO",
+  "12": "JIBI DU FRUITIER",
+  "13": "HELIOS SOMOLLI"
+ },
  "np": [],
- "selection": [17, 18, 16, 4, 8, 15, 14, 13],
- "outsiders": [9, 3, 7, 2],
- "tocards": [1, 6, 12, 10],
- "surprises": [11, 5],
- "favori": [17],
- "note": 5
+ "selection": [
+  5,
+  2,
+  4,
+  9,
+  11,
+  10,
+  8,
+  1
+ ],
+ "outsiders": [
+  12,
+  7,
+  3
+ ],
+ "tocards": [],
+ "surprises": [
+  6,
+  13
+ ],
+ "favori": [
+  5
+ ],
+ "note": 6
 }
