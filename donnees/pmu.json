@@ -96,20 +96,20 @@
     "s": "Cotes PMU (favoris)",
     "l": [
      5,
-     4,
      11,
+     4,
      2,
      1,
-     10,
-     6,
-     9
+     12,
+     9,
+     10
     ]
    }
   ],
   "tocard": {
-   "n": 9,
-   "nom": "PANTOCRATOR",
-   "txt": "Tocard choisi automatiquement : cote 17.0/1 et bonne musique (6a2aDa5a1a1a6a)."
+   "n": 1,
+   "nom": "PATTON (SWE)",
+   "txt": "Tocard choisi automatiquement : cote 13.0/1 et bonne musique (4mDa1a2a1a1m)."
   },
   "source": "PMU"
  },
