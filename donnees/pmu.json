@@ -91,8 +91,26 @@
     "dr": "ANTHONY DOLLION"
    }
   ],
-  "inter": [],
-  "tocard": null,
+  "inter": [
+   {
+    "s": "Cotes PMU (favoris)",
+    "l": [
+     5,
+     4,
+     11,
+     2,
+     1,
+     10,
+     6,
+     9
+    ]
+   }
+  ],
+  "tocard": {
+   "n": 9,
+   "nom": "PANTOCRATOR",
+   "txt": "Tocard choisi automatiquement : cote 17.0/1 et bonne musique (6a2aDa5a1a1a6a)."
+  },
   "source": "PMU"
  },
  "resultats": [
