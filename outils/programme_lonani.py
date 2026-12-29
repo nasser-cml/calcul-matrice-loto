@@ -34,7 +34,7 @@ def main():
     os.makedirs(DOS, exist_ok=True)
     try: data = json.load(open(FICHIER, encoding='utf-8'))
     except Exception: data = []
-    connus = {x['iso'] for x in data}
+    connus = {x['iso'] for x in data if str(x.get('pdf', '')).endswith('.pdf')}  # une entrée ajoutée à la main (photo) sera remplacée par le PDF officiel
     for d, u in sorted(liens().items()):
         if d < auj or d > auj + datetime.timedelta(days=1) or d.isoformat() in connus: continue
         b, ct = get(u)
@@ -44,6 +44,7 @@ def main():
         open(base + '.pdf', 'wb').write(b)
         subprocess.run(['pdftoppm', '-r', '110', '-jpeg', '-jpegopt', 'quality=78', base + '.pdf', base], check=True)
         pages = sorted(glob.glob(base + '-*.jpg'))
+        data = [x for x in data if x['iso'] != d.isoformat()]
         data.append({'iso': d.isoformat(), 't': f"{JOURS[d.weekday()]} {d.day} {MOISL[d.month-1]} {d.year}",
                      'pdf': f"donnees/programme/{d.isoformat()}.pdf",
                      'pages': [f"donnees/programme/{os.path.basename(p)}" for p in pages]})
