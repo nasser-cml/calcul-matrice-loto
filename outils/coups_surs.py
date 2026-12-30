@@ -48,7 +48,7 @@ var CODE='0729',CLE='cml_csr_ok';
 var COL=[[5,[85,65]],[2,[22,2]],[3,[13,73,33,3]],[4,[64,84,34]],[6,[76,26]],[7,[67,37,87]],[8,[78,8,38,68]],[9,[19,39,79,29]]];
 var JC=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],L=[],etat=null;
 function z(n){n=+n;return (n<10?'0':'')+n}
-function ok(){try{return localStorage.getItem(CLE)==='1'}catch(e){return !!window.__csrOk}}
+function ok(){if(window.__GRATUIT)return true;try{return localStorage.getItem(CLE)==='1'}catch(e){return !!window.__csrOk}}
 function calc(){var der={};L.forEach(function(t){[[t.g,'haut'],[t.m,'machine']].forEach(function(x){(x[0]||[]).forEach(function(v){v=+v;var k=t.d+'|'+t.h;
     if(!der[v]||k>der[v].k)der[v]={k:k,d:t.d,h:t.h,n:t.n,ou:x[1]}})})});
   return COL.map(function(c){var L2=c[1].slice().sort(function(a,b){var A=der[a]?der[a].k:'',B=der[b]?der[b].k:'';return A<B?1:A>B?-1:0});

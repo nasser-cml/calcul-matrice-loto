@@ -2346,7 +2346,7 @@ html body nav.menu.cartes.ios:not([data-v=home])>*>.tx{font-size:13px!important;
       if(!fini)return;fini=false;
       if(rester!==true){var bv=accueil1();o=bv.el;var p1=false;
         var suite=function(){if(p1||fini||!o)return;p1=true;var x=o;x.classList.add('out');setTimeout(function(){if(x.parentNode)x.parentNode.removeChild(x)},550);
-          o=(window.__cmlVerr&&window.__cmlVerr())?pageCadenas():pageCI();o.addEventListener('click',fermer);document.body.appendChild(o);setTimeout(fermer,15000)};
+          if(window.__cmlVerr&&window.__cmlVerr()){o=pageCadenas();o.style.zIndex='2147483647';document.body.appendChild(o);document.documentElement.style.overflow='hidden'}else{o=pageCI();o.addEventListener('click',fermer);document.body.appendChild(o);setTimeout(fermer,15000)}};
         o.addEventListener('click',suite);document.body.appendChild(o);setTimeout(suite,bv.duree);return}
       o=document.createElement('div');o.id='splash';o.setAttribute('role','dialog');o.setAttribute('aria-label','Mes boules du jour');
       o.innerHTML=HAUT+BOULES+'<div class="sn">Nap2'+(rester===true?' du jour':'')+'</div><div style="margin:14px 18px 0;max-width:360px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.08);border:1.5px solid #f4c542;font:800 15px/1.35 system-ui,sans-serif;color:#fff;text-align:center">Jouez ces boules en <b style="color:#f4c542">Côte d’Ivoire</b> aussi 🇨🇮 sur l’application <b style="color:#f4c542">E-Loto</b></div><div class="sk">'+(rester===true?'Touchez pour fermer':'Touchez pour continuer')+'</div>';
@@ -2409,17 +2409,19 @@ html body nav.menu.cartes.ios:not([data-v=home])>*>.tx{font-size:13px!important;
       return x}
     
     window.__cmlVerr=function(){try{return !window.__GRATUIT&&!window.__ESTVIP&&MONTEL!=='96508580'}catch(e){return false}};
-    function pageCadenas(){var x=document.createElement('div');x.id='splash';x.className='bv';x.setAttribute('role','dialog');x.setAttribute('aria-label','Accès VIP');
-      var nm=nomU(),wa='https://api.whatsapp.com/send?phone=22796508580&text='+encodeURIComponent('Bonjour Nasser 👋, je souhaite réactiver mon abonnement VIP CML.'+(MONTEL?' Mon numéro : '+MONTEL:''));
+    function pageCadenas(){var x=document.createElement('div');x.id='splash';x.className='bv';x.setAttribute('role','dialog');x.setAttribute('aria-label','Application expirée');
+      var nm=nomU(),wa='https://api.whatsapp.com/send?phone=22796508580&text='+encodeURIComponent('Bonjour Nasser 👋, mon application CML a expiré, je souhaite la réactiver.'+(MONTEL?' Mon numéro : '+MONTEL:''));
       x.innerHTML='<div style="text-align:center;padding:0 22px;max-width:420px">'+
         '<div style="font-size:150px;line-height:1;filter:drop-shadow(0 0 26px rgba(244,197,66,.6));animation:cadP 1.6s ease-in-out infinite">🔒</div>'+
-        '<div style="margin-top:14px;font:900 30px/1.15 Arial Black,Arial,sans-serif;color:#f4c542">ACCÈS VIP</div>'+
-        '<p style="font:700 16px/1.5 system-ui,sans-serif;color:#fff;margin:12px 0 0">La promotion gratuite de CML est terminée depuis le 31 décembre 2026.</p>'+
-        '<p style="font:700 16px/1.5 system-ui,sans-serif;color:#fff;margin:8px 0 0">'+(nm?nm+', p':'P')+'our continuer à profiter de tous les menus de l’application (Loto Niger, Côte d’Ivoire, PMU, E-Lottery et bien d’autres), réactive ton <b style="color:#f4c542">abonnement VIP</b>.</p>'+
-        '<a href="'+wa+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:block;margin:18px auto 0;max-width:300px;padding:15px;border-radius:14px;background:linear-gradient(135deg,#f4c542,#c99a1c);color:#1a1200;font:900 17px system-ui,sans-serif;text-decoration:none">👑 Réactiver mon abonnement</a>'+
+        '<div style="margin-top:14px;font:900 28px/1.15 Arial Black,Arial,sans-serif;color:#f4c542">APPLICATION EXPIRÉE</div>'+
+        '<p style="font:700 16px/1.5 system-ui,sans-serif;color:#fff;margin:12px 0 0">'+(nm?nm+', t':'T')+'on application Calcul Matrice Loto a expiré.</p>'+
+        '<p style="font:700 16px/1.5 system-ui,sans-serif;color:#fff;margin:8px 0 0">Merci de bien vouloir la <b style="color:#f4c542">réactiver</b> pour continuer à l’utiliser.</p>'+
+        '<p style="font:700 14px/1.5 system-ui,sans-serif;color:#fff;opacity:.9;margin:14px 0 0">📲 Pour la réactiver, appuie sur le bouton ci-dessous et écris à Nasser sur WhatsApp (96508580).</p>'+
+        '<a href="'+wa+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:block;margin:16px auto 0;max-width:300px;padding:15px;border-radius:14px;background:linear-gradient(135deg,#f4c542,#c99a1c);color:#1a1200;font:900 17px system-ui,sans-serif;text-decoration:none">🔓 Réactiver mon application</a>'+
         '<div style="margin-top:16px;font:800 13px system-ui,sans-serif;color:#fff">🍀 Bonne chance, à bientôt.<b style="display:block;color:#f4c542;font:900 14px Arial Black,Arial,sans-serif;margin-top:2px">Équipe Calcul Matrice Loto (CML)</b></div></div>'+
-        '<style>@keyframes cadP{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}</style><div class="sk">Touchez pour continuer</div>';
+        '<style>@keyframes cadP{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}</style>';
       return x}
+    setTimeout(function cadW(){try{if(window.__cmlVerr&&window.__cmlVerr()&&!document.querySelector('[aria-label="Application expirée"]')&&!document.querySelector('[aria-label="Bienvenue"]')){var c=pageCadenas();c.style.zIndex='2147483647';document.body.appendChild(c);document.documentElement.style.overflow='hidden'}}catch(e){}setTimeout(cadW,4000)},12000);
     function resVeille(){try{var A=R[0];if(!A)return null;var p=A.d.split('-'),dA=new Date(+p[0],+p[1]-1,+p[2]),aj=new Date(Date.now()+3600e3).toISOString().slice(0,10);
       var y=document.createElement('div');y.className='rvl';y.style.cssText='display:block;width:calc(100% - 36px);height:auto;margin:16px auto 0;max-width:360px;padding:14px 12px;box-sizing:border-box;opacity:0;animation:rvIn .7s ease forwards;border-radius:16px;background:rgba(255,255,255,.08);border:1.5px solid #f4c542;text-align:center';
       y.innerHTML='<div style="font:900 18px system-ui,sans-serif;color:#f4c542">🇳🇪 '+(A.d===aj?'Résultat du jour':'Résultat de la veille')+' · Loto Niger</div><div style="font:700 15px system-ui,sans-serif;color:#fff;opacity:.9;margin:4px 0 10px">'+NOMS[dA.getDay()]+' '+pad(dA.getDate())+'/'+pad(dA.getMonth()+1)+' · Tirage N° '+A.t+'</div>'+
@@ -2429,7 +2431,7 @@ html body nav.menu.cartes.ios:not([data-v=home])>*>.tx{font-size:13px!important;
       var nm=nomU(),msg=msgAuHasard(),now=new Date(),hh=pad(now.getHours())+'h'+pad(now.getMinutes());
       var FLAG=HAUT.slice(0,HAUT.indexOf('<div class="sl">'));
       var x=document.createElement('div');x.id='splash';x.className='bv';x.setAttribute('role','dialog');x.setAttribute('aria-label','Bienvenue');
-      var L=[['bvA','Calcul Matrice Loto'],['bvh','Bonjour'+(nm?' '+nm:'')+' 👋']].concat(window.__TESTV&&!VIPFIN?(DEBLOC?[['bvV','🔓 '+(nm?nm+', t':'T')+'on accès est actif'],['bvV2','jusqu’au '+DEBLOC.split('-').reverse().join('/')]]:GRATUIT?[['bvG','🎁 '+(nm?nm+', a':'A')+'ccès gratuit : promotion'],['bvV2','offert à tous jusqu’au 31/12']]:[]):VIPFIN?[['bvV','👑 '+(nm?nm+', t':'T')+'u es membre VIP'],['bvV2','jusqu’au '+VIPFIN.split('-').reverse().join('/')]]:GRATUIT?[['bvG','🎁 '+(nm?nm+', a':'A')+'ccès gratuit jusqu’au 31/12']]:[]).concat([['FLAG'],['sl','LOTO NIGER'],['st',NOMS[cible.getDay()]+' · Tirage N° '+numTirage(cible)],['bvd',dateLongue(cible)+' · '+hh],['bvm',msg]]);
+      var L=[['bvA','Calcul Matrice Loto'],['bvh','Bonjour'+(nm?' '+nm:'')+' 👋']].concat(GRATUIT?[]:window.__TESTV&&!VIPFIN?(DEBLOC?[['bvV','🔓 '+(nm?nm+', t':'T')+'on accès est actif'],['bvV2','jusqu’au '+DEBLOC.split('-').reverse().join('/')]]:GRATUIT?[['bvG','🎁 '+(nm?nm+', a':'A')+'ccès gratuit : promotion'],['bvV2','offert à tous jusqu’au 31/12']]:[]):VIPFIN?[['bvV','👑 '+(nm?nm+', t':'T')+'u es membre VIP'],['bvV2','jusqu’au '+VIPFIN.split('-').reverse().join('/')]]:GRATUIT?[['bvG','🎁 '+(nm?nm+', a':'A')+'ccès gratuit jusqu’au 31/12']]:[]).concat([['FLAG'],['sl','LOTO NIGER'],['st',NOMS[cible.getDay()]+' · Tirage N° '+numTirage(cible)],['bvd',dateLongue(cible)+' · '+hh],['bvm',msg]]);
       var t=0.3,k=0;
       L.forEach(function(l){
         if(l[0]==='FLAG'){var f=document.createElement('div');f.className='bvf';f.style.animationDelay=t+'s';f.innerHTML=FLAG;x.appendChild(f);t+=0.5;return}
@@ -5649,7 +5651,7 @@ var CODE='0729',CLE='cml_csr_ok';
 var COL=[[5,[85,65]],[2,[22,2]],[3,[13,73,33,3]],[4,[64,84,34]],[6,[76,26]],[7,[67,37,87]],[8,[78,8,38,68]],[9,[19,39,79,29]]];
 var JC=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],L=[],etat=null;
 function z(n){n=+n;return (n<10?'0':'')+n}
-function ok(){try{return localStorage.getItem(CLE)==='1'}catch(e){return !!window.__csrOk}}
+function ok(){if(window.__GRATUIT)return true;try{return localStorage.getItem(CLE)==='1'}catch(e){return !!window.__csrOk}}
 function calc(){var der={};L.forEach(function(t){[[t.g,'haut'],[t.m,'machine']].forEach(function(x){(x[0]||[]).forEach(function(v){v=+v;var k=t.d+'|'+t.h;
     if(!der[v]||k>der[v].k)der[v]={k:k,d:t.d,h:t.h,n:t.n,ou:x[1]}})})});
   return COL.map(function(c){var L2=c[1].slice().sort(function(a,b){var A=der[a]?der[a].k:'',B=der[b]?der[b].k:'';return A<B?1:A>B?-1:0});
@@ -5811,6 +5813,19 @@ function go(){var b=document.querySelector('nav.menu button[aria-controls=p-rch]
   if(b&&pc){var pl=function(){var g=pc.getAttribute('data-grp');if(g&&b.getAttribute('data-grp')!==g)b.setAttribute('data-grp',g);b.style.setProperty('order','100','important')};pl();setTimeout(pl,800);setTimeout(pl,2500)}
   if(b)b.addEventListener('click',function(){setTimeout(rendre,30)});if(/recherche/i.test(location.hash))setTimeout(function(){if(b)b.click()},1500)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,0)});else setTimeout(go,0)})();</script><style>
+html.cml-free .tag.vip,html.cml-free .vipb,html.cml-free #vipw,html.cml-free .lk,html.cml-free .cs-vipx{display:none!important}
+html.cml-free .se{display:inline!important}
+html.cml-free .home-h p::after{content:none!important}
+</style><script>(function(){if(!window.__GRATUIT)return;var H=document.documentElement;H.classList.add('cml-free');
+var RX=[[/Pronostic PMU VIP/g,'Pronostic PMU'],[/Pronostic VIP /g,'Pronostic '],[/SHEMA VIP/g,'SHEMA'],[/Shema VIP/g,'Shema'],[/\s*\(VIP\)/g,''],[/🔒\s?/g,''],[/👑\s?VIP/g,''],[/\s+VIP\b/g,''],[/\bVIP\s+/g,'']];
+function net(t){var v=t.nodeValue,o=v;if(!/VIP|🔒/.test(v))return;RX.forEach(function(r){v=v.replace(r[0],r[1])});if(v!==o)t.nodeValue=v}
+function passe(root){if(!root)return;if(root.nodeType===3){var p=root.parentNode;if(p&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))net(root);return}
+  if(root.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA|CANVAS)$/.test(root.nodeName))return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n;while(n=w.nextNode()){var p=n.parentNode;if(p&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))net(n)}
+  Array.prototype.forEach.call(root.querySelectorAll?root.querySelectorAll('.ci-gift'):[],function(g){if(!g.textContent.trim())g.style.display='none'})}
+function go(){passe(document.body);new MutationObserver(function(M){M.forEach(function(m){if(m.type==='characterData')net(m.target);else Array.prototype.forEach.call(m.addedNodes,passe)})})
+  .observe(document.body,{childList:true,subtree:true,characterData:true});var t=document.title;if(/VIP/.test(t))document.title=t.replace(/\s*VIP/g,'')}
+if(document.body)go();else document.addEventListener('DOMContentLoaded',go)})();</script><style>
 #noel{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;overflow:hidden;
  background:radial-gradient(ellipse at 50% 30%,#1b3a6b 0%,#0b1630 55%,#050a18 100%);opacity:0;transition:opacity .6s}
 #noel.on{opacity:1}#noel.off{opacity:0}

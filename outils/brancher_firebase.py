@@ -91,6 +91,8 @@ import vip_premium
 s = vip_premium.appliquer(s)
 import recherche
 s = recherche.appliquer(s)
+import gratuit
+s = gratuit.appliquer(s)
 import noel
 s = noel.appliquer(s)
 # Programme officiel LONANI récupéré par le robot : ajouté au menu « Programme officiel PMU »
