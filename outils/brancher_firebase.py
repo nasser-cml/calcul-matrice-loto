@@ -85,6 +85,8 @@ import promo
 s = promo.appliquer(s)
 import ci_direct
 s = ci_direct.appliquer(s)
+import coups_surs
+s = coups_surs.appliquer(s)
 import vip_premium
 s = vip_premium.appliquer(s)
 import recherche
