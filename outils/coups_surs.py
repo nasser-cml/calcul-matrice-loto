@@ -37,6 +37,9 @@ CSS = r'''<style>
 #csr-app .cs-lock .k{font-size:54px}
 #csr-app .cs-lock input{display:block;margin:12px auto;width:150px;font:900 26px system-ui,sans-serif;text-align:center;letter-spacing:8px;border-radius:12px;border:2px solid #f4c542;padding:8px}
 #csr-app .cs-lock button{padding:11px 22px;border-radius:12px;border:0;background:#f4c542;color:#3b2a00;font:900 16px system-ui,sans-serif;cursor:pointer}
+#csr-app .cs-sig{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;margin-top:10px;padding:0 6px}
+#csr-app .cs-sig .nm{font:900 italic 20px Georgia,serif;color:#f4c542;text-decoration:underline;text-underline-offset:4px}
+#csr-app .cs-sig .wa{background:#1f9d55;color:#fff;text-decoration:none;border-radius:999px;padding:6px 12px;font:900 14px system-ui,sans-serif;white-space:nowrap}
 #csr-app .cs-err{color:#ff8a8a;font:800 13px system-ui,sans-serif;min-height:18px;margin-top:8px}
 </style>'''
 
@@ -67,12 +70,12 @@ function rendre(){var box=document.getElementById('csr-app');if(!box)return;if(!
     h+='<div class="cs-c'+(x.old?' old':'')+'">'+(x.old?'<div class="cs-f">🔥 À JOUER</div>':'')+'<div class="cs-n">'+z(x.v)+'</div>'+
      (r?'<div class="cs-s">Sortie le</div><div class="cs-d">'+jd(r.d)+'</div><div class="cs-h">à '+r.h+'</div><div class="cs-s">Tirage</div><div class="cs-t">'+r.n+'</div><div class="cs-o'+(r.ou==='machine'?' m':'')+'">'+(r.ou==='haut'?'⬆ en haut':'⬇ machine')+'</div>'
        :'<div class="cs-s">Pas sortie<br>depuis le 01/12</div>')+'</div>'});h+='</div>'});
-  var t=L[0];h+='</div><p class="cs-maj">🔄 Mis à jour tout seul après chaque tirage · dernier tirage pris en compte : '+t.n+' '+jd(t.d)+' '+t.h+'</p></div>'+
+  var t=L[0];h+='</div><p class="cs-maj">🔄 Mis à jour tout seul après chaque tirage · dernier tirage pris en compte : '+t.n+' '+jd(t.d)+' '+t.h+'</p><div class="cs-sig"><span class="nm">Nasser</span><a class="wa" href="https://wa.me/22796508580" target="_blank" rel="noopener">📲 WhatsApp 96508580</a><span></span></div></div>'+
    '<div class="cs-a"><button type="button" class="cs-cp">📋 Copier</button><a class="cs-wa" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text='+encodeURIComponent(texte())+'">📲 WhatsApp</a><button type="button" class="cs-im">🖼️ Image</button></div>';
   box.innerHTML=h;var b=box.querySelector('.cs-cp');
   b.onclick=function(){var tx=texte(),k=function(){b.textContent='✅ Copié';setTimeout(function(){b.textContent='📋 Copier'},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tx).then(k,function(){prompt('Copie ce texte :',tx)});else prompt('Copie ce texte :',tx)};
   box.querySelector('.cs-im').onclick=image}
-function image(){var W=1200,cw=138,gap=6,x0=(W-8*cw-7*gap)/2,ch=200,mx=0;etat.forEach(function(c){mx=Math.max(mx,c.l.length)});var H=250+mx*(ch+10)+40;
+function image(){var W=1200,cw=138,gap=6,x0=(W-8*cw-7*gap)/2,ch=200,mx=0;etat.forEach(function(c){mx=Math.max(mx,c.l.length)});var H=250+mx*(ch+10)+80;
   var cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d');var F=function(w,s){g.font=w+' '+s+'px system-ui,sans-serif'};
   var gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#1a1446');gr.addColorStop(1,'#0d0a26');g.fillStyle=gr;g.fillRect(0,0,W,H);g.strokeStyle='#f4c542';g.lineWidth=8;g.strokeRect(4,4,W-8,H-8);
   g.textAlign='center';g.fillStyle='#f4c542';F(900,48);g.fillText('🔮 Pronostic VIP Côte d’Ivoire',W/2,70);g.fillStyle='#16a34a';g.beginPath();g.roundRect(W/2-160,92,320,50,25);g.fill();g.fillStyle='#fff';F(900,30);g.fillText('✅ Les coups sûrs',W/2,128);
@@ -84,7 +87,8 @@ function image(){var W=1200,cw=138,gap=6,x0=(W-8*cw-7*gap)/2,ch=200,mx=0;etat.fo
     if(r){g.fillStyle=c2;F(800,12);g.fillText('SORTIE LE',cx,y+94);g.fillStyle=e.old?'#fff':'#0b6b3a';F(900,19);g.fillText(jd(r.d),cx,y+116);g.fillStyle=e.old?'#fff':'#b91c1c';F(900,24);g.fillText('à '+r.h,cx,y+143);
      g.fillStyle=c2;F(800,11);g.fillText('TIRAGE',cx,y+160);g.fillStyle=e.old?'#fff':'#1f2937';F(800,r.n.length>12?14:17);g.fillText(r.n,cx,y+180)}
     else{g.fillStyle=c2;F(800,13);g.fillText('Pas sortie',cx,y+110)}})});
-  F(700,15);g.fillStyle='#f4c542';g.fillText('Équipe Calcul Matrice Loto (CML)',W/2,H-18);
+  g.textAlign='left';F('italic 900',34);g.fillStyle='#f4c542';g.fillText('Nasser',40,H-30);var nw=g.measureText('Nasser').width;g.fillRect(40,H-22,nw,4);
+  g.textAlign='center';g.fillStyle='#1f9d55';g.beginPath();g.roundRect(W/2-150,H-66,300,46,23);g.fill();g.fillStyle='#fff';F(900,24);g.fillText('📲 WhatsApp 96508580',W/2,H-34);
   cv.toBlob(function(bl){var f;try{f=new File([bl],'Coups_surs_CI.png',{type:'image/png'})}catch(e){}
    if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(){});
    else{var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='Coups_surs_CI.png';document.body.appendChild(a);a.click();a.remove()}},'image/png')}

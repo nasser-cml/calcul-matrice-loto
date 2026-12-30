@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Les Coups sûrs de la Côte d’Ivoire · CML</title>
+<meta name="description" content="Pronostic VIP Côte d’Ivoire calculé automatiquement, mis à jour après chaque tirage.">
+<meta property="og:title" content="🔮 Les Coups sûrs de la Côte d’Ivoire · CML">
+<meta property="og:description" content="Mis à jour tout seul après chaque tirage Loto Bonheur. Équipe Calcul Matrice Loto (CML).">
+<meta property="og:image" content="https://calcul-matrice-loto.pages.dev/groupe-eloto.png">
+<meta name="theme-color" content="#0d0a26"><link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;background:#07051a;padding:10px 6px 24px}
+#csr-app{max-width:1100px;margin:0 auto}
+#csr-app .cs-sig{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;margin-top:12px;padding:0 6px}
+#csr-app .cs-sig .nm{font:900 italic 22px Georgia,serif;color:#f4c542;text-decoration:underline;text-underline-offset:4px}
+#csr-app .cs-sig .wa{background:#1f9d55;color:#fff;text-decoration:none;border-radius:999px;padding:7px 14px;font:900 15px system-ui,sans-serif;white-space:nowrap}
+.cs-vip{display:block;max-width:1100px;margin:12px auto 0;text-align:center;background:linear-gradient(90deg,#f4c542,#e0a100);color:#3b2a00;border-radius:14px;padding:13px;font:900 16px system-ui,sans-serif;text-decoration:none}
+
+#csr-app{padding:2px 0 12px}
+#csr-app .cs-box{background:linear-gradient(#1a1446,#0d0a26);border:3px solid #f4c542;border-radius:18px;padding:12px 6px 10px;color:#fff}
+#csr-app h3{margin:0;text-align:center;color:#f4c542;font:900 21px system-ui,sans-serif}
+#csr-app .cs-b{display:table;margin:6px auto 6px;background:#16a34a;color:#fff;border-radius:999px;padding:4px 14px;font:900 16px system-ui,sans-serif}
+#csr-app .cs-l{text-align:center;font:700 11.5px/1.35 system-ui,sans-serif;margin:0 4px 8px;color:#e5e7eb}
+#csr-app .cs-l b{color:#f4c542}
+#csr-app .cs-g{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#csr-app .cs-th{background:linear-gradient(#8b5cf6,#5b21b6);border-radius:10px;text-align:center;padding:3px 0;font:800 10px system-ui,sans-serif;margin-bottom:5px}
+#csr-app .cs-th b{display:block;font:900 22px system-ui,sans-serif;line-height:1}
+#csr-app .cs-c{background:#fff;color:#111827;border:2px solid #cbd5e1;border-radius:11px;text-align:center;padding:4px 2px 5px;margin-bottom:5px}
+#csr-app .cs-c.old{background:linear-gradient(#ff3b3b,#c40000);color:#fff;border-color:#ffd60a;box-shadow:0 0 0 3px rgba(255,214,10,.5),0 0 16px rgba(255,59,59,.7)}
+#csr-app .cs-f{font:900 10px system-ui,sans-serif;color:#ffd60a}
+#csr-app .cs-n{font:900 28px system-ui,sans-serif;line-height:1.05;color:#0f1b4d}
+#csr-app .cs-c.old .cs-n{color:#fff}
+#csr-app .cs-s{font:800 8.5px system-ui,sans-serif;text-transform:uppercase;color:#6b7280}
+#csr-app .cs-c.old .cs-s{color:#ffe08a}
+#csr-app .cs-d{font:900 12px system-ui,sans-serif;color:#0b6b3a}
+#csr-app .cs-h{font:900 15px system-ui,sans-serif;color:#b91c1c}
+#csr-app .cs-t{font:800 11.5px/1.1 system-ui,sans-serif;color:#1f2937}
+#csr-app .cs-c.old .cs-d,#csr-app .cs-c.old .cs-h,#csr-app .cs-c.old .cs-t{color:#fff}
+#csr-app .cs-o{display:inline-block;margin-top:2px;border-radius:6px;padding:0 4px;font:800 8.5px system-ui,sans-serif;background:#16a34a;color:#fff}
+#csr-app .cs-o.m{background:#2563eb}
+#csr-app .cs-maj{text-align:center;font:700 11px system-ui,sans-serif;opacity:.8;margin:6px 0 0}
+#csr-app .cs-a{display:flex;gap:6px;margin-top:10px}
+#csr-app .cs-a>*{flex:1;padding:10px 4px;border-radius:10px;border:0;font:800 13px system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;color:#fff}
+#csr-app .cs-cp{background:#2b3a55}#csr-app .cs-wa{background:#1f9d55}#csr-app .cs-im{background:#b45309}
+#csr-app .cs-lock{text-align:center;padding:26px 12px;background:linear-gradient(#1a1446,#0d0a26);border:3px solid #f4c542;border-radius:18px;color:#fff}
+#csr-app .cs-lock .k{font-size:54px}
+#csr-app .cs-lock input{display:block;margin:12px auto;width:150px;font:900 26px system-ui,sans-serif;text-align:center;letter-spacing:8px;border-radius:12px;border:2px solid #f4c542;padding:8px}
+#csr-app .cs-lock button{padding:11px 22px;border-radius:12px;border:0;background:#f4c542;color:#3b2a00;font:900 16px system-ui,sans-serif;cursor:pointer}
+#csr-app .cs-err{color:#ff8a8a;font:800 13px system-ui,sans-serif;min-height:18px;margin-top:8px}
+@media(min-width:820px){#csr-app .cs-g{grid-template-columns:repeat(8,1fr)}#csr-app .cs-n{font-size:34px}}
+</style></head><body>
+<div id="csr-app"><p style="text-align:center;padding:30px">⏳ Chargement des derniers tirages…</p></div>
+<a class="cs-vip" href="https://wa.me/22796508580?text=Bonjour%20Nasser%20%F0%9F%91%8B%2C%20je%20veux%20rejoindre%20le%20groupe%20VIP%20Coups%20s%C3%BBrs%20C%C3%B4te%20d%E2%80%99Ivoire." target="_blank" rel="noopener">👑 Rejoindre le groupe VIP</a>
+<script>(function(){
+var SP={'Digital Reveil 7h':['Digital Réveil','07h'],'Digital Reveil 8h':['Soleil','08h'],'Soleil':['Soleil','08h'],'Digital 21h':['Digital','21h'],'Digital 22h':['Digital','22h'],'Digital 23h':['Digital','23h'],
+ 'Special Weekend 1h':['Spécial Week-end','01h'],'Special Weekend 3h':['Spécial Week-end','03h'],'Afterwork':['Afterwork','18h']};
+[['Reveil','Réveil'],['Etoile','Étoile'],['Akwaba','Akwaba'],['La Matinale','La Matinale'],['Emergence','Émergence'],['Sika','Sika'],['Premiere Heure','Première Heure'],['Fortune','Fortune'],['Baraka','Baraka'],
+ ['Kado','Kado'],['Privilege','Privilège'],['Monni','Monni'],['Cash','Cash'],['Solution','Solution'],['Wari','Wari'],['Soutra','Soutra'],['Diamant','Diamant'],['Moaye','Moaye'],['Benediction','Bénédiction'],['Prestige','Prestige'],['Awale','Awalé']]
+ .forEach(function(x,i){SP[x[0]]=[x[1],['10h','13h','16h'][i%3]]});
+function lire(liste){var by={};(liste||[]).forEach(function(it){var p=String(it).split('~');if(p.length<3||!/^\d{4}-\d\d-\d\d$/.test(p[0]))return;
+  var m=SP[p[1].trim()]||[p[1].trim(),''],g=p[2].trim().split(/\D+/).filter(Boolean),mc=p[3]?p[3].trim().split(/\D+/).filter(Boolean):[];if(g.length!==5)return;
+  by[p[0]+'|'+m[0]+'|'+m[1]]={d:p[0],n:m[0],h:m[1],g:g,m:mc.length===5?mc:null}});
+  return Object.keys(by).map(function(k){return by[k]}).sort(function(a,b){return a.d!==b.d?(a.d<b.d?1:-1):(a.h<b.h?1:-1)})}
+
+var COL=[[5,[85,65]],[2,[22,2]],[3,[13,73,33,3]],[4,[64,84,34]],[6,[76,26]],[7,[67,37,87]],[8,[78,8,38,68]],[9,[19,39,79,29]]];
+var JC=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],L=[],etat=null;
+function z(n){n=+n;return (n<10?'0':'')+n}
+function jd(d){var p=d.split('-');return JC[new Date(+p[0],+p[1]-1,+p[2]).getDay()]+' '+p[2]+'/'+p[1]}
+function calc(){var der={};L.forEach(function(t){[[t.g,'haut'],[t.m,'machine']].forEach(function(x){(x[0]||[]).forEach(function(v){v=+v;var k=t.d+'|'+t.h;
+    if(!der[v]||k>der[v].k)der[v]={k:k,d:t.d,h:t.h,n:t.n,ou:x[1]}})})});
+  return COL.map(function(c){var L2=c[1].slice().sort(function(a,b){var A=der[a]?der[a].k:'',B=der[b]?der[b].k:'';return A<B?1:A>B?-1:0});
+    return {t:c[0],l:L2.map(function(v,i){return {v:v,r:der[v]||null,old:i===L2.length-1}})}})}
+
+function rendre(){var box=document.getElementById('csr-app');if(!L.length)return;etat=calc();
+  var h='<div class="cs-box"><h3>🔮 Pronostic VIP Côte d’Ivoire</h3><div class="cs-b">✅ Les coups sûrs</div>'+
+   '<p class="cs-l">📌 Date, heure et tirage = <b>dernière sortie</b> de la boule (ce n’est pas l’heure à jouer).<br>De la plus récente (en haut) à la plus ancienne (en bas) · 🔥 en rouge : la boule à jouer.</p><div class="cs-g">';
+  etat.forEach(function(c){h+='<div><div class="cs-th">Terminaison<b>'+c.t+'</b></div>';c.l.forEach(function(x){var r=x.r;
+    h+='<div class="cs-c'+(x.old?' old':'')+'">'+(x.old?'<div class="cs-f">🔥 À JOUER</div>':'')+'<div class="cs-n">'+z(x.v)+'</div>'+
+     (r?'<div class="cs-s">Sortie le</div><div class="cs-d">'+jd(r.d)+'</div><div class="cs-h">à '+r.h+'</div><div class="cs-s">Tirage</div><div class="cs-t">'+r.n+'</div><div class="cs-o'+(r.ou==='machine'?' m':'')+'">'+(r.ou==='haut'?'⬆ en haut':'⬇ machine')+'</div>':'<div class="cs-s">Pas sortie</div>')+'</div>'});h+='</div>'});
+  var t=L[0];h+='</div><p class="cs-maj">🔄 Mis à jour tout seul après chaque tirage · dernier tirage : '+t.n+' '+jd(t.d)+' '+t.h+'</p>'+
+   '<div class="cs-sig"><span class="nm">Nasser</span><a class="wa" href="https://wa.me/22796508580" target="_blank" rel="noopener">📲 WhatsApp 96508580</a><span></span></div></div>';
+  box.innerHTML=h}
+function charger(){fetch('https://raw.githubusercontent.com/nasser-cml/calcul-matrice-loto/main/donnees/ci.json?t='+Math.floor(Date.now()/60000),{cache:'no-store'})
+  .then(function(r){return r.ok?r.json():[]}).then(function(a){if(Array.isArray(a)&&a.length){L=lire(a.map(String));rendre()}}).catch(function(){})}
+charger();setInterval(function(){if(!document.hidden)charger()},120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)charger()});
+})();</script></body></html>
