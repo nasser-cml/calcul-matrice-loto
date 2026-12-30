@@ -109,8 +109,26 @@
     "dr": "T.TRULLIER"
    }
   ],
-  "inter": [],
-  "tocard": null,
+  "inter": [
+   {
+    "s": "Cotes PMU (favoris)",
+    "l": [
+     12,
+     10,
+     7,
+     16,
+     8,
+     13,
+     4,
+     14
+    ]
+   }
+  ],
+  "tocard": {
+   "n": 13,
+   "nom": "ALMAROMY",
+   "txt": "Tocard choisi automatiquement : cote 12.0/1 et bonne musique (5p5p3p8p1p3p0p)."
+  },
   "source": "PMU"
  },
  "resultats": [
