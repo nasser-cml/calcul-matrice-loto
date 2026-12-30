@@ -41,6 +41,15 @@ CSS = r'''<style>
 #csr-app .cs-sig .nm{font:900 italic 20px Georgia,serif;color:#f4c542;text-decoration:underline;text-underline-offset:4px}
 #csr-app .cs-sig .wa{background:#1f9d55;color:#fff;text-decoration:none;border-radius:999px;padding:6px 12px;font:900 14px system-ui,sans-serif;white-space:nowrap}
 #csr-app .cs-pt{background:linear-gradient(135deg,#0b6b3a,#064e2b);border:2px solid #3fd68a;border-radius:14px;padding:8px 10px;margin:0 2px 8px;text-align:center;font:700 14px/1.45 system-ui,sans-serif}#csr-app .cs-pt b{color:#ffd60a}#csr-app .cs-pn{font-size:17px}
+#csr-app .cs-fl{width:30px;height:20px;vertical-align:-3px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.5);margin:0 3px}
+#csr-app .cs-logo{display:block;margin:4px auto 2px;height:46px;background:#fff;border-radius:12px;padding:3px 10px}
+#csr-app .cs-gen{display:block;width:100%;margin-top:10px;padding:13px;border:0;border-radius:12px;background:linear-gradient(135deg,#f4c542,#c99a1c);color:#1a1200;font:900 17px system-ui,sans-serif;cursor:pointer}
+#csr-app .cs-cb{margin-top:10px;background:linear-gradient(#1a1446,#0d0a26);border:2px solid #f4c542;border-radius:14px;padding:10px 6px}
+#csr-app .cs-cbt{text-align:center;color:#f4c542;font:900 16px system-ui,sans-serif}
+#csr-app .cs-cbs{text-align:center;font:800 15px system-ui,sans-serif;margin:4px 0 8px}
+#csr-app .cs-cbg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#csr-app .cs-cbg span{background:#fff;color:#0f1b4d;border-radius:8px;text-align:center;padding:6px 0;font:900 16px system-ui,sans-serif}
+@media(min-width:820px){#csr-app .cs-cbg{grid-template-columns:repeat(8,1fr)}}
 #csr-app .cs-err{color:#ff8a8a;font:800 13px system-ui,sans-serif;min-height:18px;margin-top:8px}
 </style>'''
 
@@ -58,7 +67,16 @@ function prochain(){var J=[['Benediction','Prestige','Awale'],['Reveil','Etoile'
       return {nom:NM[S[i][1]]||S[i][1],hci:S[i][0],hne:(S[i][0]+1)%24,jour:dl.toDateString()!==now.toDateString()?jl+' '+z(dl.getDate())+'/'+z(dl.getMonth()+1):''}}}}return null}
 function entete(){var n=new Date(),J=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],p=prochain();
   return '<div class="cs-pt"><div class="cs-pd">📅 Aujourd’hui : <b>'+J[n.getDay()]+' '+z(n.getDate())+'/'+z(n.getMonth()+1)+'/'+n.getFullYear()+'</b></div>'+
-   (p?'<div class="cs-pn">⏭️ Prochain tirage : <b>'+p.nom+'</b>'+(p.jour?' ('+p.jour+')':'')+'</div><div class="cs-ph">⏰ <b>'+p.hci+'h</b> heure de Côte d’Ivoire · <b>'+p.hne+'h</b> heure du Niger</div>':'')+'</div>'}
+   (p?'<div class="cs-pn">⏭️ Prochain tirage Côte d’Ivoire <svg class="cs-fl" viewBox="0 0 3 2" aria-label="Côte d’Ivoire"><rect width="1" height="2" fill="#f77f00"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#009e60"/></svg> : <b>'+p.nom+'</b>'+(p.jour?' ('+p.jour+')':'')+'</div><div class="cs-ph">⏰ <b>'+p.hci+'h</b> heure de Côte d’Ivoire · <b>'+p.hne+'h</b> heure du Niger</div>':'')+'</div>'}
+function combis(){var B=etat.map(function(c){return c.l[c.l.length-1].v}),P=[];B.forEach(function(a){B.forEach(function(b){if(a!==b)P.push(z(a)+'-'+z(b))})});return {b:B,p:P}}
+function combTexte(){var c=combis();return '🇨🇮 *Coups sûrs Côte d’Ivoire*\n🔥 *Boules à jouer :* '+c.b.map(z).join(' - ')+'\n\n🎯 *'+c.p.length+' combinaisons Nap2*\n'+c.p.join('\n')+'\n\n🍀 Bonne chance, à bientôt.\n*Équipe Calcul Matrice Loto (CML)*'}
+var cbOuv=false;function montrerComb(btn,sans){var w=document.getElementById('cs-cb');if(w&&!sans){w.remove();cbOuv=false;btn.textContent='🎲 Générer les combinaisons';return}cbOuv=true;
+  var c=combis();w=document.createElement('div');w.id='cs-cb';w.className='cs-cb';
+  w.innerHTML='<div class="cs-cbt">🎯 '+c.p.length+' combinaisons Nap2 avec les 8 boules à jouer</div><div class="cs-cbs">🔥 '+c.b.map(z).join(' · ')+'</div><div class="cs-cbg">'+c.p.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'+
+   '<div class="cs-a"><button type="button" class="cs-cp cs-cbc">📋 Copier</button><a class="cs-wa" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text='+encodeURIComponent(combTexte())+'">📲 WhatsApp</a></div>';
+  btn.parentNode.insertBefore(w,btn.nextSibling);btn.textContent='✖ Masquer les combinaisons';var k=w.querySelector('.cs-cbc');
+  k.onclick=function(){var tx=combTexte(),f=function(){k.textContent='✅ Copié';setTimeout(function(){k.textContent='📋 Copier'},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tx).then(f,function(){prompt('Copie :',tx)});else prompt('Copie :',tx)};
+  if(!sans)w.scrollIntoView({behavior:'smooth',block:'start'})}
 function ok(){if(window.__GRATUIT)return true;try{return localStorage.getItem(CLE)==='1'}catch(e){return !!window.__csrOk}}
 function calc(){var der={};L.forEach(function(t){[[t.g,'haut'],[t.m,'machine']].forEach(function(x){(x[0]||[]).forEach(function(v){v=+v;var k=t.d+'|'+t.h;
     if(!der[v]||k>der[v].k)der[v]={k:k,d:t.d,h:t.h,n:t.n,ou:x[1]}})})});
@@ -75,17 +93,17 @@ function verrou(box){box.innerHTML='<div class="cs-lock"><div class="k">🔒</di
   box.querySelector('#csr-go').onclick=go;i.onkeydown=function(e){if(e.key==='Enter')go()};setTimeout(function(){i.focus()},100)}
 function rendre(){var box=document.getElementById('csr-app');if(!box)return;if(!ok())return verrou(box);
   if(!L.length){box.innerHTML='<p style="text-align:center;padding:24px">⏳ Chargement des derniers tirages…</p>';return}
-  etat=calc();var h='<div class="cs-box"><h3>🔮 Pronostic VIP Côte d’Ivoire</h3><div class="cs-b">✅ Les coups sûrs</div>'+entete()+
+  etat=calc();var h='<div class="cs-box"><img class="cs-logo" src="/eloto-logo.png" alt="e-Lottery"><h3>🔮 Pronostic VIP Côte d’Ivoire <svg class="cs-fl" viewBox="0 0 3 2" aria-label="Côte d’Ivoire"><rect width="1" height="2" fill="#f77f00"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#009e60"/></svg></h3><div style="text-align:center;font:800 13px system-ui,sans-serif;opacity:.9">Loto Bonheur · jouez en ligne sur e-Lottery</div><div class="cs-b">✅ Les coups sûrs</div>'+entete()+
    '<p class="cs-l">📌 Date, heure et tirage = <b>dernière sortie</b> de la boule (ce n’est pas l’heure à jouer).<br>De la plus récente (en haut) à la plus ancienne (en bas).</p><div class="cs-g">';
   etat.forEach(function(c){h+='<div><div class="cs-th">Terminaison<b>'+c.t+'</b></div>';c.l.forEach(function(x){var r=x.r;
     h+='<div class="cs-c'+(x.old?' old':'')+'">'+(x.old?'<div class="cs-f">🔥 À JOUER</div>':'')+'<div class="cs-n">'+z(x.v)+'</div>'+
      (r?'<div class="cs-s">Sortie le</div><div class="cs-d">'+jd(r.d)+'</div><div class="cs-h">à '+r.h+'</div><div class="cs-s">Tirage</div><div class="cs-t">'+r.n+'</div><div class="cs-o'+(r.ou==='machine'?' m':'')+'">'+(r.ou==='haut'?'⬆ en haut':'⬇ machine')+'</div>'
        :'<div class="cs-s">Pas sortie<br>depuis le 01/12</div>')+'</div>'});h+='</div>'});
-  var t=L[0];h+='</div><p class="cs-maj">🔄 Mis à jour tout seul après chaque tirage · dernier tirage pris en compte : '+t.n+' '+jd(t.d)+' '+t.h+'</p><div class="cs-sig"><span class="nm">Nasser</span><a class="wa" href="https://wa.me/22796508580" target="_blank" rel="noopener">📲 WhatsApp 96508580</a><span></span></div></div>'+
+  var t=L[0];h+='</div><button type="button" class="cs-gen">🎲 Générer les combinaisons</button><p class="cs-maj">🔄 Mis à jour tout seul après chaque tirage · dernier tirage pris en compte : '+t.n+' '+jd(t.d)+' '+t.h+'</p><div class="cs-sig"><span class="nm">Nasser</span><a class="wa" href="https://wa.me/22796508580" target="_blank" rel="noopener">📲 WhatsApp 96508580</a><span></span></div></div>'+
    '<div class="cs-a"><button type="button" class="cs-cp">📋 Copier</button><a class="cs-wa" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text='+encodeURIComponent(texte())+'">📲 WhatsApp</a><button type="button" class="cs-im">🖼️ Image</button></div>';
   box.innerHTML=h;var b=box.querySelector('.cs-cp');
   b.onclick=function(){var tx=texte(),k=function(){b.textContent='✅ Copié';setTimeout(function(){b.textContent='📋 Copier'},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tx).then(k,function(){prompt('Copie ce texte :',tx)});else prompt('Copie ce texte :',tx)};
-  box.querySelector('.cs-im').onclick=image}
+  box.querySelector('.cs-im').onclick=image;var g=box.querySelector('.cs-gen');if(g){g.onclick=function(){montrerComb(g)};if(cbOuv)montrerComb(g,1)}}
 function image(){var W=1200,cw=138,gap=6,x0=(W-8*cw-7*gap)/2,ch=200,mx=0;etat.forEach(function(c){mx=Math.max(mx,c.l.length)});var H=250+mx*(ch+10)+80;
   var cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d');var F=function(w,s){g.font=w+' '+s+'px system-ui,sans-serif'};
   var gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#1a1446');gr.addColorStop(1,'#0d0a26');g.fillStyle=gr;g.fillRect(0,0,W,H);g.strokeStyle='#f4c542';g.lineWidth=8;g.strokeRect(4,4,W-8,H-8);
