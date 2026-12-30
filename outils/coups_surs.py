@@ -40,6 +40,7 @@ CSS = r'''<style>
 #csr-app .cs-sig{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;margin-top:10px;padding:0 6px}
 #csr-app .cs-sig .nm{font:900 italic 20px Georgia,serif;color:#f4c542;text-decoration:underline;text-underline-offset:4px}
 #csr-app .cs-sig .wa{background:#1f9d55;color:#fff;text-decoration:none;border-radius:999px;padding:6px 12px;font:900 14px system-ui,sans-serif;white-space:nowrap}
+#csr-app .cs-pt{background:linear-gradient(135deg,#0b6b3a,#064e2b);border:2px solid #3fd68a;border-radius:14px;padding:8px 10px;margin:0 2px 8px;text-align:center;font:700 14px/1.45 system-ui,sans-serif}#csr-app .cs-pt b{color:#ffd60a}#csr-app .cs-pn{font-size:17px}
 #csr-app .cs-err{color:#ff8a8a;font:800 13px system-ui,sans-serif;min-height:18px;margin-top:8px}
 </style>'''
 
@@ -48,6 +49,16 @@ var CODE='0729',CLE='cml_csr_ok';
 var COL=[[5,[85,65]],[2,[22,2]],[3,[13,73,33,3]],[4,[64,84,34]],[6,[76,26]],[7,[67,37,87]],[8,[78,8,38,68]],[9,[19,39,79,29]]];
 var JC=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],L=[],etat=null;
 function z(n){n=+n;return (n<10?'0':'')+n}
+function prochain(){var J=[['Benediction','Prestige','Awale'],['Reveil','Etoile','Akwaba'],['La Matinale','Emergence','Sika'],['Premiere Heure','Fortune','Baraka'],['Kado','Privilege','Monni'],['Cash','Solution','Wari'],['Soutra','Diamant','Moaye']];
+  var NM={'Benediction':'Bénédiction','Awale':'Awalé','Reveil':'Réveil','Etoile':'Étoile','Emergence':'Émergence','Premiere Heure':'Première Heure','Privilege':'Privilège'};
+  var now=new Date(),u=now.getTime();for(var k=0;k<3;k++){var d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+k)),w=d.getUTCDay(),n=J[w],S=[];
+    if(w===0||w===6)S.push([1,'Spécial Week-end 1h'],[3,'Spécial Week-end 3h']);
+    S.push([7,'Digital Réveil'],[8,'Soleil'],[10,n[0]],[13,n[1]],[16,n[2]],[18,'Afterwork'],[21,'Digital 21h'],[22,'Digital 22h'],[23,'Digital 23h']);
+    for(var i=0;i<S.length;i++){var t=d.getTime()+S[i][0]*36e5;if(t>u){var dl=new Date(t),jl=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'][dl.getDay()];
+      return {nom:NM[S[i][1]]||S[i][1],hci:S[i][0],hne:(S[i][0]+1)%24,jour:dl.toDateString()!==now.toDateString()?jl+' '+z(dl.getDate())+'/'+z(dl.getMonth()+1):''}}}}return null}
+function entete(){var n=new Date(),J=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],p=prochain();
+  return '<div class="cs-pt"><div class="cs-pd">📅 Aujourd’hui : <b>'+J[n.getDay()]+' '+z(n.getDate())+'/'+z(n.getMonth()+1)+'/'+n.getFullYear()+'</b></div>'+
+   (p?'<div class="cs-pn">⏭️ Prochain tirage : <b>'+p.nom+'</b>'+(p.jour?' ('+p.jour+')':'')+'</div><div class="cs-ph">⏰ <b>'+p.hci+'h</b> heure de Côte d’Ivoire · <b>'+p.hne+'h</b> heure du Niger</div>':'')+'</div>'}
 function ok(){if(window.__GRATUIT)return true;try{return localStorage.getItem(CLE)==='1'}catch(e){return !!window.__csrOk}}
 function calc(){var der={};L.forEach(function(t){[[t.g,'haut'],[t.m,'machine']].forEach(function(x){(x[0]||[]).forEach(function(v){v=+v;var k=t.d+'|'+t.h;
     if(!der[v]||k>der[v].k)der[v]={k:k,d:t.d,h:t.h,n:t.n,ou:x[1]}})})});
@@ -64,7 +75,7 @@ function verrou(box){box.innerHTML='<div class="cs-lock"><div class="k">🔒</di
   box.querySelector('#csr-go').onclick=go;i.onkeydown=function(e){if(e.key==='Enter')go()};setTimeout(function(){i.focus()},100)}
 function rendre(){var box=document.getElementById('csr-app');if(!box)return;if(!ok())return verrou(box);
   if(!L.length){box.innerHTML='<p style="text-align:center;padding:24px">⏳ Chargement des derniers tirages…</p>';return}
-  etat=calc();var h='<div class="cs-box"><h3>🔮 Pronostic VIP Côte d’Ivoire</h3><div class="cs-b">✅ Les coups sûrs</div>'+
+  etat=calc();var h='<div class="cs-box"><h3>🔮 Pronostic VIP Côte d’Ivoire</h3><div class="cs-b">✅ Les coups sûrs</div>'+entete()+
    '<p class="cs-l">📌 Date, heure et tirage = <b>dernière sortie</b> de la boule (ce n’est pas l’heure à jouer).<br>De la plus récente (en haut) à la plus ancienne (en bas).</p><div class="cs-g">';
   etat.forEach(function(c){h+='<div><div class="cs-th">Terminaison<b>'+c.t+'</b></div>';c.l.forEach(function(x){var r=x.r;
     h+='<div class="cs-c'+(x.old?' old':'')+'">'+(x.old?'<div class="cs-f">🔥 À JOUER</div>':'')+'<div class="cs-n">'+z(x.v)+'</div>'+
@@ -101,7 +112,7 @@ function go(){var o=window.ciSub;if(!o){setTimeout(go,300);return}if(!o.__csr){w
     if(k==='csr'){var abt=document.getElementById('ab-t');if(abt)abt.textContent='Les Coups sûrs de la Côte d’Ivoire';charger()}};window.ciSub.__csr=1;
    for(var p in o)if(o.hasOwnProperty(p)&&!(p in window.ciSub))window.ciSub[p]=o[p]}
   if(/coups-surs/i.test(location.hash))setTimeout(function(){var ci=document.querySelector('nav.menu button[aria-controls=p-ci]');if(ci)ci.click();setTimeout(function(){window.ciSub('csr')},150)},1600);
-  setInterval(function(){var D=document.getElementById('ci-csr');if(D&&!D.hidden&&!document.hidden)charger()},120000)}
+  setInterval(function(){var D=document.getElementById('ci-csr');if(D&&!D.hidden&&!document.hidden)charger()},120000);setInterval(function(){var D=document.getElementById('ci-csr');if(D&&!D.hidden&&L.length)rendre()},60000)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,50)});else setTimeout(go,50)})();</script>'''
 
 

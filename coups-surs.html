@@ -45,6 +45,7 @@
 #csr-app .cs-lock input{display:block;margin:12px auto;width:150px;font:900 26px system-ui,sans-serif;text-align:center;letter-spacing:8px;border-radius:12px;border:2px solid #f4c542;padding:8px}
 #csr-app .cs-lock button{padding:11px 22px;border-radius:12px;border:0;background:#f4c542;color:#3b2a00;font:900 16px system-ui,sans-serif;cursor:pointer}
 #csr-app .cs-err{color:#ff8a8a;font:800 13px system-ui,sans-serif;min-height:18px;margin-top:8px}
+#csr-app .cs-pt{background:linear-gradient(135deg,#0b6b3a,#064e2b);border:2px solid #3fd68a;border-radius:14px;padding:8px 10px;margin:0 2px 8px;text-align:center;font:700 14px/1.45 system-ui,sans-serif}#csr-app .cs-pt b{color:#ffd60a}#csr-app .cs-pn{font-size:17px}
 @media(min-width:820px){#csr-app .cs-g{grid-template-columns:repeat(8,1fr)}#csr-app .cs-n{font-size:34px}}
 </style></head><body>
 <div id="csr-app"><p style="text-align:center;padding:30px">⏳ Chargement des derniers tirages…</p></div>
@@ -69,8 +70,18 @@ function calc(){var der={};L.forEach(function(t){[[t.g,'haut'],[t.m,'machine']].
   return COL.map(function(c){var L2=c[1].slice().sort(function(a,b){var A=der[a]?der[a].k:'',B=der[b]?der[b].k:'';return A<B?1:A>B?-1:0});
     return {t:c[0],l:L2.map(function(v,i){return {v:v,r:der[v]||null,old:i===L2.length-1}})}})}
 
+function prochain(){var J=[['Benediction','Prestige','Awale'],['Reveil','Etoile','Akwaba'],['La Matinale','Emergence','Sika'],['Premiere Heure','Fortune','Baraka'],['Kado','Privilege','Monni'],['Cash','Solution','Wari'],['Soutra','Diamant','Moaye']];
+  var NM={'Benediction':'Bénédiction','Awale':'Awalé','Reveil':'Réveil','Etoile':'Étoile','Emergence':'Émergence','Premiere Heure':'Première Heure','Privilege':'Privilège'};
+  var now=new Date(),u=now.getTime();for(var k=0;k<3;k++){var d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+k)),w=d.getUTCDay(),n=J[w],S=[];
+    if(w===0||w===6)S.push([1,'Spécial Week-end 1h'],[3,'Spécial Week-end 3h']);
+    S.push([7,'Digital Réveil'],[8,'Soleil'],[10,n[0]],[13,n[1]],[16,n[2]],[18,'Afterwork'],[21,'Digital 21h'],[22,'Digital 22h'],[23,'Digital 23h']);
+    for(var i=0;i<S.length;i++){var t=d.getTime()+S[i][0]*36e5;if(t>u){var dl=new Date(t),jl=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'][dl.getDay()];
+      return {nom:NM[S[i][1]]||S[i][1],hci:S[i][0],hne:(S[i][0]+1)%24,jour:dl.toDateString()!==now.toDateString()?jl+' '+z(dl.getDate())+'/'+z(dl.getMonth()+1):''}}}}return null}
+function entete(){var n=new Date(),J=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],p=prochain();
+  return '<div class="cs-pt"><div class="cs-pd">📅 Aujourd’hui : <b>'+J[n.getDay()]+' '+z(n.getDate())+'/'+z(n.getMonth()+1)+'/'+n.getFullYear()+'</b></div>'+
+   (p?'<div class="cs-pn">⏭️ Prochain tirage : <b>'+p.nom+'</b>'+(p.jour?' ('+p.jour+')':'')+'</div><div class="cs-ph">⏰ <b>'+p.hci+'h</b> heure de Côte d’Ivoire · <b>'+p.hne+'h</b> heure du Niger</div>':'')+'</div>'}
 function rendre(){var box=document.getElementById('csr-app');if(!L.length)return;etat=calc();
-  var h='<div class="cs-box"><h3>🔮 Pronostic VIP Côte d’Ivoire</h3><div class="cs-b">✅ Les coups sûrs</div>'+
+  var h='<div class="cs-box"><h3>🔮 Pronostic VIP Côte d’Ivoire</h3><div class="cs-b">✅ Les coups sûrs</div>'+entete()+
    '<p class="cs-l">📌 Date, heure et tirage = <b>dernière sortie</b> de la boule (ce n’est pas l’heure à jouer).<br>De la plus récente (en haut) à la plus ancienne (en bas) · 🔥 en rouge : la boule à jouer.</p><div class="cs-g">';
   etat.forEach(function(c){h+='<div><div class="cs-th">Terminaison<b>'+c.t+'</b></div>';c.l.forEach(function(x){var r=x.r;
     h+='<div class="cs-c'+(x.old?' old':'')+'">'+(x.old?'<div class="cs-f">🔥 À JOUER</div>':'')+'<div class="cs-n">'+z(x.v)+'</div>'+
@@ -80,5 +91,5 @@ function rendre(){var box=document.getElementById('csr-app');if(!L.length)return
   box.innerHTML=h}
 function charger(){fetch('https://raw.githubusercontent.com/nasser-cml/calcul-matrice-loto/main/donnees/ci.json?t='+Math.floor(Date.now()/60000),{cache:'no-store'})
   .then(function(r){return r.ok?r.json():[]}).then(function(a){if(Array.isArray(a)&&a.length){L=lire(a.map(String));rendre()}}).catch(function(){})}
-charger();setInterval(function(){if(!document.hidden)charger()},120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)charger()});
+charger();setInterval(function(){if(L.length)rendre()},60000);setInterval(function(){if(!document.hidden)charger()},120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)charger()});
 })();</script></body></html>
