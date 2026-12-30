@@ -141,7 +141,7 @@ html body nav.menu.cartes button.cid-r{--tg:linear-gradient(160deg,#ff9a2e,#0a8a
 @keyframes csWin2{0%,100%{border-color:#3fd68a;box-shadow:0 0 10px #3fd68a}50%{border-color:#f4c542;box-shadow:0 0 18px #f4c542}}
 #csr-app .cs-win{animation:csWin 1.2s ease-in-out infinite;border-radius:16px;padding:10px;margin:0 2px 10px;text-align:center;color:#fff;border:3px solid #fff}
 #csr-app .cs-win.dc{animation:csWin2 1.4s ease-in-out infinite;background:#0b3d1d;border:3px solid #3fd68a}
-#csr-app .cs-wt{font:900 26px system-ui,sans-serif;text-shadow:0 2px 6px rgba(0,0,0,.5)}#csr-app .cs-win.dc .cs-wt{font-size:21px;color:#3fd68a}
+#csr-app .cs-wt{font:900 22px system-ui,sans-serif;text-shadow:0 2px 6px rgba(0,0,0,.5)}#csr-app .cs-win.dc .cs-wt{font-size:21px;color:#3fd68a}
 #csr-app .cs-ws{font:800 15px system-ui,sans-serif;margin-top:2px}
 #csr-app .cs-wb{display:flex;justify-content:center;gap:8px;margin:8px 0 4px}
 #csr-app .cs-wb span{width:54px;height:54px;border-radius:50%;background:#fff;color:#b91c1c;display:flex;align-items:center;justify-content:center;font:900 25px system-ui,sans-serif;box-shadow:0 0 0 3px #b91c1c}
@@ -152,8 +152,8 @@ html body nav.menu.cartes button.cid-r{--tg:linear-gradient(160deg,#ff9a2e,#0a8a
 #csr-app .cs-c.win{animation:csWin2 .9s ease-in-out infinite;border-width:3px}
 #csr-app .cs-jr{margin-top:10px;background:rgba(255,255,255,.05);border:2px solid #3fd68a;border-radius:14px;padding:8px 10px}
 #csr-app .cs-jt{text-align:center;color:#3fd68a;font:900 16px system-ui,sans-serif;margin-bottom:4px}
-#csr-app .cs-jl{display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap;font:700 13px/1.6 system-ui,sans-serif;border-bottom:1px dashed rgba(255,255,255,.15)}#csr-app .cs-jl:last-child{border:0}
-#csr-app .cs-jl b{color:#f4c542}
+#csr-app .cs-jl{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;font:700 12px/1.8 system-ui,sans-serif;white-space:nowrap;border-bottom:1px dashed rgba(255,255,255,.15)}#csr-app .cs-jl:last-child{border:0}
+#csr-app .cs-jl b{color:#f4c542}#csr-app .cs-jl span:nth-child(2){overflow:hidden;text-overflow:ellipsis;opacity:.9;text-align:center}
 #csr-app .cs-err{color:#ff8a8a;font:800 13px system-ui,sans-serif;min-height:18px;margin-top:8px}
 </style><style>
 html.cml-vipr body{background:radial-gradient(ellipse at 50% -10%,#3a2a05 0%,#140e02 45%,#050402 100%) fixed!important}
@@ -5712,24 +5712,25 @@ function gains(){var A=L.slice().reverse(),der={},G=[],lim=Date.now()-7*864e5;
   A.forEach(function(t){var k=t.d+'|'+t.h;
     if(tirMs(t)>=lim){var P=COL.map(function(c){var L2=c[1].slice().sort(function(a,b){var X=der[a]||'',Y=der[b]||'';return X<Y?1:X>Y?-1:0});return L2[L2.length-1]});
       var g=(t.g||[]).map(Number),m=(t.m||[]).map(Number),hh=P.filter(function(b){return g.indexOf(b)>=0}),mm=P.filter(function(b){return hh.indexOf(b)<0&&m.indexOf(b)>=0});
-      if(hh.length>=2)G.push({t:t,ty:'nap2',b:hh,mc:mm});else if(hh.length+mm.length>=2)G.push({t:t,ty:'dc',b:hh,mc:mm})}
+      if(hh.length+mm.length>=2)G.push({t:t,ty:hh.length>=2?'nap2':mm.length>=2?'dc':'oud',b:hh,mc:mm})}
     [t.g,t.m].forEach(function(x){(x||[]).forEach(function(v){der[+v]=k})})});
   return G.reverse()}
 var GA=[],GW=null;
+var LBG={nap2:'NAP2 EN HAUT GAGNANT',dc:'DOUBLE CHANCE GAGNANTE',oud:'ONE UP / ONE DOWN GAGNANT'},LBJ={nap2:'🎯 Nap2 en haut',dc:'✅ Double chance',oud:'↕️ One up/one down'};
 function gainVu(g){try{return localStorage.getItem('cml_gain_vu')===g.t.d+'|'+g.t.h}catch(e){return false}}
 function gainActif(){GA=gains();GW=null;var g=GA[0];if(!g||!L.length)return;var t=L[0];if(g.t.d!==t.d||g.t.h!==t.h)return;if(Date.now()>=apres(tirMs(g.t))||gainVu(g))return;GW=g}
-function gainTexte(g){var nap=g.ty==='nap2';return '🎉 *'+(nap?'NAP2 GAGNANT':'DOUBLE CHANCE GAGNANTE')+' !*\n🇨🇮 *'+g.t.n+'* · '+jd(g.t.d)+' à '+g.t.h+'\n'+
+function gainTexte(g){var nap=g.ty==='nap2';return '🎉 *'+LBG[g.ty]+' !*\n🇨🇮 *'+g.t.n+'* · '+jd(g.t.d)+' à '+g.t.h+'\n'+
   (g.b.length?'⬆ En haut : *'+g.b.map(z).join(' - ')+'*\n':'')+(g.mc.length?'⬇ Machine : *'+g.mc.map(z).join(' - ')+'*\n':'')+
   '\n🔮 *Les coups sûrs de la Côte d’Ivoire*, suivez-les en direct :\n'+(location.hostname.indexOf('pages.dev')>=0&&/coups|pronostic/.test(location.pathname)?location.origin+location.pathname:'https://calcul-matrice-loto.pages.dev/coups-surs')+
   '\n\n🍀 Bonne chance, à bientôt.\n*Équipe Calcul Matrice Loto (CML)*'}
 function bandeau(){if(!GW)return '';var g=GW,nap=g.ty==='nap2';
-  return '<div class="cs-win'+(nap?'':' dc')+'"><div class="cs-wt">🎉 '+(nap?'NAP2 GAGNANT !':'DOUBLE CHANCE ✅')+'</div><div class="cs-ws">🇨🇮 '+g.t.n+' · '+jd(g.t.d)+' à '+g.t.h+'</div>'+
+  return '<div class="cs-win'+(nap?'':' dc')+'"><div class="cs-wt">🎉 '+LBG[g.ty]+' !'+'</div><div class="cs-ws">🇨🇮 '+g.t.n+' · '+jd(g.t.d)+' à '+g.t.h+'</div>'+
    '<div class="cs-wb">'+g.b.map(function(b){return '<span>'+z(b)+'</span>'}).join('')+g.mc.map(function(b){return '<span class="m">'+z(b)+'</span>'}).join('')+'</div>'+
    '<div class="cs-wl">'+(g.b.length?'⬆ en haut : '+g.b.map(z).join(' - '):'')+(g.b.length&&g.mc.length?' · ':'')+(g.mc.length?'⬇ machine : '+g.mc.map(z).join(' - '):'')+'</div>'+
    '<div class="cs-wa2"><a class="cs-wsh" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text='+encodeURIComponent(gainTexte(g))+'">📲 Partager le gain</a><button type="button" class="cs-wnx">➡️ Voir le prochain pronostic</button></div></div>'}
 function estWin(x){return !!(GW&&x.r&&x.r.d===GW.t.d&&x.r.h===GW.t.h&&(GW.b.indexOf(x.v)>=0||GW.mc.indexOf(x.v)>=0))}
-function journal(){if(!GA.length)return '';return '<div class="cs-jr"><div class="cs-jt">🏆 Derniers gains (7 jours)</div>'+GA.slice(0,15).map(function(g){
-  return '<div class="cs-jl"><span>'+(g.ty==='nap2'?'🎯 Nap2':'✅ Double chance')+'</span><span>'+jd(g.t.d)+' '+g.t.h+' · '+g.t.n+'</span><b>'+g.b.concat(g.mc).map(z).join(' - ')+'</b></div>'}).join('')+'</div>'}
+function journal(){if(!GA.length)return '';return '<div class="cs-jr"><div class="cs-jt">🏆 Derniers gains (7 jours)</div><div style="text-align:center;font:700 11px system-ui;opacity:.8;margin-bottom:4px">Gain = au moins 2 boules à jouer sorties : en haut, en bas (machine) ou une en haut et une en bas</div>'+GA.slice(0,15).map(function(g){
+  return '<div class="cs-jl"><span>'+LBJ[g.ty]+'</span><span>'+jd(g.t.d)+' '+g.t.h+' · '+g.t.n+'</span><b>'+g.b.concat(g.mc).map(z).join(' - ')+'</b></div>'}).join('')+'</div>'}
 function gainClic(box){var b=box.querySelector('.cs-wnx');if(b)b.onclick=function(){try{localStorage.setItem('cml_gain_vu',GW.t.d+'|'+GW.t.h)}catch(e){}GW=null;rendre()}}
 function ok(){if(window.__GRATUIT)return true;try{return localStorage.getItem(CLE)==='1'}catch(e){return !!window.__csrOk}}
 function calc(){var der={};L.forEach(function(t){[[t.g,'haut'],[t.m,'machine']].forEach(function(x){(x[0]||[]).forEach(function(v){v=+v;var k=t.d+'|'+t.h;
