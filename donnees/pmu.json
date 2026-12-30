@@ -7,9 +7,9 @@
    "16 partants",
    "Plat · 1900 m",
    "Allocation 50 900 €",
-   "Départ 13h55 (heure du Niger)"
+   "Départ 13h57 (heure du Niger)"
   ],
-  "fermeture": "Fermeture des kiosques PMU Niger : o 30/12 vers 13h50",
+  "fermeture": "Fermeture des kiosques PMU Niger : o 30/12 vers 13h52",
   "nonPartant": "Aucun",
   "chevaux": [
    {
@@ -114,20 +114,20 @@
     "s": "Cotes PMU (favoris)",
     "l": [
      12,
-     7,
-     10,
      16,
-     8,
+     7,
      3,
-     13,
-     14
+     4,
+     8,
+     10,
+     15
     ]
    }
   ],
   "tocard": {
    "n": 13,
    "nom": "ALMAROMY",
-   "txt": "Tocard choisi automatiquement : cote 13.0/1 et bonne musique (5p5p3p8p1p3p0p)."
+   "txt": "Tocard choisi automatiquement : cote 18.0/1 et bonne musique (5p5p3p8p1p3p0p)."
   },
   "source": "PMU"
  },
