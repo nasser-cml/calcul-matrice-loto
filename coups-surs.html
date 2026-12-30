@@ -80,7 +80,21 @@ function prochain(){var J=[['Benediction','Prestige','Awale'],['Reveil','Etoile'
 function entete(){var n=new Date(),J=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],p=prochain();
   return '<div class="cs-pt"><div class="cs-pd">📅 Aujourd’hui : <b>'+J[n.getDay()]+' '+z(n.getDate())+'/'+z(n.getMonth()+1)+'/'+n.getFullYear()+'</b></div>'+
    (p?'<div class="cs-pn">⏭️ Prochain tirage : <b>'+p.nom+'</b>'+(p.jour?' ('+p.jour+')':'')+'</div><div class="cs-ph">⏰ <b>'+p.hci+'h</b> heure de Côte d’Ivoire · <b>'+p.hne+'h</b> heure du Niger</div>':'')+'</div>'}
-function rendre(){var box=document.getElementById('csr-app');if(!L.length)return;etat=calc();
+var FIN=Date.parse('2027-01-01T00:00:00+01:00');
+try{if(/moi=nbZRqnwAQ2PghCmN9ughYFeY/.test(location.search))localStorage.setItem('cml_csr_moi','1')}catch(e){}
+function moi(){try{return localStorage.getItem('cml_csr_moi')==='1'}catch(e){return false}}
+function ferme(){return Date.now()>=FIN&&!moi()}
+function verrou(){var wa='https://api.whatsapp.com/send?phone=22796508580&text='+encodeURIComponent('Bonjour Nasser 👋, je souhaite avoir accès aux coups sûrs de la Côte d’Ivoire.');
+  document.querySelectorAll('.cs-vip').forEach(function(x){x.style.display='none'});
+  document.getElementById('csr-app').innerHTML='<div style="text-align:center;padding:30px 18px;max-width:460px;margin:30px auto;background:linear-gradient(#1a1446,#0d0a26);border:3px solid #f4c542;border-radius:20px">'+
+  '<div style="font-size:140px;line-height:1;filter:drop-shadow(0 0 26px rgba(244,197,66,.6));animation:cadP 1.6s ease-in-out infinite">🔒</div>'+
+  '<div style="margin-top:12px;font:900 26px/1.2 Arial Black,Arial,sans-serif;color:#f4c542">ACCÈS FERMÉ</div>'+
+  '<p style="font:700 17px/1.5 system-ui,sans-serif;margin:12px 0 0">Vous n’avez pas l’autorisation de consulter <b style="color:#f4c542">les coups sûrs de la Côte d’Ivoire</b>.</p>'+
+  '<p style="font:700 16px/1.5 system-ui,sans-serif;margin:10px 0 0">📲 Merci de contacter Nasser sur WhatsApp au <b style="color:#f4c542">96508580</b>.</p>'+
+  '<a href="'+wa+'" style="display:block;margin:18px auto 0;max-width:300px;padding:15px;border-radius:14px;background:#1f9d55;color:#fff;font:900 17px system-ui,sans-serif;text-decoration:none">📲 Contacter Nasser</a>'+
+  '<div style="margin-top:16px;font:800 13px system-ui,sans-serif">🍀 Bonne chance, à bientôt.<b style="display:block;color:#f4c542;margin-top:2px">Équipe Calcul Matrice Loto (CML)</b></div></div>'+
+  '<style>@keyframes cadP{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}</style>'}
+function rendre(){if(ferme())return verrou();var box=document.getElementById('csr-app');if(!L.length)return;etat=calc();
   var h='<div class="cs-box"><h3>🔮 Pronostic VIP Côte d’Ivoire</h3><div class="cs-b">✅ Les coups sûrs</div>'+entete()+
    '<p class="cs-l">📌 Date, heure et tirage = <b>dernière sortie</b> de la boule (ce n’est pas l’heure à jouer).<br>De la plus récente (en haut) à la plus ancienne (en bas) · 🔥 en rouge : la boule à jouer.</p><div class="cs-g">';
   etat.forEach(function(c){h+='<div><div class="cs-th">Terminaison<b>'+c.t+'</b></div>';c.l.forEach(function(x){var r=x.r;
@@ -89,7 +103,7 @@ function rendre(){var box=document.getElementById('csr-app');if(!L.length)return
   var t=L[0];h+='</div><p class="cs-maj">🔄 Mis à jour tout seul après chaque tirage · dernier tirage : '+t.n+' '+jd(t.d)+' '+t.h+'</p>'+
    '<div class="cs-sig"><span class="nm">Nasser</span><a class="wa" href="https://wa.me/22796508580" target="_blank" rel="noopener">📲 WhatsApp 96508580</a><span></span></div></div>';
   box.innerHTML=h}
-function charger(){fetch('https://raw.githubusercontent.com/nasser-cml/calcul-matrice-loto/main/donnees/ci.json?t='+Math.floor(Date.now()/60000),{cache:'no-store'})
+function charger(){if(ferme())return verrou();fetch('https://raw.githubusercontent.com/nasser-cml/calcul-matrice-loto/main/donnees/ci.json?t='+Math.floor(Date.now()/60000),{cache:'no-store'})
   .then(function(r){return r.ok?r.json():[]}).then(function(a){if(Array.isArray(a)&&a.length){L=lire(a.map(String));rendre()}}).catch(function(){})}
 charger();setInterval(function(){if(L.length)rendre()},60000);setInterval(function(){if(!document.hidden)charger()},120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)charger()});
 })();</script></body></html>
