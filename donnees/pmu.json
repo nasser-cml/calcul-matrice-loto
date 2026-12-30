@@ -1,137 +1,275 @@
 {
  "prochaine": {
-  "iso": "2026-12-30",
-  "course": "DEAUVILLE – PRIX DE GIVERNY",
+  "iso": "2026-12-31",
+  "course": "VINCENNES – PRIX DE SALVANHAC",
   "info": [
-   "Réunion 1 · Course 1",
-   "16 partants",
-   "Plat · 1900 m",
-   "Allocation 50 900 €",
-   "Départ 13h57 (heure du Niger)"
+   "Réunion 1 · Course 6",
+   "15 partants",
+   "Attelé · 2700 m",
+   "Allocation 68 000 €",
+   "Départ 15h15 (heure du Niger)"
   ],
-  "fermeture": "Fermeture des kiosques PMU Niger : o 30/12 vers 13h52",
+  "fermeture": "Fermeture des kiosques PMU Niger : m 31/12 vers 15h10",
   "nonPartant": "Aucun",
   "chevaux": [
    {
     "n": 1,
-    "nom": "STAR OF ARTABAN",
-    "perf": "6p0p0p1p1p1p(25)3p1p2p",
-    "dr": "P.BAZIRE"
+    "nom": "TOSCANA SOUTHWIND",
+    "perf": "DaDa6a3a7a3a0aDa7a1a",
+    "dr": "P.Y. VERVA"
    },
    {
     "n": 2,
-    "nom": "BOTICELLI",
-    "perf": "0p1p9p0p4p0p9p(25)2p1p",
-    "dr": "M.FAVRIAUX"
+    "nom": "JESTA BUISSONAY",
+    "perf": "8a0a0a0a0a7m4m4mDaDm",
+    "dr": "G. GELORMINI"
    },
    {
     "n": 3,
-    "nom": "OLYMPIC GOAL",
-    "perf": "7p6p(25)0p0p1p2p2p5p",
-    "dr": "J.MOUTARD"
+    "nom": "DADA DEL RONCO",
+    "perf": "7a4a5a7a3a2a4a0a8a8a",
+    "dr": "F. NIVARD"
    },
    {
     "n": 4,
-    "nom": "FAST RAAJ",
-    "perf": "6p8p6p0p0p6p0p3p6p6p",
-    "dr": "D.PROVOST"
+    "nom": "KASSYA",
+    "perf": "6a2a3a5a1a2a5a1aDa5a",
+    "dr": "M. MOTTIER"
    },
    {
     "n": 5,
-    "nom": "FEVE",
-    "perf": "1p5p0p0p4p5p1p0p0p0p",
-    "dr": "H.BOUTIN"
+    "nom": "KEY LADY",
+    "perf": "2a0a5a3a2a0aDa6a2a0a",
+    "dr": "A. ABRIVARD"
    },
    {
     "n": 6,
-    "nom": "TASHANKA",
-    "perf": "0p1p6p4p3p6p6p8p6p1p",
-    "dr": "F.LEFEBVRE"
+    "nom": "JAFLOSA GIRL",
+    "perf": "1a4a0a4a0a9aDaDa1a(25)",
+    "dr": "E. RAFFIN"
    },
    {
     "n": 7,
-    "nom": "JUST JIM",
-    "perf": "2p3p6p4p0p3p8p(25)2p4p",
-    "dr": "O.ANDIGNE"
+    "nom": "CORAL COGER",
+    "perf": "7a6a3a4a5a5a",
+    "dr": "Mlle M. NORBERG"
    },
    {
     "n": 8,
-    "nom": "LAVENDIN",
-    "perf": "2p1p0p7p7p5p2p3p2p5p",
-    "dr": "A.CRASTUS"
+    "nom": "KOUFRA IRIS'EYES",
+    "perf": "7a6a5a3a2aDa1a0a(25)1a",
+    "dr": "A. COLLETTE"
    },
    {
     "n": 9,
-    "nom": "ABIAT",
-    "perf": "0p5p0p4p4p7p9p2p0p1p",
-    "dr": "H.LEBOUC"
+    "nom": "JUST A LADY (DEN)",
+    "perf": "1a2aDm3a0a8a(25)Da1m1a",
+    "dr": "CL. DUVALDESTIN"
    },
    {
     "n": 10,
-    "nom": "PIQUOISEAU",
-    "perf": "2p8p6p0p0p9p5p9p4p",
-    "dr": "S.PASQUIER"
+    "nom": "NILLA LANE",
+    "perf": "1a1a1a1a6a2a",
+    "dr": "J. UNTERSTEINER"
    },
    {
     "n": 11,
-    "nom": "GUILLERETTE",
-    "perf": "5p0p0p0p0p1p0p0p1p0p",
-    "dr": "A.MOLINS"
+    "nom": "IENA D'ORGERES",
+    "perf": "0aDa0a5a4a9a(25)4a2a2a",
+    "dr": "CEDRIC TERRY"
    },
    {
     "n": 12,
-    "nom": "HER CHRISTOPHER",
-    "perf": "4p2p1p9p6p1p7p4p2p2p",
-    "dr": "L.PLOMMEE"
+    "nom": "ESPERIA FONT",
+    "perf": "1a3a4a5a6aDa",
+    "dr": "M. ABRIVARD"
    },
    {
     "n": 13,
-    "nom": "ALMAROMY",
-    "perf": "5p5p3p8p1p3p0p5p3p0p",
-    "dr": "E.HARDOUIN"
+    "nom": "JOIE DE LA COTE",
+    "perf": "9a4m0a4a5m2a3a6a5a8a",
+    "dr": "F. LAGADEUC"
    },
    {
     "n": 14,
-    "nom": "HERMES WOOD",
-    "perf": "0p4p1p0p0p0p4p3p4p1p",
-    "dr": "T.BACHELOT"
+    "nom": "KOUREAS D'ELA",
+    "perf": "3a4a7a1a1a1a1a2a1a1a",
+    "dr": "B. ROCHARD"
    },
    {
     "n": 15,
-    "nom": "MEMPHIS TENNESSEE",
-    "perf": "3p1p7p9p0p6p9p0p0p0p",
-    "dr": "L.BOISSEAU"
-   },
-   {
-    "n": 16,
-    "nom": "ROCKY RUN",
-    "perf": "1p9p0p2p0p3p0p3p0p",
-    "dr": "T.TRULLIER"
+    "nom": "IDOLE DE MEAT",
+    "perf": "0a8a8a0a6a4aDa7a3a9a",
+    "dr": "F. GUINHUT"
    }
   ],
-  "inter": [
-   {
-    "s": "Cotes PMU (favoris)",
-    "l": [
-     12,
-     16,
-     7,
-     3,
-     4,
-     8,
-     10,
-     15
-    ]
-   }
-  ],
-  "tocard": {
-   "n": 13,
-   "nom": "ALMAROMY",
-   "txt": "Tocard choisi automatiquement : cote 18.0/1 et bonne musique (5p5p3p8p1p3p0p)."
-  },
+  "inter": [],
+  "tocard": null,
   "source": "PMU"
  },
  "resultats": [
+  {
+   "iso": "2026-12-30",
+   "course": "DEAUVILLE – PRIX DE GIVERNY",
+   "info": "R1-C1 · 16 partants",
+   "arr": [
+    {
+     "n": 4,
+     "nom": "FAST RAAJ"
+    },
+    {
+     "n": 7,
+     "nom": "JUST JIM"
+    },
+    {
+     "n": 12,
+     "nom": "HER CHRISTOPHER"
+    },
+    {
+     "n": 14,
+     "nom": "HERMES WOOD"
+    },
+    {
+     "n": 16,
+     "nom": "ROCKY RUN"
+    }
+   ],
+   "np": "Aucun",
+   "rap": [
+    {
+     "l": "Simple Gagnant (pour 1 €)",
+     "m": "9,90 €"
+    },
+    {
+     "l": "Tiercé Ordre (pour 1 €)",
+     "m": "184,60 €"
+    },
+    {
+     "l": "Tiercé Désordre (pour 1 €)",
+     "m": "28,30 €"
+    },
+    {
+     "l": "Quarté+ Ordre (pour 1 €)",
+     "m": "826,80 €"
+    },
+    {
+     "l": "Quarté+ Désordre (pour 1 €)",
+     "m": "58,30 €"
+    },
+    {
+     "l": "Bonus (pour 1 €)",
+     "m": "6,10 €"
+    },
+    {
+     "l": "Quinté+ Ordre (pour 1 €)",
+     "m": "3941,10 €"
+    },
+    {
+     "l": "Quinté+ Désordre (pour 1 €)",
+     "m": "57,60 €"
+    }
+   ],
+   "noms": [
+    {
+     "n": 1,
+     "nom": "STAR OF ARTABAN"
+    },
+    {
+     "n": 2,
+     "nom": "BOTICELLI"
+    },
+    {
+     "n": 3,
+     "nom": "OLYMPIC GOAL"
+    },
+    {
+     "n": 4,
+     "nom": "FAST RAAJ"
+    },
+    {
+     "n": 5,
+     "nom": "FEVE"
+    },
+    {
+     "n": 6,
+     "nom": "TASHANKA"
+    },
+    {
+     "n": 7,
+     "nom": "JUST JIM"
+    },
+    {
+     "n": 8,
+     "nom": "LAVENDIN"
+    },
+    {
+     "n": 9,
+     "nom": "ABIAT"
+    },
+    {
+     "n": 10,
+     "nom": "PIQUOISEAU"
+    },
+    {
+     "n": 11,
+     "nom": "GUILLERETTE"
+    },
+    {
+     "n": 12,
+     "nom": "HER CHRISTOPHER"
+    },
+    {
+     "n": 13,
+     "nom": "ALMAROMY"
+    },
+    {
+     "n": 14,
+     "nom": "HERMES WOOD"
+    },
+    {
+     "n": 15,
+     "nom": "MEMPHIS TENNESSEE"
+    },
+    {
+     "n": 16,
+     "nom": "ROCKY RUN"
+    }
+   ],
+   "inter": [
+    {
+     "s": "Cotes PMU (favoris)",
+     "l": [
+      12,
+      16,
+      7,
+      3,
+      4,
+      8,
+      10,
+      15
+     ]
+    }
+   ],
+   "chev": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "npPro": "Aucun"
+  },
   {
    "iso": "2026-12-29",
    "course": "VINCENNES – PRIX DE CRAON",
@@ -1683,259 +1821,6 @@
     16
    ],
    "npPro": "4, 15"
-  },
-  {
-   "iso": "2026-12-20",
-   "course": "VINCENNES – PRIX DE BRIARE",
-   "info": "R1-C4 · 16 partants",
-   "arr": [
-    {
-     "n": 7,
-     "nom": "KHEO VIVANCIERE"
-    },
-    {
-     "n": 8,
-     "nom": "KRYSTAL PIYA"
-    },
-    {
-     "n": 14,
-     "nom": "KARMA POWER"
-    },
-    {
-     "n": 16,
-     "nom": "CALL ME GLEIPNER"
-    },
-    {
-     "n": 1,
-     "nom": "SAVASTANO"
-    }
-   ],
-   "np": "2, 13",
-   "rap": [
-    {
-     "l": "Simple Gagnant (pour 1 €)",
-     "m": "9,00 €"
-    },
-    {
-     "l": "Tiercé Ordre (pour 1 €)",
-     "m": "255,20 €"
-    },
-    {
-     "l": "Tiercé Désordre (pour 1 €)",
-     "m": "38,70 €"
-    },
-    {
-     "l": "Tiercé 1 NP (pour 1 €)",
-     "m": "18,00 €"
-    },
-    {
-     "l": "Quarté+ Ordre (pour 1 €)",
-     "m": "1048,30 €"
-    },
-    {
-     "l": "Quarté+ Désordre (pour 1 €)",
-     "m": "55,60 €"
-    },
-    {
-     "l": "Bonus (pour 1 €)",
-     "m": "7,20 €"
-    },
-    {
-     "l": "Quinté+ Ordre (pour 1 €)",
-     "m": "20802,40 €"
-    }
-   ],
-   "noms": [
-    {
-     "n": 1,
-     "nom": "SAVASTANO"
-    },
-    {
-     "n": 3,
-     "nom": "MAX OCCAGNES"
-    },
-    {
-     "n": 4,
-     "nom": "EXPRESS D'ARC"
-    },
-    {
-     "n": 5,
-     "nom": "KINGEN MEARAS"
-    },
-    {
-     "n": 6,
-     "nom": "KAXIG IN"
-    },
-    {
-     "n": 7,
-     "nom": "KHEO VIVANCIERE"
-    },
-    {
-     "n": 8,
-     "nom": "KRYSTAL PIYA"
-    },
-    {
-     "n": 9,
-     "nom": "CAMERON"
-    },
-    {
-     "n": 10,
-     "nom": "KOALA BLUE"
-    },
-    {
-     "n": 11,
-     "nom": "ZOOM DIAMANT"
-    },
-    {
-     "n": 12,
-     "nom": "KISS ME AGAIN"
-    },
-    {
-     "n": 14,
-     "nom": "KARMA POWER"
-    },
-    {
-     "n": 15,
-     "nom": "KEVIN PRINCE"
-    },
-    {
-     "n": 16,
-     "nom": "CALL ME GLEIPNER"
-    },
-    {
-     "n": 17,
-     "nom": "KAISER"
-    },
-    {
-     "n": 18,
-     "nom": "KNOCKONWOOD"
-    }
-   ],
-   "inter": [
-    {
-     "s": "Turfoo",
-     "l": [
-      14,
-      11,
-      13,
-      12,
-      16,
-      17,
-      4,
-      1
-     ]
-    },
-    {
-     "s": "ZEturf",
-     "l": [
-      14,
-      3,
-      7,
-      12,
-      15,
-      2,
-      17,
-      8
-     ]
-    },
-    {
-     "s": "Canalturf.com",
-     "l": [
-      14,
-      12,
-      7,
-      3,
-      17,
-      2,
-      10,
-      15
-     ]
-    },
-    {
-     "s": "Turfomania",
-     "l": [
-      12,
-      2,
-      3,
-      1,
-      14,
-      16,
-      8,
-      7
-     ]
-    },
-    {
-     "s": "Equidia",
-     "l": [
-      14,
-      16,
-      3,
-      7,
-      12,
-      8,
-      2,
-      17
-     ]
-    },
-    {
-     "s": "RDJ",
-     "l": [
-      14,
-      7,
-      3,
-      12,
-      1,
-      2,
-      17,
-      16
-     ]
-    },
-    {
-     "s": "Genybet",
-     "l": [
-      14,
-      12,
-      11,
-      13,
-      16,
-      7,
-      2,
-      8
-     ]
-    },
-    {
-     "s": "Cotes PMU (favoris)",
-     "l": [
-      14,
-      12,
-      7,
-      3,
-      15,
-      16,
-      17,
-      8
-     ]
-    }
-   ],
-   "chev": [
-    1,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    14,
-    15,
-    16,
-    17,
-    18
-   ],
-   "npPro": "2, 13"
   }
  ]
 }
