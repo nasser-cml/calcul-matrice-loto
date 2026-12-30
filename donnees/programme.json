@@ -2,7 +2,7 @@
  {
   "iso": "2026-12-30",
   "t": "Mercredi 30 décembre 2026",
-  "pdf": "donnees/programme/2026-12-30-1.jpg",
+  "pdf": "donnees/programme/2026-12-30.pdf",
   "pages": [
    "donnees/programme/2026-12-30-1.jpg",
    "donnees/programme/2026-12-30-2.jpg"
@@ -60,15 +60,6 @@
   "pages": [
    "donnees/programme/2026-12-23-1.jpg",
    "donnees/programme/2026-12-23-2.jpg"
-  ]
- },
- {
-  "iso": "2026-12-22",
-  "t": "Mardi 22 décembre 2026",
-  "pdf": "donnees/programme/2026-12-22.pdf",
-  "pages": [
-   "donnees/programme/2026-12-22-1.jpg",
-   "donnees/programme/2026-12-22-2.jpg"
   ]
  }
 ]
