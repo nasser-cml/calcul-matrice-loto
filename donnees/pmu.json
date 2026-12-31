@@ -103,8 +103,26 @@
     "dr": "F. GUINHUT"
    }
   ],
-  "inter": [],
-  "tocard": null,
+  "inter": [
+   {
+    "s": "Cotes PMU (favoris)",
+    "l": [
+     9,
+     14,
+     10,
+     5,
+     8,
+     12,
+     3,
+     6
+    ]
+   }
+  ],
+  "tocard": {
+   "n": 4,
+   "nom": "KASSYA",
+   "txt": "Tocard choisi automatiquement : cote 18.0/1 et bonne musique (6a2a3a5a1a2a5a)."
+  },
   "source": "PMU"
  },
  "resultats": [
