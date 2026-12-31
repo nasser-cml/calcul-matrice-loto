@@ -15,8 +15,9 @@ SCRIPT = r'''<style>
 </style>
 <script>(function(){try{
  var iso=new Date(Date.now()+3600000).toISOString().slice(0,10);
- if(iso<'2027-01-01'||iso>'2027-01-03')return;
- if(localStorage.getItem('cml_bna2027'))return;
+ var TEST=/[?&]bna=1/.test(location.search);
+ if(!TEST&&(iso<'2027-01-01'||iso>'2027-01-03'))return;
+ if(!TEST&&localStorage.getItem('cml_bna2027'))return;
 }catch(e){return}
 var MSG=['Que 2027 t’apporte la santé, la paix et beaucoup de joie, à toi et à toute ta famille. 🙏',
  'Nouvelle année, nouvelles chances ! Que chaque jour de 2027 soit rempli de belles surprises. ✨',
