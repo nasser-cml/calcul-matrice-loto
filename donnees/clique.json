@@ -1,64 +1,62 @@
 {
- "iso": "2026-12-30",
+ "iso": "2026-12-31",
  "auto": true,
- "date": "Mercredi 30 décembre 2026",
- "course": "Deauville-La Touques",
+ "date": "Jeudi 31 décembre 2026",
+ "course": "Paris-Vincennes",
  "info": [
-  "Plat",
-  "R1 C1",
-  "1 900 m",
-  "Départ 13h55",
-  "16 partants"
+  "Attelé",
+  "R1 C6",
+  "2 700 m",
+  "Départ 15h15",
+  "15 partants"
  ],
  "fermeture": {
-  "pmu": "13h50",
+  "pmu": "15h00",
   "loto": "15h00"
  },
  "noms": {
-  "1": "STAR OF ARTABAN",
-  "2": "BOTICELLI",
-  "3": "OLYMPIC GOAL",
-  "4": "FAST RAAJ",
-  "5": "FEVE",
-  "6": "TASHANKA",
-  "7": "JUST JIM",
-  "8": "LAVENDIN",
-  "9": "ABIAT",
-  "10": "PIQUOISEAU",
-  "11": "GUILLERETTE",
-  "12": "HER CHRISTOPHER",
-  "13": "ALMAROMY",
-  "14": "HERMES WOOD",
-  "15": "MEMPHIS TENNESSEE",
-  "16": "ROCKY RUN"
+  "1": "TOSCANA S OUTHWIND",
+  "2": "JESTA BUISSONAY",
+  "3": "DADA DEL RONCO",
+  "4": "KASSYA",
+  "5": "KEY LADY",
+  "6": "JAFLOSA GIRL",
+  "7": "CORAL COGER",
+  "8": "KOUFRA IRIS'EYES",
+  "9": "JUST A LADY (DEN)",
+  "10": "NILLA LANE",
+  "11": "IENA D'ORGERES",
+  "12": "ESPERIA FONT",
+  "13": "JOIE DE LA COTE",
+  "14": "KOUREAS D'ELA",
+  "15": "IDOLE DE MEAT"
  },
  "np": [],
  "selection": [
-  7,
-  12,
-  3,
+  9,
   10,
-  13,
-  16,
+  14,
+  12,
+  5,
+  6,
   4,
-  8
+  3
  ],
  "outsiders": [
-  6,
-  5,
-  11,
-  1
+  7,
+  13,
+  2,
+  11
  ],
  "tocards": [
-  9,
-  2
+  1
  ],
  "surprises": [
   15,
-  14
+  8
  ],
  "favori": [
-  7
+  9
  ],
- "note": 4
+ "note": 6
 }
