@@ -1,131 +1,248 @@
 {
  "prochaine": {
-  "iso": "2026-12-31",
-  "course": "VINCENNES – PRIX DE SALVANHAC",
+  "iso": "2027-01-01",
+  "course": "VINCENNES – PRIX DOMINIK CORDEAU",
   "info": [
    "Réunion 1 · Course 6",
-   "15 partants",
-   "Attelé · 2700 m",
-   "Allocation 68 000 €",
+   "16 partants",
+   "Attelé · 2100 m",
+   "Allocation 71 000 €",
    "Départ 15h15 (heure du Niger)"
   ],
-  "fermeture": "Fermeture des kiosques PMU Niger : m 31/12 vers 15h10",
+  "fermeture": "Fermeture des kiosques PMU Niger : e 01/01 vers 15h10",
   "nonPartant": "Aucun",
   "chevaux": [
    {
     "n": 1,
-    "nom": "TOSCANA SOUTHWIND",
-    "perf": "DaDa6a3a7a3a0aDa7a1a",
-    "dr": "P.Y. VERVA"
+    "nom": "MIDWAY LADY",
+    "perf": "2a6m7a4a6a3a7aDa5a2a",
+    "dr": "J. DUBOIS"
    },
    {
     "n": 2,
-    "nom": "JESTA BUISSONAY",
-    "perf": "8a0a0a0a0a7m4m4mDaDm",
-    "dr": "G. GELORMINI"
-   },
-   {
-    "n": 3,
-    "nom": "DADA DEL RONCO",
-    "perf": "7a4a5a7a3a2a4a0a8a8a",
-    "dr": "F. NIVARD"
-   },
-   {
-    "n": 4,
-    "nom": "KASSYA",
-    "perf": "6a2a3a5a1a2a5a1aDa5a",
-    "dr": "M. MOTTIER"
-   },
-   {
-    "n": 5,
-    "nom": "KEY LADY",
-    "perf": "2a0a5a3a2a0aDa6a2a0a",
-    "dr": "A. ABRIVARD"
-   },
-   {
-    "n": 6,
-    "nom": "JAFLOSA GIRL",
-    "perf": "1a4a0a4a0a9aDaDa1a(25)",
-    "dr": "E. RAFFIN"
-   },
-   {
-    "n": 7,
-    "nom": "CORAL COGER",
-    "perf": "7a6a3a4a5a5a",
-    "dr": "Mlle M. NORBERG"
-   },
-   {
-    "n": 8,
-    "nom": "KOUFRA IRIS'EYES",
-    "perf": "7a6a5a3a2aDa1a0a(25)1a",
-    "dr": "A. COLLETTE"
-   },
-   {
-    "n": 9,
-    "nom": "JUST A LADY (DEN)",
-    "perf": "1a2aDm3a0a8a(25)Da1m1a",
-    "dr": "CL. DUVALDESTIN"
-   },
-   {
-    "n": 10,
-    "nom": "NILLA LANE",
-    "perf": "1a1a1a1a6a2a",
-    "dr": "J. UNTERSTEINER"
-   },
-   {
-    "n": 11,
-    "nom": "IENA D'ORGERES",
-    "perf": "0aDa0a5a4a9a(25)4a2a2a",
-    "dr": "CEDRIC TERRY"
-   },
-   {
-    "n": 12,
-    "nom": "ESPERIA FONT",
-    "perf": "1a3a4a5a6aDa",
+    "nom": "LOOPING DAY",
+    "perf": "6mDmDm7m(25)0aDa0mDm1m",
     "dr": "M. ABRIVARD"
    },
    {
-    "n": 13,
-    "nom": "JOIE DE LA COTE",
-    "perf": "9a4m0a4a5m2a3a6a5a8a",
-    "dr": "F. LAGADEUC"
+    "n": 3,
+    "nom": "MONZON NORMAND",
+    "perf": "Da5a2aDa4a4a7aDa5a5a",
+    "dr": "A. COLLETTE"
    },
    {
-    "n": 14,
-    "nom": "KOUREAS D'ELA",
-    "perf": "3a4a7a1a1a1a1a2a1a1a",
+    "n": 4,
+    "nom": "LOUIS VITTON MIJO",
+    "perf": "3a3a8a2a8aDaDa1a3aDa",
     "dr": "B. ROCHARD"
    },
    {
-    "n": 15,
-    "nom": "IDOLE DE MEAT",
-    "perf": "0a8a8a0a6a4aDa7a3a9a",
-    "dr": "F. GUINHUT"
-   }
-  ],
-  "inter": [
+    "n": 5,
+    "nom": "L'AMOURPOURBLANCA",
+    "perf": "Da7a8a4a9a(25)Da",
+    "dr": "N. BAZIRE"
+   },
    {
-    "s": "Cotes PMU (favoris)",
-    "l": [
-     9,
-     14,
-     10,
-     12,
-     4,
-     5,
-     8,
-     6
-    ]
+    "n": 6,
+    "nom": "MANHATTAN EMGE",
+    "perf": "5aDa5a1aDa1a1a1a2a1a",
+    "dr": "Mme LANA HENRY"
+   },
+   {
+    "n": 7,
+    "nom": "MAGNUM DU CHOQUEL",
+    "perf": "Da3a9a5a8aDa4a7a8aDa",
+    "dr": "F. LAGADEUC"
+   },
+   {
+    "n": 8,
+    "nom": "IZOD ZET",
+    "perf": "DaDa9a2a4a2a",
+    "dr": "D. REDEN"
+   },
+   {
+    "n": 9,
+    "nom": "LIZZANO D'ALOUETTE",
+    "perf": "9a0a0a5a2a0a6a5a5a0a",
+    "dr": "G. GELORMINI"
+   },
+   {
+    "n": 10,
+    "nom": "MAGICO DE LOU",
+    "perf": "6a7a7a1a3a5a3a7a7a5a",
+    "dr": "E. RAFFIN"
+   },
+   {
+    "n": 11,
+    "nom": "AUGUST ZONETT",
+    "perf": "7a2a4a5a9a2a",
+    "dr": "F. OUVRIE"
+   },
+   {
+    "n": 12,
+    "nom": "PREACHERMAN",
+    "perf": "2a2a(25)4a2a0a2a",
+    "dr": "M.B. SVEDBERG"
+   },
+   {
+    "n": 13,
+    "nom": "MAKE YOUR DAY",
+    "perf": "0a0a8a2a6a5a3aDa0a1a",
+    "dr": "A. GUARATO"
+   },
+   {
+    "n": 14,
+    "nom": "GUARDAMI",
+    "perf": "Da2aDm6a0a2a1a1a1a(25)",
+    "dr": "M. MOTTIER"
+   },
+   {
+    "n": 15,
+    "nom": "MELODY DE VIVOIN",
+    "perf": "9m0aDmDa8m9a8mDm5m3m",
+    "dr": "R. VILAULT"
+   },
+   {
+    "n": 16,
+    "nom": "GOGGIA",
+    "perf": "0a3a1a2a1a1a",
+    "dr": "A. ABRIVARD"
    }
   ],
-  "tocard": {
-   "n": 4,
-   "nom": "KASSYA",
-   "txt": "Tocard choisi automatiquement : cote 13.0/1 et bonne musique (6a2a3a5a1a2a5a)."
-  },
+  "inter": [],
+  "tocard": null,
   "source": "PMU"
  },
  "resultats": [
+  {
+   "iso": "2026-12-31",
+   "course": "VINCENNES – PRIX DE SALVANHAC",
+   "info": "R1-C6 · 15 partants",
+   "arr": [
+    {
+     "n": 14,
+     "nom": "KOUREAS D'ELA"
+    },
+    {
+     "n": 12,
+     "nom": "ESPERIA FONT"
+    },
+    {
+     "n": 9,
+     "nom": "JUST A LADY (DEN)"
+    },
+    {
+     "n": 4,
+     "nom": "KASSYA"
+    },
+    {
+     "n": 8,
+     "nom": "KOUFRA IRIS'EYES"
+    }
+   ],
+   "np": "Aucun",
+   "rap": [
+    {
+     "l": "Simple Gagnant (pour 1 €)",
+     "m": "3,70 €"
+    }
+   ],
+   "noms": [
+    {
+     "n": 1,
+     "nom": "TOSCANA SOUTHWIND"
+    },
+    {
+     "n": 2,
+     "nom": "JESTA BUISSONAY"
+    },
+    {
+     "n": 3,
+     "nom": "DADA DEL RONCO"
+    },
+    {
+     "n": 4,
+     "nom": "KASSYA"
+    },
+    {
+     "n": 5,
+     "nom": "KEY LADY"
+    },
+    {
+     "n": 6,
+     "nom": "JAFLOSA GIRL"
+    },
+    {
+     "n": 7,
+     "nom": "CORAL COGER"
+    },
+    {
+     "n": 8,
+     "nom": "KOUFRA IRIS'EYES"
+    },
+    {
+     "n": 9,
+     "nom": "JUST A LADY (DEN)"
+    },
+    {
+     "n": 10,
+     "nom": "NILLA LANE"
+    },
+    {
+     "n": 11,
+     "nom": "IENA D'ORGERES"
+    },
+    {
+     "n": 12,
+     "nom": "ESPERIA FONT"
+    },
+    {
+     "n": 13,
+     "nom": "JOIE DE LA COTE"
+    },
+    {
+     "n": 14,
+     "nom": "KOUREAS D'ELA"
+    },
+    {
+     "n": 15,
+     "nom": "IDOLE DE MEAT"
+    }
+   ],
+   "inter": [
+    {
+     "s": "Cotes PMU (favoris)",
+     "l": [
+      9,
+      14,
+      10,
+      12,
+      4,
+      5,
+      8,
+      6
+     ]
+    }
+   ],
+   "chev": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "npPro": "Aucun"
+  },
   {
    "iso": "2026-12-30",
    "course": "DEAUVILLE – PRIX DE GIVERNY",
@@ -1687,158 +1804,6 @@
     17
    ],
    "npPro": "Aucun"
-  },
-  {
-   "iso": "2026-12-21",
-   "course": "DEAUVILLE – PRIX DU MONT SAINT-MICHEL",
-   "info": "R1-C1 · 14 partants",
-   "arr": [
-    {
-     "n": 3,
-     "nom": "QUIET KING"
-    },
-    {
-     "n": 8,
-     "nom": "MISTER GATZ"
-    },
-    {
-     "n": 6,
-     "nom": "BONNIE MOON"
-    },
-    {
-     "n": 14,
-     "nom": "TAMYZ"
-    },
-    {
-     "n": 1,
-     "nom": "KLIFF BERE"
-    }
-   ],
-   "np": "4, 15",
-   "rap": [
-    {
-     "l": "Simple Gagnant (pour 1 €)",
-     "m": "4,20 €"
-    },
-    {
-     "l": "Tiercé Ordre (pour 1 €)",
-     "m": "476,70 €"
-    },
-    {
-     "l": "Tiercé Désordre (pour 1 €)",
-     "m": "80,80 €"
-    },
-    {
-     "l": "Quarté+ Ordre (pour 1 €)",
-     "m": "826,10 €"
-    },
-    {
-     "l": "Quarté+ Désordre (pour 1 €)",
-     "m": "62,80 €"
-    },
-    {
-     "l": "Bonus (pour 1 €)",
-     "m": "19,90 €"
-    },
-    {
-     "l": "Quinté+ Ordre (pour 1 €)",
-     "m": "9123,70 €"
-    },
-    {
-     "l": "Quinté+ Désordre (pour 1 €)",
-     "m": "116,10 €"
-    }
-   ],
-   "noms": [
-    {
-     "n": 1,
-     "nom": "KLIFF BERE"
-    },
-    {
-     "n": 2,
-     "nom": "CASSIUS"
-    },
-    {
-     "n": 3,
-     "nom": "QUIET KING"
-    },
-    {
-     "n": 5,
-     "nom": "LE LAVANDOU"
-    },
-    {
-     "n": 6,
-     "nom": "BONNIE MOON"
-    },
-    {
-     "n": 7,
-     "nom": "CENTRICAL"
-    },
-    {
-     "n": 8,
-     "nom": "MISTER GATZ"
-    },
-    {
-     "n": 9,
-     "nom": "ZAHYANA"
-    },
-    {
-     "n": 10,
-     "nom": "SPANISH BREEZE CEN"
-    },
-    {
-     "n": 11,
-     "nom": "CARDINAL POINT"
-    },
-    {
-     "n": 12,
-     "nom": "ROULETTE"
-    },
-    {
-     "n": 13,
-     "nom": "AGADOR"
-    },
-    {
-     "n": 14,
-     "nom": "TAMYZ"
-    },
-    {
-     "n": 16,
-     "nom": "STARAC"
-    }
-   ],
-   "inter": [
-    {
-     "s": "Cotes PMU (favoris)",
-     "l": [
-      14,
-      3,
-      10,
-      16,
-      8,
-      1,
-      2,
-      12
-     ]
-    }
-   ],
-   "chev": [
-    1,
-    2,
-    3,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    16
-   ],
-   "npPro": "4, 15"
   }
  ]
 }
