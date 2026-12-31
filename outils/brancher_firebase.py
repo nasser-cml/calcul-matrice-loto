@@ -65,8 +65,8 @@ import navigation
 s = navigation.appliquer(s)
 import chevalier
 s = chevalier.appliquer(s)
-import rapport
-s = rapport.appliquer(s)
+import rapport_gagnants
+s = rapport_gagnants.appliquer(s)
 import eloto_index
 s = eloto_index.appliquer(s)
 import casaques
