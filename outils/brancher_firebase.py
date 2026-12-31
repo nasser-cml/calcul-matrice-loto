@@ -95,6 +95,8 @@ import rapport
 s = rapport.appliquer(s)
 import gratuit
 s = gratuit.appliquer(s)
+import bonne_annee
+s = bonne_annee.appliquer(s)
 import noel
 s = noel.appliquer(s)
 # Programme officiel LONANI récupéré par le robot : ajouté au menu « Programme officiel PMU »
