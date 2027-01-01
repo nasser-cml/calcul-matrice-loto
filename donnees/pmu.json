@@ -109,8 +109,26 @@
     "dr": "A. ABRIVARD"
    }
   ],
-  "inter": [],
-  "tocard": null,
+  "inter": [
+   {
+    "s": "Cotes PMU (favoris)",
+    "l": [
+     4,
+     6,
+     1,
+     16,
+     12,
+     3,
+     9,
+     10
+    ]
+   }
+  ],
+  "tocard": {
+   "n": 16,
+   "nom": "GOGGIA",
+   "txt": "Tocard choisi automatiquement : cote 12.0/1 et bonne musique (0a3a1a2a1a1a)."
+  },
   "source": "PMU"
  },
  "resultats": [
