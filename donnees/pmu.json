@@ -1,137 +1,293 @@
 {
  "prochaine": {
-  "iso": "2027-01-01",
-  "course": "VINCENNES – PRIX DOMINIK CORDEAU",
+  "iso": "2027-01-02",
+  "course": "VINCENNES – PRIX DE NOZAY",
   "info": [
-   "Réunion 1 · Course 6",
-   "16 partants",
-   "Attelé · 2100 m",
-   "Allocation 71 000 €",
-   "Départ 15h22 (heure du Niger)"
+   "Réunion 1 · Course 4",
+   "18 partants",
+   "Attelé · 2700 m",
+   "Allocation 59 000 €",
+   "Départ 15h15 (heure du Niger)"
   ],
-  "fermeture": "Fermeture des kiosques PMU Niger : e 01/01 vers 15h17",
+  "fermeture": "Fermeture des kiosques PMU Niger : / 02/01 vers 15h10",
   "nonPartant": "Aucun",
   "chevaux": [
    {
     "n": 1,
-    "nom": "MIDWAY LADY",
-    "perf": "2a6m7a4a6a3a7aDa5a2a",
-    "dr": "J. DUBOIS"
+    "nom": "HOKITOLOVE",
+    "perf": "4a5a0a7a3a0a5a0a4a1a",
+    "dr": "P.PH. PLOQUIN"
    },
    {
     "n": 2,
-    "nom": "LOOPING DAY",
-    "perf": "6mDmDm7m(25)0aDa0mDm1m",
-    "dr": "M. ABRIVARD"
+    "nom": "ORLANDO YOUNG",
+    "perf": "2a1aDa0a0a3a9a7a6a6a",
+    "dr": "M.T. GUNDERSEN"
    },
    {
     "n": 3,
-    "nom": "MONZON NORMAND",
-    "perf": "Da5a2aDa4a4a7aDa5a5a",
-    "dr": "A. COLLETTE"
+    "nom": "ISEA DU QUENNE",
+    "perf": "0a4aDa6a1a1aDa0a7a(25)",
+    "dr": "A. BARRIER"
    },
    {
     "n": 4,
-    "nom": "LOUIS VITTON MIJO",
-    "perf": "3a3a8a2a8aDaDa1a3aDa",
-    "dr": "B. ROCHARD"
+    "nom": "ZENATO",
+    "perf": "(26)7a9a4a1a9a2a",
+    "dr": "R. BERGH"
    },
    {
     "n": 5,
-    "nom": "L'AMOURPOURBLANCA",
-    "perf": "Da7a8a4a9a(25)Da",
-    "dr": "N. BAZIRE"
+    "nom": "ISSI TOP",
+    "perf": "3a0a1a3aDa7a6a7a2a9a",
+    "dr": "G. LANNOO"
    },
    {
     "n": 6,
-    "nom": "MANHATTAN EMGE",
-    "perf": "5aDa5a1aDa1a1a1a2a1a",
-    "dr": "Mme LANA HENRY"
+    "nom": "IDEAL MOSSA",
+    "perf": "9a0a4a0a6m4a0a7m7aDa",
+    "dr": "J. VANMEERBECK"
    },
    {
     "n": 7,
-    "nom": "MAGNUM DU CHOQUEL",
-    "perf": "Da3a9a5a8aDa4a7a8aDa",
-    "dr": "F. LAGADEUC"
+    "nom": "HOPE YOU CAN",
+    "perf": "0a2a7a2a4a0a4a8a8a7a",
+    "dr": "Y. LEBOURGEOIS"
    },
    {
     "n": 8,
-    "nom": "IZOD ZET",
-    "perf": "DaDa9a2a4a2a",
-    "dr": "D. REDEN"
+    "nom": "ITALICA",
+    "perf": "1a6a6a9a3a5a3a5a2a9a",
+    "dr": "L.J. LEGROS"
    },
    {
     "n": 9,
-    "nom": "LIZZANO D'ALOUETTE",
-    "perf": "9a0a0a5a2a0a6a5a5a0a",
-    "dr": "G. GELORMINI"
+    "nom": "HORSERIS",
+    "perf": "5a7a5a8a6a6a0a6a6a8a",
+    "dr": "J.F. SENET"
    },
    {
     "n": 10,
-    "nom": "MAGICO DE LOU",
-    "perf": "6a7a7a1a3a5a3a7a7a5a",
-    "dr": "E. RAFFIN"
+    "nom": "INDY DE MAI",
+    "perf": "0a1a1a2a4a2a2a5a5a4a",
+    "dr": "A. COLLETTE"
    },
    {
     "n": 11,
-    "nom": "AUGUST ZONETT",
-    "perf": "7a2a4a5a9a2a",
-    "dr": "F. OUVRIE"
+    "nom": "ROSSI GARLINE",
+    "perf": "Dm2a0a0a4a8a2a7aDm5a",
+    "dr": "D. THOMAIN"
    },
    {
     "n": 12,
-    "nom": "PREACHERMAN",
-    "perf": "2a2a(25)4a2a0a2a",
-    "dr": "M.B. SVEDBERG"
+    "nom": "IDEFIX DHELPA",
+    "perf": "1a0a2a0aDm0a6a8a8a0a",
+    "dr": "M. ABRIVARD"
    },
    {
     "n": 13,
-    "nom": "MAKE YOUR DAY",
-    "perf": "0a0a8a2a6a5a3aDa0a1a",
-    "dr": "A. GUARATO"
+    "nom": "ADAMO DIPA",
+    "perf": "6a8a4a0a8a0a4a4a(25)0a",
+    "dr": "E. RAFFIN"
    },
    {
     "n": 14,
-    "nom": "GUARDAMI",
-    "perf": "Da2aDm6a0a2a1a1a1a(25)",
-    "dr": "M. MOTTIER"
+    "nom": "HELALI DE MONTCEAU",
+    "perf": "8a0a3a0a9a0aDa8a5a4a",
+    "dr": "G.A. POU POU"
    },
    {
     "n": 15,
-    "nom": "MELODY DE VIVOIN",
-    "perf": "9m0aDmDa8m9a8mDm5m3m",
-    "dr": "R. VILAULT"
+    "nom": "IMPERATUR AM",
+    "perf": "(26)2a1a1a2a5a3a",
+    "dr": "G. GELORMINI"
    },
    {
     "n": 16,
-    "nom": "GOGGIA",
-    "perf": "0a3a1a2a1a1a",
-    "dr": "A. ABRIVARD"
-   }
-  ],
-  "inter": [
+    "nom": "INSTINCTIF",
+    "perf": "0a9a3a8a0a0m0a0a(25)4a",
+    "dr": "B. ROBIN"
+   },
    {
-    "s": "Cotes PMU (favoris)",
-    "l": [
-     4,
-     6,
-     14,
-     1,
-     12,
-     16,
-     3,
-     9
-    ]
+    "n": 17,
+    "nom": "ISOLEE DU BOUILLON",
+    "perf": "8a6aAm0a9a6a8a5a0a2a",
+    "dr": "M. LEGROS"
+   },
+   {
+    "n": 18,
+    "nom": "IN LOVE D'ECAJEUL",
+    "perf": "1aDa4a2a2a1a1aDaDaDa",
+    "dr": "F. LAGADEUC"
    }
   ],
-  "tocard": {
-   "n": 16,
-   "nom": "GOGGIA",
-   "txt": "Tocard choisi automatiquement : cote 16.0/1 et bonne musique (0a3a1a2a1a1a)."
-  },
+  "inter": [],
+  "tocard": null,
   "source": "PMU"
  },
  "resultats": [
+  {
+   "iso": "2027-01-01",
+   "course": "VINCENNES – PRIX DOMINIK CORDEAU",
+   "info": "R1-C6 · 16 partants",
+   "arr": [
+    {
+     "n": 14,
+     "nom": "GUARDAMI"
+    },
+    {
+     "n": 16,
+     "nom": "GOGGIA"
+    },
+    {
+     "n": 11,
+     "nom": "AUGUST ZONETT"
+    },
+    {
+     "n": 12,
+     "nom": "PREACHERMAN"
+    },
+    {
+     "n": 10,
+     "nom": "MAGICO DE LOU"
+    }
+   ],
+   "np": "Aucun",
+   "rap": [
+    {
+     "l": "Simple Gagnant (pour 1 €)",
+     "m": "10,30 €"
+    },
+    {
+     "l": "Tiercé Ordre (pour 1 €)",
+     "m": "2192,90 €"
+    },
+    {
+     "l": "Tiercé Désordre (pour 1 €)",
+     "m": "373,30 €"
+    },
+    {
+     "l": "Quarté+ Ordre (pour 1 €)",
+     "m": "12240,30 €"
+    },
+    {
+     "l": "Quarté+ Désordre (pour 1 €)",
+     "m": "394,70 €"
+    },
+    {
+     "l": "Bonus (pour 1 €)",
+     "m": "65,90 €"
+    },
+    {
+     "l": "Quinté+ Ordre (pour 1 €)",
+     "m": "40207,20 €"
+    },
+    {
+     "l": "Quinté+ Désordre (pour 1 €)",
+     "m": "345,50 €"
+    }
+   ],
+   "noms": [
+    {
+     "n": 1,
+     "nom": "MIDWAY LADY"
+    },
+    {
+     "n": 2,
+     "nom": "LOOPING DAY"
+    },
+    {
+     "n": 3,
+     "nom": "MONZON NORMAND"
+    },
+    {
+     "n": 4,
+     "nom": "LOUIS VITTON MIJO"
+    },
+    {
+     "n": 5,
+     "nom": "L'AMOURPOURBLANCA"
+    },
+    {
+     "n": 6,
+     "nom": "MANHATTAN EMGE"
+    },
+    {
+     "n": 7,
+     "nom": "MAGNUM DU CHOQUEL"
+    },
+    {
+     "n": 8,
+     "nom": "IZOD ZET"
+    },
+    {
+     "n": 9,
+     "nom": "LIZZANO D'ALOUETTE"
+    },
+    {
+     "n": 10,
+     "nom": "MAGICO DE LOU"
+    },
+    {
+     "n": 11,
+     "nom": "AUGUST ZONETT"
+    },
+    {
+     "n": 12,
+     "nom": "PREACHERMAN"
+    },
+    {
+     "n": 13,
+     "nom": "MAKE YOUR DAY"
+    },
+    {
+     "n": 14,
+     "nom": "GUARDAMI"
+    },
+    {
+     "n": 15,
+     "nom": "MELODY DE VIVOIN"
+    },
+    {
+     "n": 16,
+     "nom": "GOGGIA"
+    }
+   ],
+   "inter": [
+    {
+     "s": "Cotes PMU (favoris)",
+     "l": [
+      4,
+      6,
+      14,
+      1,
+      12,
+      16,
+      3,
+      9
+     ]
+    }
+   ],
+   "chev": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "npPro": "Aucun"
+  },
   {
    "iso": "2026-12-31",
    "course": "VINCENNES – PRIX DE SALVANHAC",
@@ -1551,277 +1707,6 @@
     16
    ],
    "npPro": "8"
-  },
-  {
-   "iso": "2026-12-22",
-   "course": "VINCENNES – PRIX DE LA TREMBLADE",
-   "info": "R1-C1 · 17 partants",
-   "arr": [
-    {
-     "n": 14,
-     "nom": "HOLD UP RANAIS"
-    },
-    {
-     "n": 2,
-     "nom": "JERZINHO SPORT"
-    },
-    {
-     "n": 3,
-     "nom": "IN LOVE REGLISSE"
-    },
-    {
-     "n": 9,
-     "nom": "IMPERATRICE VITELA"
-    },
-    {
-     "n": 1,
-     "nom": "IN LOVE DE JIEL"
-    }
-   ],
-   "np": "Aucun",
-   "rap": [
-    {
-     "l": "Simple Gagnant (pour 1 €)",
-     "m": "49,10 €"
-    },
-    {
-     "l": "Tiercé Ordre (pour 1 €)",
-     "m": "1439,00 €"
-    },
-    {
-     "l": "Tiercé Désordre (pour 1 €)",
-     "m": "209,00 €"
-    },
-    {
-     "l": "Quarté+ Ordre (pour 1 €)",
-     "m": "2848,40 €"
-    },
-    {
-     "l": "Quarté+ Désordre (pour 1 €)",
-     "m": "200,70 €"
-    },
-    {
-     "l": "Bonus (pour 1 €)",
-     "m": "28,80 €"
-    },
-    {
-     "l": "Quinté+ Ordre (pour 1 €)",
-     "m": "147694,70 €"
-    },
-    {
-     "l": "Quinté+ Désordre (pour 1 €)",
-     "m": "1880,40 €"
-    }
-   ],
-   "noms": [
-    {
-     "n": 1,
-     "nom": "IN LOVE DE JIEL"
-    },
-    {
-     "n": 2,
-     "nom": "JERZINHO SPORT"
-    },
-    {
-     "n": 3,
-     "nom": "IN LOVE REGLISSE"
-    },
-    {
-     "n": 4,
-     "nom": "JALIMEDE"
-    },
-    {
-     "n": 5,
-     "nom": "IVOIRE DAIRPET"
-    },
-    {
-     "n": 6,
-     "nom": "ISERIA GRIFF"
-    },
-    {
-     "n": 7,
-     "nom": "IDOLE ELDE"
-    },
-    {
-     "n": 8,
-     "nom": "JIBI DU FRUITIER"
-    },
-    {
-     "n": 9,
-     "nom": "IMPERATRICE VITELA"
-    },
-    {
-     "n": 10,
-     "nom": "IF I TELL YOU"
-    },
-    {
-     "n": 11,
-     "nom": "IDOLE DE MEAT"
-    },
-    {
-     "n": 12,
-     "nom": "HERCULE DE LEAU"
-    },
-    {
-     "n": 13,
-     "nom": "IMAGE D'ATALANTE"
-    },
-    {
-     "n": 14,
-     "nom": "HOLD UP RANAIS"
-    },
-    {
-     "n": 15,
-     "nom": "GENERAL DU NORD"
-    },
-    {
-     "n": 16,
-     "nom": "JOYEUX DU LANDRET"
-    },
-    {
-     "n": 17,
-     "nom": "HYDROMEL"
-    }
-   ],
-   "inter": [
-    {
-     "s": "Zone-Turf.fr",
-     "l": [
-      16,
-      2,
-      3,
-      7,
-      8,
-      4,
-      9,
-      1
-     ]
-    },
-    {
-     "s": "Turfoo",
-     "l": [
-      16,
-      14,
-      17,
-      7,
-      8,
-      2,
-      3,
-      5
-     ]
-    },
-    {
-     "s": "ZEturf",
-     "l": [
-      2,
-      7,
-      16,
-      5,
-      3,
-      9,
-      8,
-      13
-     ]
-    },
-    {
-     "s": "Turfomania",
-     "l": [
-      16,
-      8,
-      2,
-      3,
-      5,
-      7,
-      9,
-      13
-     ]
-    },
-    {
-     "s": "Ouest-France",
-     "l": [
-      2,
-      16,
-      5,
-      8,
-      9,
-      3,
-      7,
-      13
-     ]
-    },
-    {
-     "s": "Equidia",
-     "l": [
-      2,
-      9,
-      7,
-      5,
-      8,
-      16,
-      13,
-      3
-     ]
-    },
-    {
-     "s": "RDJ",
-     "l": [
-      9,
-      5,
-      2,
-      7,
-      16,
-      3,
-      8,
-      13
-     ]
-    },
-    {
-     "s": "Genybet",
-     "l": [
-      2,
-      16,
-      5,
-      7,
-      8,
-      3,
-      9,
-      13
-     ]
-    },
-    {
-     "s": "Cotes PMU (favoris)",
-     "l": [
-      2,
-      16,
-      5,
-      9,
-      8,
-      3,
-      7,
-      13
-     ]
-    }
-   ],
-   "chev": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17
-   ],
-   "npPro": "Aucun"
   }
  ]
 }
