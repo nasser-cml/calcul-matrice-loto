@@ -1,62 +1,64 @@
 {
- "iso": "2026-12-31",
+ "iso": "2027-01-01",
  "auto": true,
- "date": "Jeudi 31 décembre 2026",
+ "date": "Vendredi 1 janvier 2027",
  "course": "Paris-Vincennes",
  "info": [
   "Attelé",
   "R1 C6",
-  "2 700 m",
+  "2 100 m",
   "Départ 15h15",
-  "15 partants"
+  "16 partants"
  ],
  "fermeture": {
-  "pmu": "15h00",
-  "loto": "15h00"
+  "pmu": "15h10",
+  "loto": "15h10"
  },
  "noms": {
-  "1": "TOSCANA S OUTHWIND",
-  "2": "JESTA BUISSONAY",
-  "3": "DADA DEL RONCO",
-  "4": "KASSYA",
-  "5": "KEY LADY",
-  "6": "JAFLOSA GIRL",
-  "7": "CORAL COGER",
-  "8": "KOUFRA IRIS'EYES",
-  "9": "JUST A LADY (DEN)",
-  "10": "NILLA LANE",
-  "11": "IENA D'ORGERES",
-  "12": "ESPERIA FONT",
-  "13": "JOIE DE LA COTE",
-  "14": "KOUREAS D'ELA",
-  "15": "IDOLE DE MEAT"
+  "1": "MIDWAY LADY",
+  "2": "LOOPING DAY",
+  "3": "MONZON",
+  "4": "LOUIS VITTON",
+  "5": "L'AMOURPOURBLA",
+  "6": "MA N H A T T A N",
+  "7": "MAGNUM DU",
+  "8": "IZOD ZET",
+  "9": "LIZZANO",
+  "10": "MAGICO DE LOU",
+  "11": "AUGUST ZONETT",
+  "12": "PREACHERMAN",
+  "13": "MAKE YOUR DAY",
+  "14": "GUARDAMI",
+  "15": "MELODY DE VIVOIN",
+  "16": "GOGGIA"
  },
  "np": [],
  "selection": [
-  9,
-  10,
-  14,
-  12,
-  5,
-  6,
   4,
-  3
+  6,
+  12,
+  1,
+  14,
+  16,
+  3,
+  5
  ],
  "outsiders": [
+  8,
+  9,
   7,
-  13,
-  2,
-  11
+  13
  ],
  "tocards": [
-  1
+  2,
+  15
  ],
  "surprises": [
-  15,
-  8
+  11,
+  10
  ],
  "favori": [
-  9
+  4
  ],
  "note": 6
 }
