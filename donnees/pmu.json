@@ -7,9 +7,9 @@
    "16 partants",
    "Attelé · 2100 m",
    "Allocation 71 000 €",
-   "Départ 15h15 (heure du Niger)"
+   "Départ 15h22 (heure du Niger)"
   ],
-  "fermeture": "Fermeture des kiosques PMU Niger : e 01/01 vers 15h10",
+  "fermeture": "Fermeture des kiosques PMU Niger : e 01/01 vers 15h17",
   "nonPartant": "Aucun",
   "chevaux": [
    {
@@ -115,9 +115,9 @@
     "l": [
      4,
      6,
+     14,
      1,
      12,
-     14,
      16,
      3,
      9
@@ -127,7 +127,7 @@
   "tocard": {
    "n": 16,
    "nom": "GOGGIA",
-   "txt": "Tocard choisi automatiquement : cote 13.0/1 et bonne musique (0a3a1a2a1a1a)."
+   "txt": "Tocard choisi automatiquement : cote 16.0/1 et bonne musique (0a3a1a2a1a1a)."
   },
   "source": "PMU"
  },
