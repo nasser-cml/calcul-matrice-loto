@@ -117,17 +117,17 @@
      6,
      1,
      12,
-     9,
      14,
      16,
-     3
+     3,
+     9
     ]
    }
   ],
   "tocard": {
    "n": 16,
    "nom": "GOGGIA",
-   "txt": "Tocard choisi automatiquement : cote 14.0/1 et bonne musique (0a3a1a2a1a1a)."
+   "txt": "Tocard choisi automatiquement : cote 13.0/1 et bonne musique (0a3a1a2a1a1a)."
   },
   "source": "PMU"
  },
