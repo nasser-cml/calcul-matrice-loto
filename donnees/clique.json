@@ -1,64 +1,67 @@
 {
- "iso": "2027-01-01",
+ "iso": "2027-01-02",
  "auto": true,
- "date": "Vendredi 1 janvier 2027",
+ "date": "Samedi 2 janvier 2027",
  "course": "Paris-Vincennes",
  "info": [
   "Attelé",
-  "R1 C6",
-  "2 100 m",
+  "R1 C4",
+  "2 700 m",
   "Départ 15h15",
-  "16 partants"
+  "18 partants"
  ],
  "fermeture": {
   "pmu": "15h10",
   "loto": "15h10"
  },
  "noms": {
-  "1": "MIDWAY LADY",
-  "2": "LOOPING DAY",
-  "3": "MONZON",
-  "4": "LOUIS VITTON",
-  "5": "L'AMOURPOURBLA",
-  "6": "MA N H A T T A N",
-  "7": "MAGNUM DU",
-  "8": "IZOD ZET",
-  "9": "LIZZANO",
-  "10": "MAGICO DE LOU",
-  "11": "AUGUST ZONETT",
-  "12": "PREACHERMAN",
-  "13": "MAKE YOUR DAY",
-  "14": "GUARDAMI",
-  "15": "MELODY DE VIVOIN",
-  "16": "GOGGIA"
+  "1": "HOKITOLOVE",
+  "2": "ORLANDO YOUNG",
+  "3": "ISEA DU QUENNE",
+  "4": "ZENATO",
+  "5": "ISSI TOP",
+  "6": "IDEAL MOSSA",
+  "7": "HOPE YOU CAN",
+  "8": "ITALICA",
+  "9": "HORSERIS",
+  "10": "INDY DE MAI",
+  "11": "ROSSI GARLINE",
+  "12": "IDEFIX DHELPA",
+  "13": "ADAMO DIPA",
+  "14": "HELALI DE MONTCEAU",
+  "15": "IMPERATUR AM",
+  "16": "INSTINCTIF",
+  "17": "ISOLEE DU B OUILLON",
+  "18": "IN LOVE D'ECAJEUL"
  },
  "np": [],
  "selection": [
-  4,
-  6,
+  18,
+  15,
+  10,
   12,
-  1,
-  14,
-  16,
-  3,
-  5
+  13,
+  8,
+  7,
+  16
  ],
  "outsiders": [
-  8,
-  9,
-  7,
-  13
+  6,
+  5,
+  14,
+  11
  ],
  "tocards": [
-  2,
-  15
+  4,
+  9,
+  1
  ],
  "surprises": [
-  11,
-  10
+  2,
+  3
  ],
  "favori": [
-  4
+  18
  ],
  "note": 6
 }

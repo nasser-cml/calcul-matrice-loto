@@ -1,5 +1,14 @@
 [
  {
+  "iso": "2027-01-02",
+  "t": "Samedi 2 janvier 2027",
+  "pdf": "donnees/programme/2027-01-02.pdf",
+  "pages": [
+   "donnees/programme/2027-01-02-1.jpg",
+   "donnees/programme/2027-01-02-2.jpg"
+  ]
+ },
+ {
   "iso": "2027-01-01",
   "t": "Vendredi 1 janvier 2027",
   "pdf": "donnees/programme/2027-01-01.pdf",
@@ -51,15 +60,6 @@
   "pages": [
    "donnees/programme/2026-12-26-1.jpg",
    "donnees/programme/2026-12-26-2.jpg"
-  ]
- },
- {
-  "iso": "2026-12-25",
-  "t": "Vendredi 25 décembre 2026",
-  "pdf": "donnees/programme/2026-12-25.pdf",
-  "pages": [
-   "donnees/programme/2026-12-25-1.jpg",
-   "donnees/programme/2026-12-25-2.jpg"
   ]
  }
 ]
