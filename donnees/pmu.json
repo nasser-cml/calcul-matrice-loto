@@ -121,8 +121,26 @@
     "dr": "F. LAGADEUC"
    }
   ],
-  "inter": [],
-  "tocard": null,
+  "inter": [
+   {
+    "s": "Cotes PMU (favoris)",
+    "l": [
+     15,
+     18,
+     10,
+     8,
+     16,
+     13,
+     12,
+     7
+    ]
+   }
+  ],
+  "tocard": {
+   "n": 8,
+   "nom": "ITALICA",
+   "txt": "Tocard choisi automatiquement : cote 13.0/1 et bonne musique (1a6a6a9a3a5a3a)."
+  },
   "source": "PMU"
  },
  "resultats": [
