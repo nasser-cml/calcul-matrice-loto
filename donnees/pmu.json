@@ -128,18 +128,18 @@
      15,
      18,
      10,
-     8,
-     16,
-     13,
      12,
-     7
+     8,
+     13,
+     7,
+     16
     ]
    }
   ],
   "tocard": {
-   "n": 8,
-   "nom": "ITALICA",
-   "txt": "Tocard choisi automatiquement : cote 13.0/1 et bonne musique (1a6a6a9a3a5a3a)."
+   "n": 3,
+   "nom": "ISEA DU QUENNE",
+   "txt": "Tocard choisi automatiquement : cote 30.0/1 et bonne musique (0a4aDa6a1a1aDa)."
   },
   "source": "PMU"
  },
